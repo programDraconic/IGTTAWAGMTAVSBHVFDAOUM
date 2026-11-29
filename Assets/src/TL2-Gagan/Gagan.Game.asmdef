@@ -1,3 +1,4 @@
 {
-    "name": "Gagan.Game"
+    "name": "Gagan.Game",
+    "references": ["Hayden.Game", "Michael.Game", "Adam.Game", "Wyatt.Game", "TL6Assembly"]
 }

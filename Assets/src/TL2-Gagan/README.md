@@ -1,5 +1,8 @@
 # TL2+ Gagan - Summon Dynamic Binding
 
+For the complete summon implementation, patterns, integration, persistence and
+verification steps, see [SUMMON_SETUP.md](SUMMON_SETUP.md).
+
 This folder contains the plain-C# Summon superclass and four subclasses:
 
 - OrbitingSummon

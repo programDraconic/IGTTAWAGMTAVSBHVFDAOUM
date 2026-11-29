@@ -1,5 +1,11 @@
 # GaganOrbitingSummon
 
+For the new four-behavior system, choose **Gagan > Open Complete Summon Demo**.
+Its SummonGameController instantiates this prefab as a view, disables the old
+orbit-only driver on that instance, and drives it through SummonFacade instead.
+See `Assets/src/TL2-Gagan/SUMMON_SETUP.md` for integration and persistence details.
+The orbit-only setup below remains valid for the original small demo.
+
 ## Purpose and current scope
 
 A visible companion that circles a player's position. This prefab demonstrates

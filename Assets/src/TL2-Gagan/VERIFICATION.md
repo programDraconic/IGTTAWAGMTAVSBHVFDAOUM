@@ -1,0 +1,42 @@
+# Summon verification — November 29, 2026
+
+Unity 6000.5.10f1, Windows desktop. Full integration run: **44 passed,
+0 failed**, including the Gagan tests and existing teammate tests. The runtime
+test enters Play Mode and stops/restarts the actual scene helper 100 times.
+
+Observed in the open Unity project:
+
+- All four IDs unlock and can be selected in the dedicated demo.
+- Orbiting attacks live EnemyHealth targets; targets despawn through their own
+  death implementation. Hunting approaches a target and replaces the old helper.
+- Revenge waits without a trigger. With the player moved into range, its demo
+  trigger attacks and kills a target.
+- Stop removes the helper and leaves it absent; Start creates one again.
+- Stopping and restarting Play Mode retains all four demo unlocks.
+- The saved scene is left outside Play Mode; temporary player-position changes
+  made during the test are not saved into the scene.
+
+Two defects caught during verification:
+
+1. The 200-cycle disk test caught a Windows/Mono File.Replace failure when reusing
+   its backup argument. Saving now copies the previous primary to backup first,
+   then replaces the primary without that argument, with bounded IO retries.
+2. The manual Stop check caught the helper restarting through the production
+   fallback after demo mode was toggled off. Demo configuration and run activity
+   are now separate. The 100-cycle Play Mode test protects that fix.
+
+The team integration test exercises the real RunSessionRunner, pause/resume,
+PlayerHealthController damage/death, and DatingController's Warm-stage unlock
+event, using an in-memory repository to isolate player progress.
+
+Scope of evidence: the PlayerPrefs repository round-trip passes in the Editor;
+it is not evidence of persistence in a deployed browser build. Complete production
+scene-flow validation remains a release check. TL5
+currently awards Orbiting and Hunting only; Totem/Revenge have a public unlock
+API but need reward decisions by the team. Existing definitions award no nonzero
+permanent bonus. No completed team integration or grading outcome is implied by
+passing the isolated tests.
+
+AI assistance produced substantial code, tests and documentation in this change.
+Keep this record with the actual conversation; the student must review and be
+able to explain the implementation rather than claim unaided authorship.

@@ -4,6 +4,7 @@ public abstract class Summon
     public string SummonId { get; }
     public bool Active { get; private set; }
     public string LastBehavior { get; protected set; }
+    public virtual UnityEngine.Vector2 Position { get; protected set; }
 
     protected Summon(string summonId)
     {

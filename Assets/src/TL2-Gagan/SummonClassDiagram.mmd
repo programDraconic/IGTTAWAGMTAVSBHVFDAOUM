@@ -1,0 +1,31 @@
+classDiagram
+  class Summon {
+    <<abstract>>
+    +Vector2 Position
+    +Activate()
+    +Deactivate()
+    +UpdateBehavior(SummonContext context)
+  }
+  Summon <|-- OrbitingSummon
+  Summon <|-- HuntingSummon
+  Summon <|-- TotemSummon
+  Summon <|-- RevengeSummon
+  Summon ..> SummonContext
+  MonoBehaviour <|-- SummonGameController
+  SummonGameController --> SummonFacade
+  SummonGameController ..> DatingFeature : subscribes to rewards
+  SummonGameController ..> RunSession : reads lifecycle
+  SummonGameController ..> PlayerHealthController : reads health
+  SummonFacade --> Summon : owns active model
+  SummonFacade --> PlayerProfile : originator
+  SummonFacade --> ISummonSaveRepository
+  SummonFacade --> ISummonAttackService
+  ISummonSaveRepository <|.. SaveRepository
+  ISummonSaveRepository <|.. PlayerPrefsSaveRepository
+  SaveRepository --> ProfileMemento : stores snapshots
+  PlayerProfile ..> ProfileMemento : captures and restores
+  ISummonAttackService <|-- ISummonRunAttackService
+  ISummonRunAttackService <|.. SummonWeaponAdapter
+  SummonWeaponAdapter --> WeaponBase : delegates firing rules
+  SummonWeaponAdapter ..> EnemyHealth : dispatches accepted hit
+  SummonFacade ..> AttackRequest

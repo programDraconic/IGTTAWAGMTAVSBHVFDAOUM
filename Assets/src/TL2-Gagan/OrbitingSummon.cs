@@ -6,8 +6,6 @@ public class OrbitingSummon : Summon
     private readonly float degreesPerSecond;
     private float angleDegrees;
 
-    public Vector2 Position { get; private set; }
-
     public OrbitingSummon(
         float radius = 2f,
         float degreesPerSecond = 90f) : base("orbiting")

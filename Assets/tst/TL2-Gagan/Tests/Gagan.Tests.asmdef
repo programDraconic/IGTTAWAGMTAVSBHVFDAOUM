@@ -4,7 +4,12 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Gagan.Game"
+        "Gagan.Game",
+        "Hayden.Game",
+        "Michael.Game",
+        "Adam.Game",
+        "Wyatt.Game",
+        "TL6Assembly"
     ],
     "includePlatforms": [
         "Editor"
