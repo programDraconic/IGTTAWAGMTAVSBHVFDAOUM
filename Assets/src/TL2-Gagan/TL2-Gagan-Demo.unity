@@ -253,7 +253,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aabffe68b37849f4786cf155a8ef8961, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Gagan.Game::BindingDemo
 --- !u!1 &1255813529
 GameObject:
@@ -407,34 +407,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: GaganOrbitingSummon
       objectReference: {fileID: 0}
+    - target: {fileID: 1832877821, guid: c9a737c0930b9454781172d0db63412f, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 164632640}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8092989875255891075, guid: c9a737c0930b9454781172d0db63412f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1832877821}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c9a737c0930b9454781172d0db63412f, type: 3}
---- !u!1 &1832877820 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8092989875255891075, guid: c9a737c0930b9454781172d0db63412f, type: 3}
-  m_PrefabInstance: {fileID: 1832877819}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1832877821
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1832877820}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f706e97bd4ed0a049a8def2131b78990, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Gagan.Game::NewMonoBehaviourScript
-  player: {fileID: 164632640}
-  radius: 2
-  degreesPerSecond: 90
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

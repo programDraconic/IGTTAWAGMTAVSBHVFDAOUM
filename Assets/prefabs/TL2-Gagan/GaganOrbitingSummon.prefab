@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4295810011789255123}
   - component: {fileID: 9185214627950785193}
+  - component: {fileID: 1832877821}
   m_Layer: 0
   m_Name: GaganOrbitingSummon
   m_TagString: Untagged
@@ -92,3 +93,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1832877821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8092989875255891075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f706e97bd4ed0a049a8def2131b78990, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Gagan.Game::GaganOrbitController
+  player: {fileID: 0}
+  radius: 2
+  degreesPerSecond: 90
