@@ -11,8 +11,10 @@ public class SummonRuntimeTests
     private sealed class MemoryRepository : ISummonSaveRepository
     {
         public ProfileMemento Saved = new ProfileMemento(new[] { "revenge" });
+        public bool Fail;
         public ProfileMemento Load() => Saved;
-        public void Save(ProfileMemento snapshot) { Saved = snapshot; }
+        public void Save(ProfileMemento snapshot)
+        { if (Fail) throw new System.IO.IOException("Injected failure"); Saved = snapshot; }
     }
     [UnityTest]
     public IEnumerator Stop100RunsDestroysHelperAndDoesNotFallBackToProductionMode()
@@ -102,6 +104,13 @@ public class SummonRuntimeTests
         Assert.IsTrue(dating.Controller.Advance());
         Assert.IsTrue(controller.Facade.IsUnlocked("orbiting"));
         CollectionAssert.Contains(repository.Saved.UnlockedIds, "orbiting");
+        repository.Fail = true;
+        dating.Controller.CurrentSuitor.State.Restore(
+            new RelationshipSnapshot(18, RelationshipStage.Warm, 0));
+        Assert.IsTrue(dating.Controller.Advance());
+        Assert.AreEqual(RelationshipStage.Warm, dating.Controller.CurrentSuitor.State.Stage);
+        Assert.AreEqual(10, dating.Controller.CurrentSuitor.State.Affection);
+        repository.Fail = false;
         Object.Destroy(datingObject);
         yield return null;
         // Actual player death also removes the helper, even with a run active.

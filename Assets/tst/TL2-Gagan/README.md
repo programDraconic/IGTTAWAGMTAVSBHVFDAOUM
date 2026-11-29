@@ -23,6 +23,8 @@ Coverage:
   gating, pause, weapon range/cooldown/reset, corrupt-save preservation.
 - PlayerPrefs repository round-trip with a unique temporary test key.
 - Real teammate run, pause/resume, player-health/death, and dating unlock events.
+- Full relationship snapshot/reward persistence, version-one migration, deduplicated
+  bonus records, profile reset, and failed dating-save rollback.
 
 Regressions caught while developing this feature: reused File.Replace backup
 paths could fail during repeated saves on Windows; the demo Stop button could

@@ -41,6 +41,34 @@ namespace Gagan.Summons
             id == "orbiting" || id == "hunting" || id == "totem" || id == "revenge";
         public ProfileMemento CaptureProfile() => profile.Capture();
         public bool IsUnlocked(string id) => profile.IsUnlocked(id);
+        public PermanentBonusRecord[] GetPermanentBonuses() => profile.Capture().Rewards;
+        public void RestoreDatingProgress(DatingController controller)
+        {
+            var state = profile.Capture().Relationships;
+            if (controller != null && state.Count > 0) controller.RestoreState(state);
+        }
+        public bool SaveDatingProgress(DatingController controller, RelationshipUnlock reward = null,
+            string summonId = null)
+        {
+            if (controller == null || LoadError != null || (summonId != null && !IsKnownId(summonId))) return false;
+            if (reward != null && (string.IsNullOrEmpty(reward.SuitorId) ||
+                string.IsNullOrEmpty(reward.Reward) || !Enum.IsDefined(typeof(RelationshipStage), reward.Stage))) return false;
+            ProfileMemento before = profile.Capture();
+            profile.StoreRelationships(controller.CaptureState());
+            profile.RecordReward(reward);
+            if (summonId != null) profile.Unlock(summonId, 0);
+            ProfileMemento after = profile.Capture();
+            if (SaveRepository.Encode(before) == SaveRepository.Encode(after)) return true;
+            try { saves.Save(after); return true; }
+            catch { profile.Restore(before); return false; }
+        }
+        public bool ResetProfile()
+        {
+            var empty = new ProfileMemento(Array.Empty<string>());
+            try { saves.Save(empty); }
+            catch { return false; }
+            profile.Restore(empty); LoadError = null; EndRun(); return true;
+        }
         public UnlockResult UnlockSummon(string id)
         {
             if (!IsKnownId(id)) return UnlockResult.InvalidSummonId;

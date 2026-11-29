@@ -17,6 +17,8 @@ namespace Gagan.Summons
         private SummonFacade facade;
         private RunSession session;
         private DatingController dating;
+        private System.Collections.Generic.Dictionary<string, RelationshipSnapshot> lastDatingState;
+        private bool datingSaveWarning;
         private GameObject visual;
         private PlayerHealthController playerHealth;
         private int lastHealth;
@@ -80,6 +82,7 @@ namespace Gagan.Summons
                 }
             }
             if (player == null) { EndRun(); return; }
+            if (started && facade.ActiveSummon == null) EndRun();
             if (playerHealth == null)
             {
                 playerHealth = player.GetComponent<PlayerHealthController>();
@@ -152,16 +155,37 @@ namespace Gagan.Summons
         {
             DatingFeature feature = FindAnyObjectByType<DatingFeature>();
             DatingController next = feature != null ? feature.Controller : null;
-            if (next == dating) return;
-            if (dating != null) dating.UnlockEarned -= OnUnlock;
+            if (next == dating) { SaveDating(); return; }
+            if (dating != null) { SaveDating(); dating.UnlockEarned -= OnUnlock; }
             dating = next;
-            if (dating != null) dating.UnlockEarned += OnUnlock;
+            if (dating != null)
+            {
+                facade.RestoreDatingProgress(dating);
+                lastDatingState = dating.CaptureState();
+                SaveDating();
+                dating.UnlockEarned += OnUnlock;
+            }
+        }
+        private void SaveDating()
+        {
+            if (dating == null || facade == null) return;
+            if (facade.SaveDatingProgress(dating))
+            { lastDatingState = dating.CaptureState(); datingSaveWarning = false; }
+            else if (!datingSaveWarning)
+            { Debug.LogWarning("Dating progress could not be saved; previous profile retained.", this); datingSaveWarning = true; }
         }
         private void OnUnlock(RelationshipUnlock reward)
         {
             string id = reward.Reward == "Summon unlocked: Orbiting Familiar" ? "orbiting" :
                 reward.Reward == "Summon unlocked: Hunting Summon" ? "hunting" : null;
-            if (id != null) message = facade.UnlockSummon(id).ToString();
+            if (facade.SaveDatingProgress(dating, reward, id))
+            { lastDatingState = dating.CaptureState(); message = "Relationship reward saved."; }
+            else
+            {
+                if (lastDatingState != null) dating.RestoreState(lastDatingState);
+                message = "Save failed; previous relationship progress restored.";
+                Debug.LogWarning(message, this);
+            }
         }
         public UnlockResult UnlockSummon(string id) => facade.UnlockSummon(id);
         public void SetDemoRunActive(bool active) { demoRunEnabled = active; if (!active) EndRun(); }
@@ -170,15 +194,29 @@ namespace Gagan.Summons
             if (!facade.IsUnlocked(id)) return false;
             EndRun(); selectedId = id; return true;
         }
+        public bool ResetProfile()
+        {
+            if (!facade.ResetProfile()) return false;
+            EndRun();
+            if (dating != null)
+            {
+                var defaults = new System.Collections.Generic.Dictionary<string, RelationshipSnapshot>();
+                foreach (var suitor in dating.GetSuitors())
+                    defaults.Add(suitor.Id, new RelationshipSnapshot(0, (RelationshipStage)0, 0));
+                dating.RestoreState(defaults); lastDatingState = defaults;
+                DatingFeature.ClearCarryOver();
+            }
+            return true;
+        }
         public void EndRun()
         {
             facade?.EndRun(); started = false;
             if (visual != null) { visual.SetActive(false); Destroy(visual); visual = null; }
         }
-        private void OnDisable() { EndRun(); }
+        private void OnDisable() { SaveDating(); EndRun(); }
         private void OnDestroy()
         {
-            EndRun(); if (dating != null) dating.UnlockEarned -= OnUnlock;
+            SaveDating(); EndRun(); if (dating != null) dating.UnlockEarned -= OnUnlock;
             if (generatedSprite != null) Destroy(generatedSprite);
             if (generatedTexture != null) Destroy(generatedTexture);
         }

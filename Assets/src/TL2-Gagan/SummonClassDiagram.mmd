@@ -24,6 +24,8 @@ classDiagram
   ISummonSaveRepository <|.. PlayerPrefsSaveRepository
   SaveRepository --> ProfileMemento : stores snapshots
   PlayerProfile ..> ProfileMemento : captures and restores
+  ProfileMemento --> RelationshipSnapshot : stores snapshot data
+  ProfileMemento --> PermanentBonusRecord : stores reward records
   ISummonAttackService <|-- ISummonRunAttackService
   ISummonRunAttackService <|.. SummonWeaponAdapter
   SummonWeaponAdapter --> WeaponBase : delegates firing rules

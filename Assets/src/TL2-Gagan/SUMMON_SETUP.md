@@ -30,6 +30,9 @@ back the profile; duplicate/unknown unlocks change nothing.
 
 PermanentBonus is captured/restored as summon profile data. Current definitions
 award no nonzero bonus and do not alter TL6 player statistics.
+The profile also stores deduplicated permanent reward records from TL5. Read
+them with `SummonFacade.GetPermanentBonuses()`; TL6 owns conversion into player
+stat modifiers. Storing a bonus record is not evidence that a stat was applied.
 
 ## Team integration
 
@@ -48,6 +51,12 @@ the helper; the next scene reloads the profile from disk.
   strings for Orbiting Familiar and Hunting Summon map to orbiting/hunting.
   Totem and Revenge can be awarded with UnlockSummon(id); TL5 currently has no
   reward for them. Standalone DatingMVP's private controller is not hooked.
+  DatingFeature progress is captured periodically when changed and when leaving
+  the phase; it is restored through DatingController.RestoreState on next entry.
+  Unlocks, relationship snapshots and permanent rewards save as one transaction.
+  A failed reward save restores the previous relationship state. The existing
+  TL5 snapshot represents affection, stage and gift count, not full gift objects;
+  TL5's RestoreState reconstructs affection/stage and clears its gift-history list.
 - TL2: typed AttackRequest goes through SummonWeaponAdapter. PistolWeapon owns
   range, ammo, cooldown and reload. A new run gets a fresh weapon.
 - Enemies: candidates are existing EnemyHealth components, refreshed every 0.25s
@@ -57,13 +66,19 @@ the helper; the next scene reloads the profile from disk.
 
 Controller methods for teammates: UnlockSummon(id), SelectSummon(id), EndRun().
 ConfigureScene(player, repository) lets a host supply its own persistent store.
+`ResetProfile()` saves a fresh profile transactionally, stops its runtime helper,
+and resets a currently connected dating controller. It is an explicit host API;
+no user profile is reset automatically when entering the demo.
 IDs: orbiting, hunting, totem, revenge. No teammate source files were rewritten.
 Unlocked companions can also be selected in the bottom-right gameplay panel.
 
 ## Save data and failures
 
 `Application.persistentDataPath/gagan-summons-v1.json` stores unlock IDs and
-permanent summon bonus data, not runtime positions/targets/timers. A temporary
+permanent summon bonus data, relationship snapshots and permanent reward records,
+not runtime positions/targets/timers. Schema version 2 reads version-one summon
+profiles without losing their unlocks. The existing v1 filename/key is retained
+so older saves are found. A temporary
 file atomically replaces the old save, retaining a .bak. Corrupt/unsupported
 saves report an error and block overwriting the original. Desktop builds use
 the file repository. Web builds use Unity PlayerPrefs (browser IndexedDB) with
@@ -77,6 +92,9 @@ Run **Window > General > Test Runner > EditMode > Gagan.Tests**. Tests cover 200
 disk cycles, 100 duplicate requests, 100 polymorphic calls, 100 invalid targets,
 100 model cleanup cycles, 50 forced failures, snapshot isolation, orbit geometry,
 movement, pause/revenge gating and weapon range/cooldown.
+Additional checks round-trip full relationship/reward snapshots, migrate a v1
+profile, deduplicate bonuses, and verify transactional profile reset and failed
+dating-save rollback.
 
 The runtime test also enters Play Mode and checks 100 real helper cleanup cycles.
 The team integration test covers run start/end, pause, health/revenge, death and

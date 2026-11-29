@@ -1,6 +1,6 @@
 # Summon verification — November 29, 2026
 
-Unity 6000.5.10f1, Windows desktop. Full integration run: **44 passed,
+Unity 6000.5.10f1, Windows desktop. Full profile/integration run: **48 passed,
 0 failed**, including the Gagan tests and existing teammate tests. The runtime
 test enters Play Mode and stops/restarts the actual scene helper 100 times.
 
@@ -28,6 +28,8 @@ Two defects caught during verification:
 The team integration test exercises the real RunSessionRunner, pause/resume,
 PlayerHealthController damage/death, and DatingController's Warm-stage unlock
 event, using an in-memory repository to isolate player progress.
+The follow-up adds schema migration, full relationship snapshot/reward round-trip,
+bonus deduplication, transactional profile reset and failed dating reward rollback.
 
 Scope of evidence: the PlayerPrefs repository round-trip passes in the Editor;
 it is not evidence of persistence in a deployed browser build. Complete production
@@ -36,6 +38,8 @@ currently awards Orbiting and Hunting only; Totem/Revenge have a public unlock
 API but need reward decisions by the team. Existing definitions award no nonzero
 permanent bonus. No completed team integration or grading outcome is implied by
 passing the isolated tests.
+TL5 permanent bonus rewards are persisted as plain records for TL6's stat intake;
+the summon layer does not itself apply HP or Might changes to teammate data.
 
 AI assistance produced substantial code, tests and documentation in this change.
 Keep this record with the actual conversation; the student must review and be

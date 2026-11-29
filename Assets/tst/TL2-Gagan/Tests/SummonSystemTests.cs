@@ -202,4 +202,78 @@ public class SummonSystemTests
         }
         finally { PlayerPrefs.DeleteKey(key); PlayerPrefs.Save(); }
     }
+    [Test]
+    public void FullProfileRoundTripsRelationshipsAndPermanentRewardRecords()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "gagan-full-" + Guid.NewGuid());
+        try
+        {
+            var dates = new System.Collections.Generic.Dictionary<string, RelationshipSnapshot> {
+                { "shrimp", new RelationshipSnapshot(10, RelationshipStage.Warm, 2) }
+            };
+            var bonuses = new[] { new PermanentBonusRecord("shrimp", RelationshipStage.Tolerating,
+                "Permanent bonus: +5 max HP") };
+            var snapshot = new ProfileMemento(new[] { "orbiting" }, 3, dates, bonuses);
+            dates.Clear(); snapshot.Relationships.Clear(); snapshot.Rewards[0] = null;
+            var repository = new SaveRepository(Path.Combine(directory, "profile.json"));
+            repository.Save(snapshot);
+            var loaded = repository.Load();
+            Assert.AreEqual(10, loaded.Relationships["shrimp"].Affection);
+            Assert.AreEqual(RelationshipStage.Warm, loaded.Relationships["shrimp"].Stage);
+            Assert.AreEqual(2, loaded.Relationships["shrimp"].GiftsGiven);
+            Assert.AreEqual("Permanent bonus: +5 max HP", loaded.Rewards[0].Reward);
+            Assert.AreEqual(3, loaded.PermanentBonus);
+        }
+        finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+    }
+    [Test]
+    public void VersionOneMigratesWithoutLosingExistingUnlocks()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "gagan-migration-" + Guid.NewGuid());
+        string path = Path.Combine(directory, "profile.json");
+        try
+        {
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(path, "{\"version\":1,\"unlockedIds\":[\"hunting\"],\"permanentBonus\":2}");
+            var repository = new SaveRepository(path);
+            var migrated = repository.Load();
+            Assert.AreEqual(0, migrated.Relationships.Count);
+            Assert.AreEqual(0, migrated.Rewards.Length);
+            Assert.AreEqual(2, migrated.PermanentBonus);
+            CollectionAssert.AreEqual(new[] { "hunting" }, migrated.UnlockedIds);
+            repository.Save(migrated);
+            StringAssert.Contains("\"version\": 2", File.ReadAllText(path));
+        }
+        finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+    }
+    [Test]
+    public void BonusRegistrationIsIdempotentAndFailedDatingSaveRollsBackProfile()
+    {
+        var repository = new MemorySave(); var facade = new SummonFacade(repository);
+        var dating = new DatingController(); dating.EnterDatingPhase();
+        var award = new RelationshipUnlock(dating.CurrentSuitor.Id, RelationshipStage.Tolerating,
+            "Permanent bonus: +5 max HP");
+        for (int i = 0; i < 5; i++) Assert.IsTrue(facade.SaveDatingProgress(dating, award));
+        Assert.AreEqual(1, facade.GetPermanentBonuses().Length);
+        var originalStage = facade.CaptureProfile().Relationships[dating.CurrentSuitor.Id].Stage;
+        repository.Fail = true;
+        dating.CurrentSuitor.State.Restore(new RelationshipSnapshot(10, RelationshipStage.Warm, 0));
+        Assert.IsFalse(facade.SaveDatingProgress(dating, null, "orbiting"));
+        Assert.IsFalse(facade.IsUnlocked("orbiting"));
+        Assert.AreEqual(originalStage, facade.CaptureProfile().Relationships[dating.CurrentSuitor.Id].Stage);
+        Assert.AreEqual(1, facade.GetPermanentBonuses().Length);
+    }
+    [Test]
+    public void ResetIsTransactionalAndClearsAllProfileDataOnlyAfterSaveSucceeds()
+    {
+        var repository = new MemorySave(); var facade = new SummonFacade(repository);
+        facade.UnlockSummon("orbiting"); facade.InitializeRun("orbiting", Vector2.zero);
+        repository.Fail = true; Assert.IsFalse(facade.ResetProfile());
+        Assert.IsTrue(facade.IsUnlocked("orbiting")); Assert.IsNotNull(facade.ActiveSummon);
+        repository.Fail = false; Assert.IsTrue(facade.ResetProfile());
+        Assert.IsFalse(facade.IsUnlocked("orbiting")); Assert.IsNull(facade.ActiveSummon);
+        Assert.AreEqual(0, repository.Load().UnlockedIds.Length);
+        Assert.AreEqual(0, facade.CaptureProfile().Relationships.Count);
+        Assert.AreEqual(0, facade.GetPermanentBonuses().Length);
+    }
 }
