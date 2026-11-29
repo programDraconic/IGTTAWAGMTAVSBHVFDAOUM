@@ -3,7 +3,7 @@ using System;
 // Small supporting types referenced by the class diagram.
 // Plain C# on purpose: tests can create them with `new`.
 
-public enum PauseReason { Player, LevelUp, System }
+public enum PauseReason { Player, LevelUp, System, Shop }
 
 public enum EndReason { PlayerDied, Victory, Quit }
 
