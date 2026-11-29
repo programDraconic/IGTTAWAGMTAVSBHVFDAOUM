@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/scenes/S0-Main-Menu.unity
+    path: Assets/scenes/S0-MainMenu.unity
     guid: 644074d3eaa013b4fb8f0b613ba46b48
   - enabled: 1
     path: Assets/scenes/S1-Tutorial.unity
@@ -29,5 +29,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/scenes/S3-S7-GameplayLoop.unity
     guid: face7fd56728d3147ad0775901fc49e2
+  - enabled: 1
+    path: Assets/scenes/RuntimeEnvironment.unity
+    guid: 3b7b598585f9b844ea69ae76fd271c8f
+  - enabled: 1
+    path: Assets/scenes/S9-Loss.unity
+    guid: f674eb3c6f0ba944d8c8a7ccf820f771
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

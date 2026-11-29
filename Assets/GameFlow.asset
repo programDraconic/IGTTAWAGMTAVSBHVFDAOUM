@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ae766cdd26e26645b589343ebe87df4, type: 3}
+  m_Name: GameFlow
+  m_EditorClassIdentifier: Adam.Game::GameFlow
+  mainMenuScene: S0-MainMenu
+  steps:
+  - sceneName: S1-Tutorial
+    type: 0
+    onFailure: 1
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S2,S8-Chapel
+    type: 1
+    onFailure: 2
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-RunGun-Transition
+    type: 2
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-GameplayLoop
+    type: 3
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-Dating
+    type: 4
+    onFailure: 2
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-GameplayLoop
+    type: 3
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-Dating
+    type: 4
+    onFailure: 2
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-GameplayLoop
+    type: 3
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-Dating
+    type: 4
+    onFailure: 2
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-GameplayLoop
+    type: 3
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-Dating
+    type: 4
+    onFailure: 2
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-GameplayLoop
+    type: 3
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S3-S7-Dating
+    type: 4
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 1
+  - sceneName: S2,S8-Chapel
+    type: 5
+    onFailure: 2
+    spawnPoolMultiplier: 1
+    usesCountdown: 0
+  lossStep:
+    sceneName: S9-Loss
+    type: 6
+    onFailure: 0
+    spawnPoolMultiplier: 1
+    usesCountdown: 0
