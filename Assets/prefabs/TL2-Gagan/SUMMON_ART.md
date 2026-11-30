@@ -27,3 +27,7 @@ Runtime checks select all four companions, verify distinct resource sprites,
 white renderer color and consistent world size. No attack, saving or unlock
 rules were changed for the artwork. AI assistance must remain disclosed with
 the project's interaction record; no third-party asset license is asserted.
+
+Verified November 29: 49 tests passed before the team scene-flow update; after
+merging that update and adapting the integration test to explicit StartRun, all
+95 tests passed. All four sprites were also observed in the open Unity demo.

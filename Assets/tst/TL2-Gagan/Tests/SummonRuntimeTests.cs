@@ -98,6 +98,8 @@ public class SummonRuntimeTests
         controller.ConfigureScene(player.transform, repository);
         var runnerObject = new GameObject("integration runner");
         var runner = runnerObject.AddComponent<RunSessionRunner>();
+        if (!runner.Session.IsRunActive)
+            Assert.IsTrue(runner.Session.StartRun(runner.Handle.RunId));
         runner.Session.TransitionTo(new PlayingState());
         yield return null;
         yield return null;
