@@ -8,6 +8,36 @@ using UnityEngine.TestTools;
 
 public class SummonRuntimeTests
 {
+    [UnityTest]
+    public IEnumerator EveryCompanionUsesItsOwnUntintedArtAtConsistentWorldSize()
+    {
+        yield return new EnterPlayMode();
+        EditorSceneManager.LoadSceneInPlayMode("Assets/src/TL2-Gagan/SummonCompleteDemo.unity",
+            new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+        var controller = Object.FindAnyObjectByType<SummonGameController>();
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var ids = new[] { "orbiting", "hunting", "totem", "revenge" };
+        controller.ConfigureScene(player.transform, new MemoryRepository {
+            Saved = new ProfileMemento(ids)
+        });
+        var seen = new System.Collections.Generic.HashSet<Sprite>();
+        foreach (string id in ids)
+        {
+            Assert.IsTrue(controller.SelectSummon(id));
+            yield return null;
+            yield return null;
+            var view = GameObject.Find("Gagan " + id).GetComponent<SpriteRenderer>();
+            var expected = Resources.Load<Sprite>("GaganSummons/" + id);
+            Assert.IsNotNull(expected, id + " art must be included in builds.");
+            Assert.AreSame(expected, view.sprite);
+            Assert.IsTrue(seen.Add(view.sprite), "Each type needs distinct art.");
+            Assert.AreEqual(Color.white, view.color, "Do not tint the colored sprites.");
+            Assert.That(Mathf.Max(view.bounds.size.x, view.bounds.size.y), Is.EqualTo(0.85f).Within(0.02f));
+        }
+        controller.EndRun();
+        yield return new ExitPlayMode();
+    }
     private sealed class MemoryRepository : ISummonSaveRepository
     {
         public ProfileMemento Saved = new ProfileMemento(new[] { "revenge" });

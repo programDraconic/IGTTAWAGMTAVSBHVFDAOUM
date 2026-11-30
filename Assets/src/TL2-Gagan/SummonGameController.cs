@@ -123,10 +123,15 @@ namespace Gagan.Summons
                 if (orbitOnly != null) orbitOnly.enabled = false;
                 var renderer = visual.GetComponent<SpriteRenderer>();
                 if (renderer == null) renderer = visual.AddComponent<SpriteRenderer>();
-                renderer.sprite = summonSprite != null ? summonSprite : CreateCircle();
-                renderer.color = selectedId == "revenge" ? Color.magenta : Color.cyan;
+                Sprite companionArt = Resources.Load<Sprite>("GaganSummons/" + selectedId);
+                renderer.sprite = companionArt != null ? companionArt :
+                    (summonSprite != null ? summonSprite : CreateCircle());
+                renderer.color = companionArt != null ? Color.white :
+                    (selectedId == "revenge" ? Color.magenta : Color.cyan);
                 renderer.sortingOrder = 10;
-                visual.transform.localScale = Vector3.one * 0.4f;
+                float artSize = Mathf.Max(renderer.sprite.bounds.size.x, renderer.sprite.bounds.size.y);
+                visual.transform.localScale = Vector3.one *
+                    (companionArt != null ? 0.85f / Mathf.Max(0.01f, artSize) : 0.4f);
             }
             if ((session != null && !session.CurrentState.RunsSimulation) || Time.deltaTime <= 0f) return;
             if (Time.time >= searchAt)
