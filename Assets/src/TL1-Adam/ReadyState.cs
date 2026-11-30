@@ -3,6 +3,9 @@ public class ReadyState : RunState
 {
     private float remaining;
 
+    // Seconds left on the countdown (the Ready overlay shows this).
+    public float Remaining { get { return remaining; } }
+
     public override void EnterState(RunSession session)
     {
         remaining = session != null ? session.Config.CountdownSeconds : 0f;

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // Stress-test prefab for TL1: a minimal "feature" that registers with the
@@ -25,14 +26,22 @@ public class StressDummy : MonoBehaviour, IGameplayFeature
         TotalTicks = 0;
     }
 
-    void Start()
+    IEnumerator Start()
     {
+        // In dev-bootstrap mode the runner can load a frame or two after this scene.
+        float waited = 0f;
+        while (RunSessionRunner.Instance == null && waited < 2f)
+        {
+            waited += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
         RunSessionRunner runner = RunSessionRunner.Instance;
         if (runner == null)
         {
             Debug.LogWarning("StressDummy: no RunSessionRunner in the scene.");
             enabled = false;
-            return;
+            yield break;
         }
 
         session = runner.Session;
