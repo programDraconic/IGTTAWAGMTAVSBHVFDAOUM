@@ -13,4 +13,12 @@ MonoBehaviour:
   m_Name: CrystalDropTable
   m_EditorClassIdentifier: Michael.Game::CrystalDropTable
   dropChance: 1
-  entries: []
+  entries:
+  - crystalPrefab: {fileID: 5947037208296799862, guid: f6da8248f7c262d4a91ec11cc9e9c010, type: 3}
+    weight: 10
+    minCount: 1
+    maxCount: 2
+  - crystalPrefab: {fileID: 5947037208296799862, guid: 065c4ef846114ee4681b6e7e8480ed22, type: 3}
+    weight: 5
+    minCount: 1
+    maxCount: 2

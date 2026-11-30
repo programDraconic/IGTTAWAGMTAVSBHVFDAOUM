@@ -7857,6 +7857,8 @@ GameObject:
   - component: {fileID: 579603959}
   - component: {fileID: 579603960}
   - component: {fileID: 579603961}
+  - component: {fileID: 579603963}
+  - component: {fileID: 579603962}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -8048,6 +8050,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.125, y: 1.875}
   m_EdgeRadius: 0
+--- !u!114 &579603962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579603955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7107fd7607fe4b94caa5fe5a916f9efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Michael.Game::CrystalMagnet
+  magnetRadius: 4
+  pullSpeed: 9
+  pickupDistance: 0.35
+  crystalLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &579603963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579603955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c711c3b6898ab9d49b8b1009e6a92a07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Michael.Game::PlayerCrystals
+  crystals: 0
 --- !u!1 &610888827
 GameObject:
   m_ObjectHideFlags: 0
@@ -10815,6 +10848,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1285184747}
   - component: {fileID: 1285184746}
+  - component: {fileID: 1285184748}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -10849,6 +10883,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1285184748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285184745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc172b978db481e4782f627a5f2b4c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Michael.Game::XPBarHUD
+  barWidth: 360
+  barHeight: 24
+  bottomPadding: 24
+  fillColor: {r: 0.25, g: 0.7, b: 1, a: 1}
+  backgroundColor: {r: 0.08, g: 0.1, b: 0.16, a: 0.9}
 --- !u!1 &1298467726
 GameObject:
   m_ObjectHideFlags: 0

@@ -22,15 +22,20 @@ public class CrystalDropTable : ScriptableObject
     {
         prefab = null;
         count = 0;
-        if (UnityEngine.Random.value > dropChance || entries == null) return false;
+
+        if (entries == null || entries.Length == 0)
+        { Debug.LogWarning($"{name}: no entries.", this); return false; }
+
+        if (UnityEngine.Random.value > dropChance)
+        { Debug.Log($"{name}: failed drop chance ({dropChance}).", this); return false; }
 
         int totalWeight = 0;
         foreach (Entry entry in entries)
-        {
             if (entry != null && entry.crystalPrefab != null && entry.weight > 0)
                 totalWeight += entry.weight;
-        }
-        if (totalWeight <= 0) return false;
+
+        if (totalWeight <= 0)
+        { Debug.LogWarning($"{name}: total weight is 0 (missing prefab or weight 0).", this); return false; }
 
         int roll = UnityEngine.Random.Range(0, totalWeight);
         foreach (Entry entry in entries)
@@ -43,6 +48,8 @@ public class CrystalDropTable : ScriptableObject
             int lower = Mathf.Max(0, entry.minCount);
             int upper = Mathf.Max(lower, entry.maxCount);
             count = UnityEngine.Random.Range(lower, upper + 1);
+            if (count <= 0)
+                Debug.LogWarning($"{name}: rolled count 0 (min/max are 0).", this);
             return count > 0;
         }
         return false;
