@@ -5,12 +5,19 @@ public class RelationshipState
     private int affection;
     private RelationshipStage stage;
     private readonly List<Gift> giftHistory = new List<Gift>();
+    private int restoredGifts;
 
     private static readonly int[] Thresholds = { 0, 4, 10, 18, 28 };
 
     public int Affection { get { return affection; } }
     public RelationshipStage Stage { get { return stage; } }
     public IReadOnlyList<Gift> GiftHistory { get { return giftHistory; } }
+    public int GiftsGiven { get { return restoredGifts + giftHistory.Count; } }
+
+    public bool HasDated
+    {
+        get { return GiftsGiven > 0 || affection > 0 || stage != RelationshipStage.Hostile; }
+    }
 
     public void Record(Gift gift, int delta)
     {
@@ -38,7 +45,7 @@ public class RelationshipState
 
     public RelationshipSnapshot Capture()
     {
-        return new RelationshipSnapshot(affection, stage, giftHistory.Count);
+        return new RelationshipSnapshot(affection, stage, GiftsGiven);
     }
 
     public void Restore(RelationshipSnapshot snapshot)
@@ -46,6 +53,7 @@ public class RelationshipState
         affection = snapshot.Affection;
         stage = snapshot.Stage;
         giftHistory.Clear();
+        restoredGifts = snapshot.GiftsGiven;
     }
 }
 

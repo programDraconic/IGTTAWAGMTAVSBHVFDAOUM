@@ -7,6 +7,13 @@ public class SuitorView : MonoBehaviour
     private int slot;
     private string lastLine = "";
     private Mood lastMood = Mood.Neutral;
+    private Texture2D portrait;
+
+    private Texture2D LoadPortrait(Mood mood)
+    {
+        Texture2D t = Resources.Load<Texture2D>("Portraits/" + suitor.Id + "_" + mood);
+        return t != null ? t : Resources.Load<Texture2D>("Portraits/" + suitor.Id);
+    }
 
     public void Bind(Suitor boundSuitor, int slotIndex, DatingController owningController)
     {
@@ -16,6 +23,7 @@ public class SuitorView : MonoBehaviour
         gameObject.name = "SuitorCard - " + boundSuitor.DisplayName;
         lastLine = "";
         lastMood = Mood.Neutral;
+        portrait = LoadPortrait(Mood.Neutral);
     }
 
     private void Select()
@@ -36,7 +44,10 @@ public class SuitorView : MonoBehaviour
 
         GUI.Box(new Rect(x, y, w, DatingUi.CardHeight), GUIContent.none);
 
-        float cy = y + pad;
+        float portraitHeight = 150f * s;
+        if (portrait != null)
+            GUI.DrawTexture(new Rect(x + pad, y + pad, inner, portraitHeight), portrait, ScaleMode.ScaleToFit);
+        float cy = y + pad + portraitHeight;
         GUI.Label(new Rect(x + pad, cy, inner, 32f * s), suitor.DisplayName, DatingUi.Title);
         cy += 36f * s;
 
@@ -85,5 +96,6 @@ public class SuitorView : MonoBehaviour
         if (reaction == null) return;
         lastLine = reaction.Line;
         lastMood = reaction.Mood;
+        portrait = LoadPortrait(reaction.Mood);
     }
 }

@@ -34,6 +34,11 @@ public class DatingController
         return suitors.ToArray();
     }
 
+    public Suitor[] GetDatedSuitors()
+    {
+        return suitors.FindAll(s => s.State.HasDated).ToArray();
+    }
+
     public Suitor CurrentSuitor
     {
         get { return suitors.Count == 0 ? null : suitors[current]; }
