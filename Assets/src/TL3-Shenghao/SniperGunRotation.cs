@@ -1,3 +1,4 @@
+
 // Created by ChatGPT for the Shrimp Game project.
 using UnityEngine;
 
@@ -11,12 +12,17 @@ public class SniperGunRotation : MonoBehaviour
     [Header("Start Settings")]
     [SerializeField] private bool startMovingUp = true;
 
+    [Header("Rotation Control")]
+    [SerializeField] private bool canRotate = true;
+
     private float currentAngle;
     private int direction;
 
+    public bool IsRotating => canRotate;
+
     private void Start()
     {
-        // Ensure valid angle range
+        // Ensure valid angle range.
         if (minAngle > maxAngle)
         {
             float temp = minAngle;
@@ -24,7 +30,9 @@ public class SniperGunRotation : MonoBehaviour
             maxAngle = temp;
         }
 
-        currentAngle = startMovingUp ? minAngle : maxAngle;
+        currentAngle = startMovingUp
+            ? minAngle : maxAngle;
+
         direction = startMovingUp ? 1 : -1;
 
         transform.localRotation =
@@ -33,6 +41,10 @@ public class SniperGunRotation : MonoBehaviour
 
     private void Update()
     {
+        // Stop rotation during warning and attack.
+        if (!canRotate)
+            return;
+
         float speed = Mathf.Max(0f, rotationSpeed);
 
         float targetAngle =
@@ -51,5 +63,19 @@ public class SniperGunRotation : MonoBehaviour
         {
             direction *= -1;
         }
+    }
+
+    public void PauseRotation()
+    {
+        canRotate = false;
+
+        Debug.Log("Sniper: Gun rotation paused.");
+    }
+
+    public void ResumeRotation()
+    {
+        canRotate = true;
+
+        Debug.Log("Sniper: Gun rotation resumed.");
     }
 }
