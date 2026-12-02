@@ -35,3 +35,7 @@ Regressions caught while developing this feature: reused File.Replace backup
 paths could fail during repeated saves on Windows; the demo Stop button could
 accidentally reactivate the summon through production fallback logic. See the
 feature's VERIFICATION.md for observed results and remaining release checks.
+
+Follow-up combat coverage includes Hunting pursuit, both normal-enemy kills,
+real dating unlocks at Warm/Betrothed, snapshot reload, and companion switching.
+The fixture measures actual simulation frames and uses temporary profiles.

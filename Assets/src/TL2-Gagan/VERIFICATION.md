@@ -61,3 +61,26 @@ unlock, persistence, and the companion appearing in the tutorial. Dating's
 Back to the fight still opens a blank S3-S7-GameplayLoop scene; the full team
 flow remains an integration limitation. This verification does not claim that
 the whole game is finished or that WebGL has been validated.
+
+## December 2 follow-up: Hunting and both dating unlocks
+
+The complete local EditMode suite now passes 129 tests (zero failures/skips).
+The combat fixture runs both Orbiting and Hunting against the production normal
+enemy prefab with player shooting disabled. Hunting approaches the enemy over
+one measured second of simulation; both respect weapon range and pause, and
+kill/despawn the enemy. Explicit frame/time loops avoid premature assertions
+when an EditMode coroutine enters Play Mode.
+
+A separate integration check uses the real DatingFeature and Blood Vial gifts:
+Warm unlocks Orbiting; Betrothed unlocks Hunting; saved snapshots retain both;
+companion selection replaces the previous visual. Temporary profiles isolate
+this check from the player's save. AI assisted with these tests.
+
+Remaining team integration gaps observed, not claimed fixed:
+- Dating's Back to the fight loads a blank GameplayLoop scene.
+- ShrimpSniper.prefab does not contain the EnemyHealth component searched by
+  summons; the verified normal enemy prefab does. Sniper damage needs a shared
+  health connection before summon combat can cover that enemy type.
+- GitHub run 46958761937 passed its 127 EditMode tests, but failed the separate
+  PlayMode EnemyMapLocationTests.TC16_NormalEnemiesInsideMap and
+  TC18_NormalEnemiesNotInsideWalls: no enemies found in S1-Tutorial.

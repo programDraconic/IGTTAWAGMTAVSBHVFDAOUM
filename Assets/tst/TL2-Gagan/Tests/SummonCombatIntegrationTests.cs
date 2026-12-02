@@ -9,14 +9,21 @@ using UnityEngine.TestTools;
 
 public class SummonCombatIntegrationTests
 {
-    private sealed class UnlockedOrbitingProfile : ISummonSaveRepository
+    private sealed class UnlockedSummonProfile : ISummonSaveRepository
     {
-        public ProfileMemento Load() => new ProfileMemento(new[] { "orbiting" });
+        private readonly string id;
+        public UnlockedSummonProfile(string id) { this.id = id; }
+        public ProfileMemento Load() => new ProfileMemento(new[] { id });
         public void Save(ProfileMemento snapshot) { }
     }
 
     [UnityTest]
-    public IEnumerator OrbitingHitsRealEnemyPrefabOnlyInRangeAndWhilePlaying()
+    public IEnumerator OrbitingHitsRealEnemyPrefabOnlyInRangeAndWhilePlaying() => VerifyCombat("orbiting");
+
+    [UnityTest]
+    public IEnumerator HuntingChasesAndHitsRealEnemyOnlyWhilePlaying() => VerifyCombat("hunting");
+
+    private IEnumerator VerifyCombat(string id)
     {
         yield return new EnterPlayMode();
         LaunchIntent.Begin(LaunchMode.NewGame);
@@ -45,16 +52,16 @@ public class SummonCombatIntegrationTests
             existing.gameObject.SetActive(false);
         var controller = Object.FindAnyObjectByType<SummonGameController>();
         Assert.IsNotNull(controller);
-        controller.ConfigureScene(player.transform, new UnlockedOrbitingProfile());
+        controller.ConfigureScene(player.transform, new UnlockedSummonProfile(id));
         yield return null;
         yield return null;
         Assert.IsTrue(controller.HasRuntimeSummon);
-        Assert.AreEqual("orbiting", controller.Facade.ActiveSummon.SummonId);
+        Assert.AreEqual(id, controller.Facade.ActiveSummon.SummonId);
 
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/prefabs/TL3-Shenghao/Enemy.prefab");
         Assert.IsNotNull(prefab, "Use the teammate's actual enemy prefab, not a mock target.");
         var enemy = Object.Instantiate(prefab, player.transform.position + Vector3.right * 50f, Quaternion.identity);
-        enemy.name = "Orbiting combat verification enemy";
+        enemy.name = "Summon combat verification enemy";
         foreach (var behaviour in enemy.GetComponentsInChildren<MonoBehaviour>())
             if (behaviour.GetType().Name == "EnemyController") behaviour.enabled = false;
         var body = enemy.GetComponent<Rigidbody2D>();
@@ -64,17 +71,37 @@ public class SummonCombatIntegrationTests
         int hits = 0;
         Application.LogCallback observeHit = (message, trace, kind) =>
         {
-            if (message.StartsWith("Orbiting combat verification enemy: hit received;")) hits++;
+            if (message.StartsWith("Summon combat verification enemy: hit received;")) hits++;
         };
         Application.logMessageReceived += observeHit;
         try
         {
-            yield return new WaitForSeconds(1f);
-            Assert.AreEqual(0, hits, "Orbiting must not hit enemies outside its weapon range.");
+            if (id == "hunting")
+            {
+                deadline = Time.realtimeSinceStartup + 4f;
+                while (controller.Facade.ActiveSummon.LastBehavior == "Hunting: no valid target" &&
+                       Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.That(controller.Facade.ActiveSummon.LastBehavior, Does.StartWith("Hunting target:"),
+                    "The active enemy must be acquired by the periodic target scan.");
+            }
+            Vector2 before = controller.Facade.ActiveSummon.Position;
+            // Explicit frame loop measures a full second of simulation even when
+            // the EditMode runner enters Play Mode without changing runner type.
+            float simulated = Time.time + 1f;
+            deadline = Time.realtimeSinceStartup + 8f;
+            while (Time.time < simulated && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.GreaterOrEqual(Time.time, simulated, "Simulation must advance before checking movement.");
+            if (id == "hunting")
+                Assert.Less(Vector2.Distance(controller.Facade.ActiveSummon.Position, enemy.transform.position),
+                    Vector2.Distance(before, enemy.transform.position) - 2f, "Hunting must chase the target. Behavior=" + controller.Facade.ActiveSummon.LastBehavior +
+                    " state=" + runner.Session.CurrentState.GetType().Name + " enemyActive=" + health.isActiveAndEnabled +
+                    " scene=" + SceneManager.GetActiveScene().name);
+            Assert.AreEqual(0, hits, "Summons must not hit enemies outside weapon range.");
             Assert.IsTrue(enemy != null);
             Assert.IsTrue(runner.Session.RequestPause(PauseReason.Player));
-            enemy.transform.position = player.transform.position + Vector3.right;
-            yield return new WaitForSecondsRealtime(0.6f);
+            enemy.transform.position = (Vector3)controller.Facade.ActiveSummon.Position + Vector3.right;
+            deadline = Time.realtimeSinceStartup + 0.6f;
+            while (Time.realtimeSinceStartup < deadline) yield return null;
             Assert.AreEqual(0, hits, "Paused summons must not damage enemies.");
             Assert.IsTrue(enemy != null);
             Assert.IsTrue(runner.Session.Resume());
@@ -90,6 +117,71 @@ public class SummonCombatIntegrationTests
             if (enemy != null) Object.Destroy(enemy);
             Time.timeScale = 1f;
         }
+        yield return new ExitPlayMode();
+    }
+    private sealed class RelationshipProfile : ISummonSaveRepository
+    {
+        public ProfileMemento Saved = new ProfileMemento(new string[0]);
+        public ProfileMemento Load() => Saved;
+        public void Save(ProfileMemento snapshot) { Saved = snapshot; }
+    }
+
+    [UnityTest]
+    public IEnumerator RealDatingRewardsUnlockBothSummonsAndSelectionReplacesView()
+    {
+        yield return new EnterPlayMode();
+        LaunchIntent.Begin(LaunchMode.NewGame);
+        EditorSceneManager.LoadSceneInPlayMode("Assets/scenes/RuntimeEnvironment.unity",
+            new LoadSceneParameters(LoadSceneMode.Single));
+        float deadline = Time.realtimeSinceStartup + 12f;
+        while ((RunSessionRunner.Instance == null || !RunSessionRunner.Instance.Session.IsRunActive ||
+                !RunSessionRunner.Instance.Session.CurrentState.RunsSimulation) &&
+               Time.realtimeSinceStartup < deadline) yield return null;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var controller = Object.FindAnyObjectByType<SummonGameController>();
+        Assert.IsNotNull(player);
+        Assert.IsNotNull(controller);
+        var profile = new RelationshipProfile();
+        controller.ConfigureScene(player.transform, profile);
+        DatingFeature.ClearCarryOver();
+        var datingObject = new GameObject("Dating reward verification");
+        var dating = datingObject.AddComponent<DatingFeature>();
+        deadline = Time.realtimeSinceStartup + 0.4f;
+        while (Time.realtimeSinceStartup < deadline) yield return null;
+        Assert.IsFalse(controller.HasRuntimeSummon, "Companions must not run during dating.");
+        Assert.IsFalse(controller.Facade.IsUnlocked("orbiting"));
+        Assert.IsFalse(controller.Facade.IsUnlocked("hunting"));
+        dating.Controller.OfferGift(Gift.BloodVial);
+        Assert.IsTrue(dating.Controller.Advance());
+        Assert.IsFalse(controller.Facade.IsUnlocked("orbiting"));
+        dating.Controller.OfferGift(Gift.BloodVial);
+        Assert.IsTrue(dating.Controller.Advance());
+        Assert.AreEqual(RelationshipStage.Warm, dating.Controller.CurrentSuitor.State.Stage);
+        Assert.IsTrue(controller.Facade.IsUnlocked("orbiting"));
+        Assert.IsFalse(controller.Facade.IsUnlocked("hunting"));
+        for (int i = 0; i < 4; i++) dating.Controller.OfferGift(Gift.BloodVial);
+        Assert.IsTrue(dating.Controller.Advance());
+        Assert.IsTrue(dating.Controller.Advance());
+        Assert.AreEqual(RelationshipStage.Betrothed, dating.Controller.CurrentSuitor.State.Stage);
+        CollectionAssert.AreEquivalent(new[] { "orbiting", "hunting" }, profile.Saved.UnlockedIds);
+        Object.Destroy(datingObject);
+        deadline = Time.realtimeSinceStartup + 0.4f;
+        while (Time.realtimeSinceStartup < deadline) yield return null;
+        DatingFeature.ClearCarryOver();
+        // Recreate the facade from the saved snapshot, then exercise the same
+        // selection method used by the in-game companion buttons.
+        controller.ConfigureScene(player.transform, profile);
+        Assert.IsTrue(controller.SelectSummon("hunting"));
+        yield return null;
+        yield return null;
+        Assert.IsNotNull(GameObject.Find("Gagan hunting"));
+        Assert.IsNull(GameObject.Find("Gagan orbiting"));
+        Assert.IsTrue(controller.SelectSummon("orbiting"));
+        yield return null;
+        yield return null;
+        Assert.IsNotNull(GameObject.Find("Gagan orbiting"));
+        Assert.IsNull(GameObject.Find("Gagan hunting"));
+        controller.EndRun();
         yield return new ExitPlayMode();
     }
 }
