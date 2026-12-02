@@ -125,6 +125,20 @@ public class EnemyMapLocationTests
             walls = FindWallColliders(scene);
         }
 
+        // The authored tutorial enemy starts inactive until the player reaches
+        // the encounter (Y <= 20). Waiting at the entrance can never spawn it.
+        // Enter the real trigger region instead of bypassing activation.
+        if (!sniper)
+        {
+            var player = GameObject.FindGameObjectWithTag("Player");
+            Assert.IsNotNull(player, "The tutorial needs its authored player.");
+            player.transform.position = new Vector3(20.1f, 19.5f, player.transform.position.z);
+            var body = player.GetComponent<Rigidbody2D>();
+            if (body != null) body.position = player.transform.position;
+            Physics2D.SyncTransforms();
+            yield return null;
+        }
+
         // Wait for enemies to spawn.
         float deadline =
             Time.realtimeSinceStartup + SpawnTimeout;

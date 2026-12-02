@@ -168,6 +168,8 @@ namespace Gagan.Summons
             if (dating != null) { SaveDating(); dating.UnlockEarned -= OnUnlock; }
             dating = next;
             if (dating != null)
+                foreach (var demo in FindObjectsByType<PickupBindingDemo>()) demo.ShowDebugControls = false;
+            if (dating != null)
             {
                 facade.RestoreDatingProgress(dating);
                 lastDatingState = dating.CaptureState();
@@ -244,7 +246,7 @@ namespace Gagan.Summons
         {
             if (!showDemoControls)
             {
-                if (player == null || facade == null || dead) return;
+                if (player == null || facade == null || dead || Time.timeScale <= 0f) return;
                 string[] unlocked = facade.CaptureProfile().UnlockedIds;
                 if (unlocked.Length == 0) return;
                 System.Array.Sort(unlocked);

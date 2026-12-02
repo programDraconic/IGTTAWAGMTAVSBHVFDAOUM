@@ -14,6 +14,7 @@ public class EnemyHealth : MonoBehaviour
 
     private int hitsRemaining;
     private bool isDead;
+    public bool IsDead => isDead;
 
     private void Awake()
     {

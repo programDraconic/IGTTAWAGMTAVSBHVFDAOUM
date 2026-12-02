@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 // Attach to an active GameObject to test pickups and level-up choices.
 public class PickupBindingDemo : MonoBehaviour
 {
+    public bool ShowDebugControls { get; set; } = true;
     private Pickup current = new XPPickup();
     private PlayerStats player => PlayerStats.Shared;
     private readonly System.Random random = new System.Random();
@@ -36,45 +37,52 @@ private void Update()
     private void OnGUI()
     {
         if (player.PendingLevelUps > 0 && choices == null) StartCardSelection();
-        GUI.Label(new Rect(20, 20, 950, 25),
-            "Level: " + player.Level + " | XP: " + player.XP + "/" + player.XPToNextLevel +
-            " | Pending: " + player.PendingLevelUps + " | L = test level up");
-        GUI.Label(new Rect(20, 48, 950, 25),
-            "HP: " + player.Health + "/" + player.MaxHealth + " | Damage: " + player.Damage +
-            " | Armor: " + player.Armor + " | Move: " + player.MoveSpeed.ToString("F1") +
-            " | Attacks/sec: " + player.AttackSpeed.ToString("F1"));
-        GUI.Label(new Rect(20, 76, 950, 25),
-            "Shards: " + player.Shards + " | Pickup: " + current.GetType().Name);
-        GUI.Label(new Rect(20, 104, 1050, 25), lastResult);
+        if (ShowDebugControls)
+        {
+            GUI.Label(new Rect(20, 20, 950, 25),
+                "Level: " + player.Level + " | XP: " + player.XP + "/" + player.XPToNextLevel +
+                " | Pending: " + player.PendingLevelUps + " | L = test level up");
+            GUI.Label(new Rect(20, 48, 950, 25),
+                "HP: " + player.Health + "/" + player.MaxHealth + " | Damage: " + player.Damage +
+                " | Armor: " + player.Armor + " | Move: " + player.MoveSpeed.ToString("F1") +
+                " | Attacks/sec: " + player.AttackSpeed.ToString("F1"));
+            GUI.Label(new Rect(20, 76, 950, 25),
+                "Shards: " + player.Shards + " | Pickup: " + current.GetType().Name);
+            GUI.Label(new Rect(20, 104, 1050, 25), lastResult);
 
-        GUI.enabled = player.PendingLevelUps == 0;
-        if (GUI.Button(new Rect(20, 140, 160, 40), "Collect"))
-        {
-            lastResult = current.Collect(player);
-            if (player.PendingLevelUps > 0) StartCardSelection();
-        }
-        Color oldColor = GUI.color;
-        GUI.color = current.GetColor();
-        GUI.DrawTexture(new Rect(370, 140, 40, 40), Texture2D.whiteTexture);
-        GUI.color = oldColor;
-        if (GUI.Button(new Rect(190, 140, 160, 40), "Swap Pickup"))
-        {
-            pickupIndex = (pickupIndex + 1) % 4;
-            switch (pickupIndex)
+            GUI.enabled = player.PendingLevelUps == 0;
+            if (GUI.Button(new Rect(20, 140, 160, 40), "Collect"))
             {
-                case 0: current = new XPPickup(); break;
-                case 1: current = new ShardPickup(); break;
-                case 2: current = new HealthPickup(); break;
-                default: current = new OtherPickup(); break;
+                lastResult = current.Collect(player);
+                if (player.PendingLevelUps > 0) StartCardSelection();
             }
-            lastResult = "Switched to " + current.GetType().Name;
+            Color oldColor = GUI.color;
+            GUI.color = current.GetColor();
+            GUI.DrawTexture(new Rect(370, 140, 40, 40), Texture2D.whiteTexture);
+            GUI.color = oldColor;
+            if (GUI.Button(new Rect(190, 140, 160, 40), "Swap Pickup"))
+            {
+                pickupIndex = (pickupIndex + 1) % 4;
+                switch (pickupIndex)
+                {
+                    case 0: current = new XPPickup(); break;
+                    case 1: current = new ShardPickup(); break;
+                    case 2: current = new HealthPickup(); break;
+                    default: current = new OtherPickup(); break;
+                }
+                lastResult = "Switched to " + current.GetType().Name;
+            }
+            GUI.enabled = true;
         }
-        GUI.enabled = true;
         if (choices == null) return;
 
         // Center the level-up panel on screen.
-        const float panelWidth = 760f;
-        const float panelHeight = 255f;
+        float panelWidth = Mathf.Min(760f, Mathf.Max(180f, Screen.width - 24f));
+        float panelHeight = Mathf.Min(255f, Mathf.Max(180f, Screen.height - 24f));
+        float step = (panelWidth - 30f) / 3f;
+        float cardWidth = step - 10f;
+        float cardHeight = panelHeight - 130f;
+        var cardStyle = new GUIStyle(GUI.skin.button) { wordWrap = true };
         float left = (Screen.width - panelWidth) * 0.5f;
         float top = (Screen.height - panelHeight) * 0.5f;
 
@@ -85,23 +93,25 @@ private void Update()
         {
             int index = i;
             UpgradeCard card = choices[i];
-            if (GUI.Button(new Rect(left + 15 + i * 245, top + 40, 225, 125), card.Title + "\n\n" + card.Description))
+            if (GUI.Button(new Rect(left + 15 + i * step, top + 40, cardWidth, cardHeight), card.Title + "\n\n" + card.Description, cardStyle))
             {
                 if (selectingBanish) BanishCard(index);
                 else ChooseCard(index);
+                GUI.enabled = true;
+                return; // Choosing a card may clear or replace the choices array.
             }
         }
 
         GUI.enabled = !selectingBanish && player.RerollsRemaining > 0 &&
                       UpgradeDeck.AvailableCount(player.BanishedCards) > 1;
-        if (GUI.Button(new Rect(left + 15, top + 185, 225, 45), "Reroll (" + player.RerollsRemaining + " left)"))
+        if (GUI.Button(new Rect(left + 15, top + panelHeight - 70, cardWidth, 45), "Reroll (" + player.RerollsRemaining + " left)"))
             RerollCards();
         GUI.enabled = !selectingBanish && player.BanishesRemaining > 0 &&
                       UpgradeDeck.AvailableCount(player.BanishedCards) > 1;
-        if (GUI.Button(new Rect(left + 260, top + 185, 225, 45), "Banish (" + player.BanishesRemaining + " left)"))
+        if (GUI.Button(new Rect(left + 15 + step, top + panelHeight - 70, cardWidth, 45), "Banish (" + player.BanishesRemaining + " left)"))
             selectingBanish = true;
         GUI.enabled = selectingBanish;
-        if (GUI.Button(new Rect(left + 505, top + 185, 225, 45), "Cancel Banish"))
+        if (GUI.Button(new Rect(left + 15 + step * 2, top + panelHeight - 70, cardWidth, 45), "Cancel Banish"))
             selectingBanish = false;
         GUI.enabled = true;
 
