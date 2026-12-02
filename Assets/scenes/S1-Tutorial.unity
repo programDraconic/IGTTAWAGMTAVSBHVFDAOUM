@@ -19341,6 +19341,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 579603956}
+    - target: {fileID: 562240085544224170, guid: c3b6cf641d97c4f258dbdec980a4a978, type: 3}
+      propertyPath: attackRange
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4139078910779678251, guid: c3b6cf641d97c4f258dbdec980a4a978, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20.1

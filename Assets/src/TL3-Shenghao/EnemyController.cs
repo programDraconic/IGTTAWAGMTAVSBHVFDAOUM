@@ -1,4 +1,5 @@
-// Created by ChatGPT using the existing EnemyController code as a base.
+
+// Created by ChatGPT for the Shrimp Game project.
 
 using UnityEngine;
 
@@ -9,20 +10,32 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Transform target;
 
     [Header("Movement")]
-    [SerializeField, Min(0f)] private float moveSpeed = 2f;
+    [SerializeField, Min(0f)]
+    private float moveSpeed = 2f;
 
     [Header("Attack Settings")]
-    [SerializeField, Min(0f)] private float attackRange = 1f;
-    [SerializeField, Min(0.01f)] private float attackCooldown = 1f;
-    [SerializeField, Min(1)] private int attackDamage = 5;
+    [SerializeField, Min(0f)]
+    private float attackRange = 3f;
 
-    // Keep the last facing direction when the player is almost directly above or below.
+    [SerializeField, Min(0.01f)]
+    private float attackCooldown = 1f;
+
+    [SerializeField, Min(1)]
+    private int attackDamage = 5;
+
+    [Header("Debug Status")]
+    [SerializeField] private string currentStateName;
+    [SerializeField] private float distanceToPlayer;
+    [SerializeField] private bool playerInAttackRange;
+
     private const float FacingDeadZone = 0.05f;
 
     private Rigidbody2D rb;
     private SpriteRenderer enemySprite;
     private EnemyState currentState;
-    private float nextAttackTime = float.NegativeInfinity;
+
+    private float nextAttackTime =
+        float.NegativeInfinity;
 
     public Transform Target => target;
     public float MoveSpeed => moveSpeed;
@@ -33,21 +46,20 @@ public class EnemyController : MonoBehaviour
     public bool IsDead { get; private set; }
 
     public bool HasTarget =>
-        target != null && target.gameObject.activeInHierarchy;
+        target != null &&
+        target.gameObject.activeInHierarchy;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         enemySprite = GetComponent<SpriteRenderer>();
 
-        // Let the enemy move freely in 2D without falling or spinning.
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
     }
 
     private void OnEnable()
     {
-        // Reset the enemy when it is enabled.
         IsDead = false;
         nextAttackTime = float.NegativeInfinity;
 
@@ -56,31 +68,52 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
+        UpdateDebugStatus();
+
         currentState?.Tick();
+
         UpdateFacing();
     }
 
     private void FixedUpdate()
     {
-        // Run the current state's physics logic on the physics update.
         currentState?.FixedTick();
+    }
+
+    private void UpdateDebugStatus()
+    {
+        currentStateName = currentState != null
+            ? currentState.GetType().Name
+            : "None";
+
+        if (HasTarget)
+        {
+            distanceToPlayer = Vector2.Distance(
+                rb.position,
+                (Vector2)target.position
+            );
+
+            playerInAttackRange =
+                IsTargetInAttackRange();
+        }
+        else
+        {
+            distanceToPlayer = -1f;
+            playerInAttackRange = false;
+        }
     }
 
     private void UpdateFacing()
     {
         if (IsDead || !HasTarget || enemySprite == null)
-        {
             return;
-        }
 
-        float differenceX = target.position.x - transform.position.x;
+        float differenceX =
+            target.position.x - transform.position.x;
 
         if (Mathf.Abs(differenceX) <= FacingDeadZone)
-        {
             return;
-        }
 
-        // The original sprite faces left. Flip it when the player is to the right.
         enemySprite.flipX = differenceX > 0f;
     }
 
@@ -91,34 +124,31 @@ public class EnemyController : MonoBehaviour
 
     public void ChangeState(EnemyState nextState)
     {
-        if (nextState == null || nextState == currentState)
-        {
+        if (nextState == null ||
+            nextState == currentState)
             return;
-        }
 
-        // A dead enemy cannot return to chasing or attacking.
         if (IsDead && !(nextState is EnemyDeadState))
-        {
             return;
-        }
 
         currentState?.Exit();
 
         currentState = nextState;
+        currentStateName = nextState.GetType().Name;
+
         currentState.Enter();
     }
 
     public bool IsTargetInAttackRange()
     {
         if (IsDead || !HasTarget)
-        {
             return false;
-        }
 
-        Vector2 offset = (Vector2)target.position - rb.position;
+        Vector2 offset =
+            (Vector2)target.position - rb.position;
 
-        // Compare squared distances to avoid taking a square root.
-        return offset.sqrMagnitude <= attackRange * attackRange;
+        return offset.sqrMagnitude <=
+               attackRange * attackRange;
     }
 
     public void MoveTowardsTarget()
@@ -129,9 +159,11 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        Vector2 direction = (Vector2)target.position - rb.position;
+        Vector2 direction =
+            (Vector2)target.position - rb.position;
 
-        rb.linearVelocity = direction.normalized * moveSpeed;
+        rb.linearVelocity =
+            direction.normalized * moveSpeed;
     }
 
     public void StopMoving()
@@ -144,6 +176,7 @@ public class EnemyController : MonoBehaviour
 
     public bool TryAttackTarget()
     {
+        // Check whether the enemy can attack.
         if (IsDead ||
             !isActiveAndEnabled ||
             !HasTarget ||
@@ -152,18 +185,32 @@ public class EnemyController : MonoBehaviour
             return false;
         }
 
+        // Check attack cooldown.
         if (Time.time < nextAttackTime)
-        {
             return false;
-        }
 
-        nextAttackTime = Time.time + Mathf.Max(0.01f, attackCooldown);
+        // Access the team's shared health system.
+        PlayerStats stats = PlayerStats.Shared;
 
-        // Preview the attack without changing player health.
+        if (stats == null || stats.IsDead)
+            return false;
+
+        nextAttackTime = Time.time +
+            Mathf.Max(0.01f, attackCooldown);
+
+        int previousHP = stats.Health;
+
+        // Apply actual damage.
+        stats.TakeDamage(attackDamage);
+
+        int lostHP = previousHP - stats.Health;
+
         Debug.Log(
-            $"{name}: attacking {target.name}. " +
-            $"Damage preview: {attackDamage}. " +
-            "Player health is unchanged.",
+            "[Normal Enemy] Attack Damage: " +
+            attackDamage +
+            " | Actual HP Lost: " + lostHP +
+            " | Player HP: " + stats.Health +
+            "/" + stats.MaxHealth,
             this
         );
 
@@ -173,9 +220,7 @@ public class EnemyController : MonoBehaviour
     public void EnterDeadState()
     {
         if (IsDead)
-        {
             return;
-        }
 
         IsDead = true;
 
@@ -188,5 +233,30 @@ public class EnemyController : MonoBehaviour
         currentState = null;
 
         StopMoving();
+    }
+
+    // Display attack range in Scene view.
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+
+        Vector3 center = transform.position;
+
+        if (Application.isPlaying && rb != null)
+        {
+            center = rb.position;
+        }
+
+        Gizmos.DrawWireSphere(center, attackRange);
+
+        if (target != null)
+        {
+            Gizmos.color = Color.yellow;
+
+            Gizmos.DrawLine(
+                center,
+                target.position
+            );
+        }
     }
 }

@@ -1,3 +1,6 @@
+
+// Created by ChatGPT for the Shrimp Game project.
+
 public class EnemyChaseState : EnemyState
 {
     public EnemyChaseState(EnemyController enemy)
@@ -7,7 +10,27 @@ public class EnemyChaseState : EnemyState
 
     public override void Enter()
     {
-        enemy.StopMoving();
+    }
+
+    public override void Tick()
+    {
+        if (!enemy.HasTarget)
+        {
+            enemy.StopMoving();
+            return;
+        }
+
+        // Player is close enough to attack.
+        if (enemy.IsTargetInAttackRange())
+        {
+            enemy.StopMoving();
+
+            enemy.ChangeState(
+                new EnemyAttackState(enemy)
+            );
+
+            return;
+        }
     }
 
     public override void FixedTick()
@@ -20,10 +43,11 @@ public class EnemyChaseState : EnemyState
 
         if (enemy.IsTargetInAttackRange())
         {
-            enemy.ChangeState(new EnemyAttackState(enemy));
+            enemy.StopMoving();
             return;
         }
 
+        // Continue chasing the player.
         enemy.MoveTowardsTarget();
     }
 

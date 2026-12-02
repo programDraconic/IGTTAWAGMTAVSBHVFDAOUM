@@ -1,7 +1,7 @@
 
 // Created by ChatGPT for the Shrimp Game project.
+
 using UnityEngine;
-using UnityEngine.Events;
 
 [DefaultExecutionOrder(1100)]
 public class SniperAttack : MonoBehaviour
@@ -16,10 +16,7 @@ public class SniperAttack : MonoBehaviour
     public float detectionRadius = 1f;
     public float warningTime = 1.5f;
     public float flashInterval = 0.15f;
-    public float cooldownTime = 2f;
-
-    [Header("Damage Event")]
-    public UnityEvent<int> onPlayerHit;
+    public float cooldownTime = 3f;
 
     public enum AttackState
     {
@@ -41,11 +38,27 @@ public class SniperAttack : MonoBehaviour
 
     private void Start()
     {
+        if (gunRotation == null)
+        {
+            gunRotation =
+                GetComponentInChildren<SniperGunRotation>();
+        }
+
+        if (laserWall == null)
+        {
+            laserWall = GetComponent<SniperLaserWall>();
+        }
+
         if (laserWall != null &&
             laserWall.laserSprite != null)
         {
             originalColor = laserWall.laserSprite.color;
         }
+
+        FindPlayer();
+
+        state = AttackState.Scanning;
+        timer = 0f;
 
         if (gunRotation != null)
         {
@@ -53,14 +66,40 @@ public class SniperAttack : MonoBehaviour
         }
     }
 
+    private void FindPlayer()
+    {
+        if (player != null &&
+            player.gameObject.activeInHierarchy)
+            return;
+
+        GameObject foundPlayer =
+            GameObject.FindGameObjectWithTag("Player");
+
+        if (foundPlayer != null)
+        {
+            player = foundPlayer.transform;
+        }
+    }
+
     private void LateUpdate()
     {
+        FindPlayer();
+
         if (laserWall == null ||
             laserWall.laserOrigin == null ||
             laserWall.laserSprite == null ||
-            gunRotation == null ||
-            player == null)
+            gunRotation == null)
         {
+            return;
+        }
+
+        // Stop attacking after the player dies.
+        PlayerStats stats = PlayerStats.Shared;
+
+        if (stats == null || stats.IsDead)
+        {
+            gunRotation.PauseRotation();
+            SetLaserVisible(false);
             return;
         }
 
@@ -80,7 +119,7 @@ public class SniperAttack : MonoBehaviour
                 timer -= Time.deltaTime;
                 flashTimer -= Time.deltaTime;
 
-                // Flash the warning laser.
+                // Flash the laser.
                 if (flashTimer <= 0f)
                 {
                     laserVisible = !laserVisible;
@@ -88,10 +127,11 @@ public class SniperAttack : MonoBehaviour
                     SetLaserVisible(laserVisible);
 
                     flashTimer = Mathf.Max(
-                        0.01f, flashInterval);
+                        0.01f, flashInterval
+                    );
                 }
 
-                // Attack after the warning.
+                // Attack after warning.
                 if (timer <= 0f)
                 {
                     Fire();
@@ -114,13 +154,19 @@ public class SniperAttack : MonoBehaviour
 
     private bool PlayerOnLaser()
     {
+        if (player == null ||
+            !player.gameObject.activeInHierarchy)
+        {
+            return false;
+        }
+
         Vector2 origin =
             laserWall.laserOrigin.position;
 
         Transform laser =
             laserWall.laserSprite.transform;
 
-        // Support mirrored sniper sprites.
+        // Support mirrored shrimp sprites.
         Vector3 axis = laser.parent != null
             ? laser.parent.TransformVector(
                 laser.localRotation * Vector3.right)
@@ -149,7 +195,7 @@ public class SniperAttack : MonoBehaviour
         if (distance <= 0f)
             return false;
 
-        // Detect the player.
+        // Detect the player around the laser.
         RaycastHit2D[] hits = Physics2D.CircleCastAll(
             origin,
             Mathf.Max(0f, detectionRadius),
@@ -162,8 +208,10 @@ public class SniperAttack : MonoBehaviour
             if (hit.collider == null)
                 continue;
 
-            Transform target = hit.collider.transform;
+            Transform target =
+                hit.collider.transform;
 
+            // Only detect the assigned player.
             if (target != player &&
                 !target.IsChildOf(player))
             {
@@ -184,7 +232,7 @@ public class SniperAttack : MonoBehaviour
                 continue;
             }
 
-            // Do not attack through walls.
+            // Check for walls protecting the player.
             RaycastHit2D blockingWall = Physics2D.Raycast(
                 origin,
                 toPlayer.normalized,
@@ -211,41 +259,57 @@ public class SniperAttack : MonoBehaviour
     {
         state = AttackState.Warning;
 
-        // Stop the gun immediately.
+        // Stop gun movement.
         gunRotation.PauseRotation();
 
-        timer = warningTime;
-        flashTimer = flashInterval;
+        timer = Mathf.Max(0f, warningTime);
+        flashTimer = Mathf.Max(0.01f, flashInterval);
 
         laserVisible = true;
         SetLaserVisible(true);
 
-        Debug.Log("Sniper: Player detected!");
-        Debug.Log("Sniper: Warning started!");
+        Debug.Log("[Sniper] Player detected!");
+        Debug.Log("[Sniper] Warning started!");
     }
 
     private void Fire()
     {
-        // Check again because the player may dodge.
-        if (PlayerOnLaser())
-        {
-            onPlayerHit?.Invoke(attackDamage);
+        bool playerHit = PlayerOnLaser();
 
-            Debug.Log(
-                "Sniper: Player hit! Damage: "
-                + attackDamage
-            );
+        // Enter cooldown before applying damage.
+        state = AttackState.Cooldown;
+        timer = Mathf.Max(0f, cooldownTime);
+
+        SetLaserVisible(false);
+
+        // Check whether the player is still on the laser.
+        if (playerHit)
+        {
+            PlayerStats stats = PlayerStats.Shared;
+
+            if (stats != null && !stats.IsDead)
+            {
+                int previousHP = stats.Health;
+
+                // Apply actual damage.
+                stats.TakeDamage(attackDamage);
+
+                int lostHP =
+                    previousHP - stats.Health;
+
+                Debug.Log(
+                    "[Sniper] Attack Damage: " +
+                    attackDamage +
+                    " | Actual HP Lost: " + lostHP +
+                    " | Player HP: " + stats.Health +
+                    "/" + stats.MaxHealth
+                );
+            }
         }
         else
         {
-            Debug.Log("Sniper: Attack missed!");
+            Debug.Log("[Sniper] Attack missed!");
         }
-
-        state = AttackState.Cooldown;
-        timer = cooldownTime;
-
-        // Gun remains stationary during cooldown.
-        SetLaserVisible(false);
     }
 
     private void ResumeScanning()
@@ -256,14 +320,19 @@ public class SniperAttack : MonoBehaviour
         laserVisible = true;
         SetLaserVisible(true);
 
-        // Resume the original scanning movement.
         gunRotation.ResumeRotation();
 
-        Debug.Log("Sniper: Scanning resumed!");
+        Debug.Log("[Sniper] Scanning resumed!");
     }
 
     private void SetLaserVisible(bool visible)
     {
+        if (laserWall == null ||
+            laserWall.laserSprite == null)
+        {
+            return;
+        }
+
         Color color = originalColor;
 
         if (!visible)
