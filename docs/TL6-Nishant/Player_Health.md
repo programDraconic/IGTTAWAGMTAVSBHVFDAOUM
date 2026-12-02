@@ -1,8 +1,9 @@
 # Player health — F7 foundation
 
-Nishant Patel / TL6. This adds damage and health rules on top of Michael's
-existing `PlayerStats.Shared`, so pickups, upgrades and health use one set of
-numbers. It does not add a second PlayerStats or PlayerModel health store.
+Nishant Patel / TL6. The health rules now live in Michael's `PlayerStats` in TL4's directory,
+following the shared-health integration request. Adam's current HUD reads
+`PlayerStats.Shared`, so damage and healing update the same values it displays.
+`PlayerHealth` retains the existing TL6 API and forwards to that shared object.
 
 ## Run the demo
 
@@ -52,8 +53,28 @@ bypass those guards and should eventually route through the health component.
 - `PlayerHealthDemo.cs`: a small manual demonstration.
 - `HealthTests`: rule tests plus a saved-scene test using the real shared stats.
 
-The runtime assembly now references `Michael.Game`. No teammate source code
-is changed. This is a health foundation, not the complete F7 Champion contract;
+The runtime assembly references `Michael.Game`. The shared stats assembly references
+`Adam.Game` because the stats live in the run data bag. The controller rebinds if
+`PlayerStats.Shared` changes, preserving the new object's saved HP. Existing
+`TakeDamage` and `Heal` callers and the TL6 wrapper now share health rules and
+the death event. Health pickups use the same healing method.
+
+`ResetForNewRun` keeps the team's starting value of 50/100 HP and clears protection
+and the death guard. The explicit TL6 `Initialise`/Start new run demo action fills
+to maximum HP. Death also reports stage failure through the existing SceneFlow.
+Protection expires with scaled Unity time even without a controller; `TickHealth`
+also supports explicitly advancing it in rule tests. Enemy hit delivery remains
+separate: this change does not turn attack-preview code into real attacks.
+
+Validated December 1, 2026 in Unity 6000.5.10f1: **119 passed, 0 failed** across
+TL6, Michael, Adam and Gagan test assemblies. **41 are Nishant's personal tests**
+(31 health and 10 modifier/prefab/stress tests). Six new integration cases verify
+that shared and TL6 calls agree on HP, armour, healing, protection, death and reset.
+The run also exposed and fixed a pickup reducing already-over-maximum HP.
+Results: `Test_Results_2026-12-01.xml`.
+
+Historical foundation scope: The earlier foundation did not edit teammate source; this integration updates
+TL4 PlayerStats and HealthPickup as requested. This is a health foundation, not the complete F7 Champion contract;
 input, stat chains and the full loadout/DamagePacket interface remain separate work.
 
 Validated with Unity 6000.5.10f1: all 13 selected TL6 tests passed (eight health

@@ -1,0 +1,76 @@
+# Nishant Patel AI interaction log
+
+Team 3 — Married to a Vampire Shrimp | TL6 | Updated November 28, 2026
+
+I used Codex to help with implementation, testing, explanations and oral-exam preparation. This is a retrospective record of the exchanges I can currently identify. It is not a complete record of every AI interaction during the semester. The original conversations and Git history provide the supporting evidence.
+
+For the entries below, the tool was **Codex**. The exact underlying model version and generation settings were not recorded. I have not reconstructed or guessed them.
+
+## Shared player health
+
+**Date evidence:** implementation commit `d443f4f`, November 2, 2026. The exact date of the original chat request has not been independently verified.
+
+**My request:** I asked for help working on the health stat so that I could make progress and push code to the team project.
+
+**Assistance used:** I used Codex for implementation assistance, including code drafting for `PlayerHealth.cs`, `PlayerHealthController.cs`, `PlayerHealthDemo.cs`, the health demonstration scene, tests and documentation. The implementation uses the team's existing `PlayerStats.Shared` rather than introducing a separate health store. Its rules cover armour, damage, healing, temporary protection and one death notification per run.
+
+**Verification evidence:** `docs/TL6-Nishant/Player_Health.md` records that 13 selected TL6 tests passed in Unity 6000.5.10f1. This is a historical result recorded with that work; it is not a new test run performed for this log. My saved conversation also contains a Test Runner screenshot and my confirmation that the visible health demo worked.
+
+**Limits:** the health foundation is in the shared repository, but enemy damage and the game-over flow are not established as integrated into the main game. The complete F7 Champion design is not implemented by this health demo.
+
+**My own changes and understanding:** I have not yet identified an independently documented code change that I personally made to this AI suggestion and can substantiate here. I still need to make and explain a genuine edit, verify its effect, and record it before the oral exam. I must be able to explain the code I present; this log does not claim that I already understand every line.
+
+## Oral-exam sheet and class diagrams
+
+**Date:** November 28, 2026.
+
+**My request:** I asked Codex to fill the Student Marking Key professionally in my voice, preserve its existing Word format, and check GitHub, Discord, Canvas and the lecture guidance for evidence. I confirmed that I had no COV reports and no rescue pairing. After Codex found a conflicting date in the original form, I confirmed December 2 at 2:30 p.m. as my oral-exam time.
+
+**Assistance used:** Codex assisted with wording the answer fields in `OralExam_MarkingKey_Student.docx` and replaced the older planned diagrams with diagrams of the current health classes, modifier inheritance and `PlayerDied` event flow. It left the two live-point sections blank as Canvas directed. Codex also wrote conservative banked-point claims; these are claims for Dr. BC to confirm, not awarded grades.
+
+**Verification evidence:** Codex compared the answers with the code, the current GitHub main branch, Canvas lecture grades and six support-log submissions, and relevant project/TL6 and KC/Rinab Discord messages. It checked the supplied Full Instructions and lecture slides as guidance, rendered the Word document and inspected its three pages. My confirmation supports the corrected exam time.
+
+**Limits:** six support-log submissions do not establish six distinct weeks of L1–L3 support. The shrimp prefab is currently documented as a stress-test object. The original source and permission for the reused shrimp artwork still need verification. A completed form does not by itself demonstrate the gameplay-prefab requirement or technical understanding.
+
+**My own changes:** I supplied the factual corrections above. I have not claimed that I personally wrote the generated diagrams or made a documented implementation edit during this form-filling exchange.
+
+## Increase the tests to 35
+
+**Date:** November 28, 2026. **Status:** implemented and verified locally; not yet recorded as pushed to main.
+
+**My request:** “done i need 35 tests minimum before the oral”. I then asked for files I could submit tonight while preparing the explanations tomorrow and Monday.
+
+**Assistance used:** I used Codex for drafting and reviewing `NishantHealthBoundaryTests.cs` (17 tests), `NishantModifierTests.cs` (5 tests) and `Oral_Exam_Test_Plan.md`. Together with my 13 existing cases, these provide 35 tests. The additions cover invalid construction, reset behaviour, armour, healing, protection timing, death observers, independent health instances and exact modifier results. Production gameplay code was not changed for this addition.
+
+**Verification:** Codex reviewed the assertions against my existing implementation and ran my two assemblies in Unity 6000.5.10f1 in an isolated copy of my project. The run finished on November 28 at 9:31 p.m. Pacific: **35 passed, 0 failed, 0 skipped**. `TL6.Health.Tests` passed 25 cases and `TL6_Tests` passed 10. The saved result is `Test_Results_2026-11-28.xml`.
+
+**My own changes and remaining preparation:** I requested the coverage target and supplied the deadline. I have not yet recorded a personal code revision to the AI-drafted tests. Before the oral exam I need to study the tests, explain their expected results, and document a genuine edit if I make one. Passing results do not establish complete F7 gameplay integration. A commit on the team's main branch is still needed before these additions can count as merged project work.
+
+## AI attribution
+
+OpenAI. (2026). Codex [AI coding assistant]. Personal interaction records, November 2026. The underlying model version was not recorded. Codex also helped assemble this retrospective log; its entries were checked against the available conversations, Git history and saved test results.
+
+## Supporting records
+
+- Team repository: https://github.com/programDraconic/IGTTAWAGMTAVSBHVFDAOUM
+- Health implementation commit: https://github.com/programDraconic/IGTTAWAGMTAVSBHVFDAOUM/commit/d443f4f
+- Health disclosure and historical validation: `docs/TL6-Nishant/Player_Health.md`, especially “Files and validation” and “AI assistance”.
+- Health implementation: `Assets/src/TL6-Nishant/PlayerHealth.cs`, `PlayerHealthController.cs` and `PlayerHealthDemo.cs`.
+- Health tests: `Assets/tst/TL6-Nishant/HealthTests/PlayerHealthTests.cs` and `PlayerHealthSceneTests.cs`.
+- Stress-prefab documentation: `docs/TL6-Nishant/Prefab_Stress_Test.md`.
+- Original Codex conversation for these requests, generated outputs and subsequent explanations.
+
+The Champion document contains an unfinished AI-log summary with placeholder fields. This record does not establish the model provenance or personal revisions claimed by that unfinished text. I need to reconcile those placeholders with the actual saved conversations rather than submit them as completed evidence.
+
+
+## Shared health integration and publication preparation
+
+**Date:** December 1, 2026.
+
+**My request:** I asked for my health work to be integrated and pushed after Adam requested health updates in TL4's shared PlayerStats. I also asked for simple code and short comments I can understand.
+
+**Assistance used:** Codex assisted with implementing the shared damage, armour, healing, protection and death rules in PlayerStats, keeping the existing TL6 health API as a forwarding layer, reconnecting the controller when shared stats change, and routing health pickups through the shared healing rule. Codex also drafted six integration tests. My test file retains only three short study comments, as requested. These changes should not be represented as independently written without assistance.
+
+**Verification:** Codex ran Unity 6000.5.10f1 EditMode tests in an isolated project copy based on the latest team code. The first run had 116 passes and three failures. A health pickup reduced already-over-maximum HP; the remaining failures concerned runtime test setup and scaled-time waiting. After corrections, all 119 selected tests passed, with zero failures. This includes 41 personal TL6 tests: 31 health and 10 other tests. Results are in Test_Results_2026-12-01.xml. No GUI field or teammate XP/card logic was added by this change.
+
+**Remaining understanding and scope:** I still need to study and explain the updated health flow. Pair-programming participants have not been confirmed by this code change, and this work is not evidence that a paired session occurred. Enemy attack delivery and the rest of F7 remain separate. Earlier submitted diagrams describe the earlier implementation and need review against these updated classes.

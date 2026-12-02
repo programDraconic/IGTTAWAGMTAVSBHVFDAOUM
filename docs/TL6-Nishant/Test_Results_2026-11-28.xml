@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="35" result="Passed" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:31:02Z" duration="3.8121929">
+  <test-suite type="TestSuite" id="1000" name="IGTTAWAGMTAVSBHVFDAOUM" fullname="IGTTAWAGMTAVSBHVFDAOUM" runstate="Runnable" testcasecount="51" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:31:02Z" duration="3.812193" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1049" name="TL6.Health.Tests.dll" fullname="/Users/smash/Documents/ChatGPT/team git/tmp/oral-test-validation/UnityProject/Library/ScriptAssemblies/TL6.Health.Tests.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:31:00Z" duration="1.820944" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28425" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1021" name="NishantHealthBoundaryTests" fullname="NishantHealthBoundaryTests" classname="NishantHealthBoundaryTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.015494" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1025" name="Constructor_RejectsInfiniteProtectionDuration" fullname="NishantHealthBoundaryTests.Constructor_RejectsInfiniteProtectionDuration" methodname="Constructor_RejectsInfiniteProtectionDuration" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="520812386" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.005287" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1024" name="Constructor_RejectsNaNProtectionDuration" fullname="NishantHealthBoundaryTests.Constructor_RejectsNaNProtectionDuration" methodname="Constructor_RejectsNaNProtectionDuration" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="227560605" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000129" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1023" name="Constructor_RejectsNegativeProtectionDuration" fullname="NishantHealthBoundaryTests.Constructor_RejectsNegativeProtectionDuration" methodname="Constructor_RejectsNegativeProtectionDuration" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="836298155" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000075" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1022" name="Constructor_RejectsNullStats" fullname="NishantHealthBoundaryTests.Constructor_RejectsNullStats" methodname="Constructor_RejectsNullStats" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1408754616" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000148" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1036" name="DeathListener_SeesZeroHealthAndDeadState" fullname="NishantHealthBoundaryTests.DeathListener_SeesZeroHealthAndDeadState" methodname="DeathListener_SeesZeroHealthAndDeadState" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1097791645" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.002092" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="HealingAtFullHealth_ReturnsZero" fullname="NishantHealthBoundaryTests.HealingAtFullHealth_ReturnsZero" methodname="HealingAtFullHealth_ReturnsZero" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="2106160907" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000130" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1033" name="HealingDuringProtection_DoesNotCancelProtection" fullname="NishantHealthBoundaryTests.HealingDuringProtection_DoesNotCancelProtection" methodname="HealingDuringProtection_DoesNotCancelProtection" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="427858063" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000092" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1028" name="Initialise_ClearsAnActiveProtectionWindow" fullname="NishantHealthBoundaryTests.Initialise_ClearsAnActiveProtectionWindow" methodname="Initialise_ClearsAnActiveProtectionWindow" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1982529508" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000159" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1026" name="Initialise_FillsTheUpdatedMaximumHealth" fullname="NishantHealthBoundaryTests.Initialise_FillsTheUpdatedMaximumHealth" methodname="Initialise_FillsTheUpdatedMaximumHealth" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="2048156306" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000097" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1027" name="Initialise_RepairsNonPositiveMaximumHealth" fullname="NishantHealthBoundaryTests.Initialise_RepairsNonPositiveMaximumHealth" methodname="Initialise_RepairsNonPositiveMaximumHealth" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1297092549" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000066" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1034" name="LargeTimeStep_ExpiresProtectionWithoutBecomingNegative" fullname="NishantHealthBoundaryTests.LargeTimeStep_ExpiresProtectionWithoutBecomingNegative" methodname="LargeTimeStep_ExpiresProtectionWithoutBecomingNegative" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1209419035" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000115" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1029" name="NegativeArmour_DoesNotIncreaseDamage" fullname="NishantHealthBoundaryTests.NegativeArmour_DoesNotIncreaseDamage" methodname="NegativeArmour_DoesNotIncreaseDamage" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="539465960" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000062" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1035" name="NonfiniteTimeSteps_DoNotExpireProtection" fullname="NishantHealthBoundaryTests.NonfiniteTimeSteps_DoNotExpireProtection" methodname="NonfiniteTimeSteps_DoNotExpireProtection" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1997270817" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000073" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1031" name="NonlethalDamage_DoesNotPublishDeath" fullname="NishantHealthBoundaryTests.NonlethalDamage_DoesNotPublishDeath" methodname="NonlethalDamage_DoesNotPublishDeath" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1391211808" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000089" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="RemovedDeathListener_IsNotCalled" fullname="NishantHealthBoundaryTests.RemovedDeathListener_IsNotCalled" methodname="RemovedDeathListener_IsNotCalled" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1273343907" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000124" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1038" name="SeparateHealthInstances_KeepTheirStatsIndependent" fullname="NishantHealthBoundaryTests.SeparateHealthInstances_KeepTheirStatsIndependent" methodname="SeparateHealthInstances_KeepTheirStatsIndependent" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="494361633" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000114" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1030" name="ZeroProtection_AllowsConsecutiveNonlethalHits" fullname="NishantHealthBoundaryTests.ZeroProtection_AllowsConsecutiveNonlethalHits" methodname="ZeroProtection_AllowsConsecutiveNonlethalHits" classname="NishantHealthBoundaryTests" runstate="Runnable" seed="1252976077" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:30:58Z" duration="0.000072" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1039" name="PlayerHealthSceneTests" fullname="PlayerHealthSceneTests" classname="PlayerHealthSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:31:00Z" duration="1.803138" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1040" name="SavedDemo_UsesSharedHealthAndPublishesDeath" fullname="PlayerHealthSceneTests.SavedDemo_UsesSharedHealthAndPublishesDeath" methodname="SavedDemo_UsesSharedHealthAndPublishesDeath" classname="PlayerHealthSceneTests" runstate="Runnable" seed="1439297381" result="Passed" start-time="2026-11-29 05:30:58Z" end-time="2026-11-29 05:31:00Z" duration="1.802387" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Player health: PlayerDied event raised.
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1041" name="PlayerHealthTests" fullname="PlayerHealthTests" classname="PlayerHealthTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.001518" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1044" name="ArmourFullyBlocksHit_WithoutConsumingProtection" fullname="PlayerHealthTests.ArmourFullyBlocksHit_WithoutConsumingProtection" methodname="ArmourFullyBlocksHit_WithoutConsumingProtection" classname="PlayerHealthTests" runstate="Runnable" seed="412625338" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000260" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1048" name="ArmourUpgrades_AreReadOnTheNextHit" fullname="PlayerHealthTests.ArmourUpgrades_AreReadOnTheNextHit" methodname="ArmourUpgrades_AreReadOnTheNextHit" classname="PlayerHealthTests" runstate="Runnable" seed="444141642" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000075" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1042" name="Damage_UsesArmourAndUpdatesTheProvidedStats" fullname="PlayerHealthTests.Damage_UsesArmourAndUpdatesTheProvidedStats" methodname="Damage_UsesArmourAndUpdatesTheProvidedStats" classname="PlayerHealthTests" runstate="Runnable" seed="409780447" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000084" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1047" name="Death_ClampsHealthAndFiresOnceUntilANewRun" fullname="PlayerHealthTests.Death_ClampsHealthAndFiresOnceUntilANewRun" methodname="Death_ClampsHealthAndFiresOnceUntilANewRun" classname="PlayerHealthTests" runstate="Runnable" seed="60490221" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000157" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1046" name="Healing_ClampsToTheLiveMaximumAndHandlesLargeAmounts" fullname="PlayerHealthTests.Healing_ClampsToTheLiveMaximumAndHandlesLargeAmounts" methodname="Healing_ClampsToTheLiveMaximumAndHandlesLargeAmounts" classname="PlayerHealthTests" runstate="Runnable" seed="739565883" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000084" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1045" name="NonPositiveDamageAndHealing_DoNotChangeHealth" fullname="PlayerHealthTests.NonPositiveDamageAndHealing_DoNotChangeHealth" methodname="NonPositiveDamageAndHealing_DoNotChangeHealth" classname="PlayerHealthTests" runstate="Runnable" seed="1218612735" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000095" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1043" name="Protection_BlocksRepeatedHitsUntilEnoughTimePasses" fullname="PlayerHealthTests.Protection_BlocksRepeatedHitsUntilEnoughTimePasses" methodname="Protection_BlocksRepeatedHitsUntilEnoughTimePasses" classname="PlayerHealthTests" runstate="Runnable" seed="668632720" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000109" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1064" name="TL6_Tests.dll" fullname="/Users/smash/Documents/ChatGPT/team git/tmp/oral-test-validation/UnityProject/Library/ScriptAssemblies/TL6_Tests.dll" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:02Z" duration="1.987780" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28425" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1050" name="BindingTests" fullname="BindingTests" classname="BindingTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000845" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1052" name="BaseRef_ToBase_NoBindingChange" fullname="BindingTests.BaseRef_ToBase_NoBindingChange" methodname="BaseRef_ToBase_NoBindingChange" classname="BindingTests" runstate="Runnable" seed="785067565" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000410" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1051" name="BaseRef_ToSubclass_UsesOverride" fullname="BindingTests.BaseRef_ToSubclass_UsesOverride" methodname="BaseRef_ToSubclass_UsesOverride" classname="BindingTests" runstate="Runnable" seed="1985941888" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000118" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1053" name="NishantModifierTests" fullname="NishantModifierTests" classname="NishantModifierTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000932" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1054" name="BaseModifier_AddsTwenty" fullname="NishantModifierTests.BaseModifier_AddsTwenty" methodname="BaseModifier_AddsTwenty" classname="NishantModifierTests" runstate="Runnable" seed="1215291621" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000118" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1058" name="FlatModifier_PreservesFractionalInput" fullname="NishantModifierTests.FlatModifier_PreservesFractionalInput" methodname="FlatModifier_PreservesFractionalInput" classname="NishantModifierTests" runstate="Runnable" seed="511238519" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000062" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1055" name="FlatModifier_ThroughBaseReference_AddsFive" fullname="NishantModifierTests.FlatModifier_ThroughBaseReference_AddsFive" methodname="FlatModifier_ThroughBaseReference_AddsFive" classname="NishantModifierTests" runstate="Runnable" seed="1907105043" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000044" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1056" name="PercentModifier_ThroughBaseReference_AddsTwentyPercent" fullname="NishantModifierTests.PercentModifier_ThroughBaseReference_AddsTwentyPercent" methodname="PercentModifier_ThroughBaseReference_AddsTwentyPercent" classname="NishantModifierTests" runstate="Runnable" seed="274285176" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000174" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1057" name="PercentModifier_ZeroStaysZero" fullname="NishantModifierTests.PercentModifier_ZeroStaysZero" methodname="PercentModifier_ZeroStaysZero" classname="NishantModifierTests" runstate="Runnable" seed="1040918860" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000068" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1059" name="PlayerCorePrefabTests" fullname="PlayerCorePrefabTests" classname="PlayerCorePrefabTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.007969" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1060" name="Prefab_InstantiatesWithVisibleSpriteAndDynamicPhysics" fullname="PlayerCorePrefabTests.Prefab_InstantiatesWithVisibleSpriteAndDynamicPhysics" methodname="Prefab_InstantiatesWithVisibleSpriteAndDynamicPhysics" classname="PlayerCorePrefabTests" runstate="Runnable" seed="944092614" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.007287" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1061" name="TwoInstances_ModifierChangesStayIndependent" fullname="PlayerCorePrefabTests.TwoInstances_ModifierChangesStayIndependent" methodname="TwoInstances_ModifierChangesStayIndependent" classname="PlayerCorePrefabTests" runstate="Runnable" seed="1972440001" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:00Z" duration="0.000358" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1062" name="PlayerCoreStressSceneTests" fullname="PlayerCoreStressSceneTests" classname="PlayerCoreStressSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:02Z" duration="1.977716" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1063" name="SavedScene_SpawnsMovesMeasuresAndClears" fullname="PlayerCoreStressSceneTests.SavedScene_SpawnsMovesMeasuresAndClears" methodname="SavedScene_SpawnsMovesMeasuresAndClears" classname="PlayerCoreStressSceneTests" runstate="Runnable" seed="353131932" result="Passed" start-time="2026-11-29 05:31:00Z" end-time="2026-11-29 05:31:02Z" duration="1.977349" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Stress test: Limit reached; FPS not halved. Starting 26996.8 FPS, stop at 13498.4, measured 27347.7. Device: Mac16,12 (OSXEditor).
+Saving results to: /Users/smash/Library/Application Support/DefaultCompany/IGTTAWAGMTAVSBHVFDAOUM/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
