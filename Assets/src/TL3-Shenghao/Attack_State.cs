@@ -7,4 +7,4 @@ public class Attack_State: Enemy_State
     {
         return "enemy attack";
     }
-}
+}//override to new

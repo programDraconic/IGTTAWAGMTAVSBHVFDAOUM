@@ -7,3 +7,4 @@ public class Enemy_State
         return "enemy tick";
     }
 }
+//remove virtual
