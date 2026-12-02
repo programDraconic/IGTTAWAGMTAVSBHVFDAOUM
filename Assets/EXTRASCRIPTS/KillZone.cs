@@ -58,9 +58,7 @@ public class KillZone : MonoBehaviour
         }
 
         // Keep the saved numbers consistent with what just happened.
-        RunSessionRunner runner = RunSessionRunner.Instance;
-        if (runner != null)
-            runner.Session.Data.Get<PlayerStatsData>().health = 0;
+        PlayerStats.Shared.Health = 0;
 
         PlayerMovement2D movement = player.GetComponentInParent<PlayerMovement2D>();
         if (movement != null) movement.InputEnabled = false;

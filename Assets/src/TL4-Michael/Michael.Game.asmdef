@@ -2,7 +2,8 @@
     "name": "Michael.Game",
     "rootNamespace": "",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:1aa28fa86337b034aa48f4f8a0969481"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
