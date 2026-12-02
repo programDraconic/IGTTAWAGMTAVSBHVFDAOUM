@@ -93,12 +93,16 @@ public class SniperAttack : MonoBehaviour
             return;
         }
 
-        // Stop attacking after the player dies.
         PlayerStats stats = PlayerStats.Shared;
 
+        // Stop attacking after the player dies.
         if (stats == null || stats.IsDead)
         {
-            gunRotation.PauseRotation();
+            if (gunRotation.IsRotating)
+            {
+                gunRotation.PauseRotation();
+            }
+
             SetLaserVisible(false);
             return;
         }
@@ -119,7 +123,7 @@ public class SniperAttack : MonoBehaviour
                 timer -= Time.deltaTime;
                 flashTimer -= Time.deltaTime;
 
-                // Flash the laser.
+                // Flash the warning laser.
                 if (flashTimer <= 0f)
                 {
                     laserVisible = !laserVisible;
@@ -131,7 +135,7 @@ public class SniperAttack : MonoBehaviour
                     );
                 }
 
-                // Attack after warning.
+                // Fire after the warning period.
                 if (timer <= 0f)
                 {
                     Fire();
@@ -211,7 +215,6 @@ public class SniperAttack : MonoBehaviour
             Transform target =
                 hit.collider.transform;
 
-            // Only detect the assigned player.
             if (target != player &&
                 !target.IsChildOf(player))
             {
@@ -232,7 +235,7 @@ public class SniperAttack : MonoBehaviour
                 continue;
             }
 
-            // Check for walls protecting the player.
+            // Check whether a wall protects the player.
             RaycastHit2D blockingWall = Physics2D.Raycast(
                 origin,
                 toPlayer.normalized,
@@ -274,15 +277,15 @@ public class SniperAttack : MonoBehaviour
 
     private void Fire()
     {
+        // Check again because the player may dodge.
         bool playerHit = PlayerOnLaser();
 
-        // Enter cooldown before applying damage.
+        // Enter cooldown before dealing damage.
         state = AttackState.Cooldown;
         timer = Mathf.Max(0f, cooldownTime);
 
         SetLaserVisible(false);
 
-        // Check whether the player is still on the laser.
         if (playerHit)
         {
             PlayerStats stats = PlayerStats.Shared;
@@ -290,20 +293,34 @@ public class SniperAttack : MonoBehaviour
             if (stats != null && !stats.IsDead)
             {
                 int previousHP = stats.Health;
+                int maxHP = stats.MaxHealth;
 
-                // Apply actual damage.
-                stats.TakeDamage(attackDamage);
+                // Apply damage and obtain actual HP lost.
+                int lostHP = stats.ApplyHealthDamage(
+                    attackDamage,
+                    0.5f
+                );
 
-                int lostHP =
-                    previousHP - stats.Health;
+                // Calculate HP before any stage restart.
+                int remainingHP = Mathf.Max(
+                    0,
+                    previousHP - lostHP
+                );
 
                 Debug.Log(
                     "[Sniper] Attack Damage: " +
                     attackDamage +
                     " | Actual HP Lost: " + lostHP +
-                    " | Player HP: " + stats.Health +
-                    "/" + stats.MaxHealth
+                    " | Player HP After Hit: " +
+                    remainingHP + "/" + maxHP
                 );
+
+                if (lostHP > 0 && remainingHP == 0)
+                {
+                    Debug.Log(
+                        "[Sniper] Player defeated."
+                    );
+                }
             }
         }
         else

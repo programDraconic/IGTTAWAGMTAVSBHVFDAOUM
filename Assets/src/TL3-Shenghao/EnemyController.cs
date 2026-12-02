@@ -189,30 +189,42 @@ public class EnemyController : MonoBehaviour
         if (Time.time < nextAttackTime)
             return false;
 
-        // Access the team's shared health system.
         PlayerStats stats = PlayerStats.Shared;
 
         if (stats == null || stats.IsDead)
             return false;
 
+        // Start attack cooldown.
         nextAttackTime = Time.time +
             Mathf.Max(0.01f, attackCooldown);
 
         int previousHP = stats.Health;
+        int maxHP = stats.MaxHealth;
 
-        // Apply actual damage.
-        stats.TakeDamage(attackDamage);
+        // Apply damage and obtain actual HP lost.
+        int lostHP = stats.ApplyHealthDamage(
+            attackDamage,
+            0.5f
+        );
 
-        int lostHP = previousHP - stats.Health;
+        // Calculate HP before any stage restart.
+        int remainingHP =
+            Mathf.Max(0, previousHP - lostHP);
 
         Debug.Log(
             "[Normal Enemy] Attack Damage: " +
             attackDamage +
             " | Actual HP Lost: " + lostHP +
-            " | Player HP: " + stats.Health +
-            "/" + stats.MaxHealth,
-            this
+            " | Player HP After Hit: " +
+            remainingHP + "/" + maxHP
         );
+
+        if (lostHP > 0 && remainingHP == 0)
+        {
+            Debug.Log(
+                "[Normal Enemy] Player defeated."
+            );
+        }
 
         return true;
     }
