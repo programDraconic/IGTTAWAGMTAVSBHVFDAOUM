@@ -8,38 +8,57 @@ namespace TL6.PlayerCore
     {
         [SerializeField, Min(0f)] private float invulnerabilitySeconds = 0.5f;
         private PlayerHealth health;
+        private PlayerStats boundStats;
 
-        public int CurrentHP => health.CurrentHP;
-        public int MaxHP => health.MaxHP;
-        public bool IsDead => health.IsDead;
-        public bool IsInvulnerable => health.IsInvulnerable;
+        public int CurrentHP => GetHealth().CurrentHP;
+        public int MaxHP => GetHealth().MaxHP;
+        public bool IsDead => GetHealth().IsDead;
+        public bool IsInvulnerable => GetHealth().IsInvulnerable;
         public event Action PlayerDied;
 
         private void Awake()
         {
-            health = new PlayerHealth(PlayerStats.Shared, invulnerabilitySeconds);
-            health.PlayerDied += ReportDeath;
+            GetHealth();
         }
 
         private void Update()
         {
             // Scaled time keeps the protection timer paused with the game.
-            health.Tick(Time.deltaTime);
+            GetHealth().Tick(Time.deltaTime);
         }
 
         public void Initialise()
         {
-            health.Initialise();
+            GetHealth().Initialise();
         }
 
         public int ApplyDamage(int amount)
         {
-            return health.ApplyDamage(amount);
+            return GetHealth().ApplyDamage(amount);
         }
 
         public int Heal(int amount)
         {
-            return health.Heal(amount);
+            return GetHealth().Heal(amount);
+        }
+
+        private PlayerHealth GetHealth()
+        {
+            PlayerStats current = PlayerStats.Shared;
+            if (health == null || !ReferenceEquals(boundStats, current))
+            {
+                if (health != null) health.PlayerDied -= ReportDeath;
+                boundStats = current;
+                // The run may replace the stats object. Keep its saved HP instead of filling it.
+                health = new PlayerHealth(current, invulnerabilitySeconds);
+                health.PlayerDied += ReportDeath;
+            }
+            return health;
+        }
+
+        private void OnDestroy()
+        {
+            if (health != null) health.PlayerDied -= ReportDeath;
         }
 
         private void ReportDeath()

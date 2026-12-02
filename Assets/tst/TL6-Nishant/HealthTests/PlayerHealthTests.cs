@@ -71,17 +71,20 @@ public class PlayerHealthTests
     [Test]
     public void Death_ClampsHealthAndFiresOnceUntilANewRun()
     {
+        // Start with 10 health out of 100 and count how many times death is reported.
         var stats = new PlayerStats { Health = 10, MaxHealth = 100 };
         var health = new PlayerHealth(stats, 0f);
         int deaths = 0;
         health.PlayerDied += () => deaths++;
 
+        // This hit kills the player. Hitting again should not report another death.
         Assert.That(health.ApplyDamage(100), Is.EqualTo(10));
         Assert.That(stats.Health, Is.Zero);
         health.ApplyDamage(100);
         Assert.That(health.Heal(20), Is.Zero);
         Assert.That(deaths, Is.EqualTo(1));
 
+        // Start again with full health. The next death should add 1 to the count.
         health.Initialise();
         Assert.That(stats.Health, Is.EqualTo(100));
         health.ApplyDamage(100);

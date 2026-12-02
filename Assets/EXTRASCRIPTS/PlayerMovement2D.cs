@@ -118,7 +118,7 @@ public class PlayerMovement2D : MonoBehaviour
         Vector2 v = rb.linearVelocity;
 
         // Horizontal: accelerate toward the target speed, brake when there's no input.
-        float target = moveInput * moveSpeed;
+        float target = moveInput * CurrentSpeed();
         float rate = Mathf.Abs(target) > 0.01f ? acceleration : deceleration;
         if (!IsGrounded) rate *= airControl;
         v.x = Mathf.MoveTowards(v.x, target, rate * dt);
@@ -143,6 +143,18 @@ public class PlayerMovement2D : MonoBehaviour
         v.y = Mathf.Max(v.y, -maxFallSpeed);
 
         rb.linearVelocity = v;
+    }
+
+    // ---------- Speed stat ----------
+
+    // TL4's PlayerStats.MoveSpeed defaults to 5. This controller's own Move Speed is the
+    // speed AT that baseline, so a stat of 5 = normal, 6 = 20% faster, 2.5 = half speed.
+    // If the stat's default ever changes, change this one number to match.
+    private const float StatBaseline = 5f;
+
+    private float CurrentSpeed()
+    {
+        return moveSpeed * Mathf.Max(0f, PlayerStats.Shared.MoveSpeed) / StatBaseline;
     }
 
     // ---------- Input ----------
@@ -229,7 +241,7 @@ public class PlayerMovement2D : MonoBehaviour
         if (animator == null) return;
 
         Vector2 v = rb.linearVelocity;
-        if (hasSpeed) animator.SetFloat(SpeedId, Mathf.Abs(v.x) / moveSpeed);
+        if (hasSpeed) animator.SetFloat(SpeedId, Mathf.Clamp01(Mathf.Abs(v.x) / Mathf.Max(0.01f, CurrentSpeed())));
         if (hasGrounded) animator.SetBool(GroundedId, IsGrounded);
         if (hasVelocityY) animator.SetFloat(VelocityYId, v.y);
     }

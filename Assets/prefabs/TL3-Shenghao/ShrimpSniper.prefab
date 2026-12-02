@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &217873175910765586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6219489502168904612}
+  m_Layer: 0
+  m_Name: LaserOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6219489502168904612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217873175910765586}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 941714266991803045}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &784459929352922607
 GameObject:
   m_ObjectHideFlags: 0
@@ -80,7 +111,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9477b9a860e045844b1314546a985c05, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -209,7 +240,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 3c886355797d6f04c8d61aa83d4b3bb2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -271,6 +302,7 @@ MonoBehaviour:
   maxAngle: 30
   rotationSpeed: 30
   startMovingUp: 1
+  canRotate: 1
 --- !u!1 &3509816203731512497
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,7 +414,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 6addf61c5013e7749b83bb213e7d502e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -436,6 +468,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3428215170633475968}
+  - component: {fileID: 6244027007960341172}
+  - component: {fileID: 398294707592182002}
   m_Layer: 0
   m_Name: ShrimpSniper
   m_TagString: Untagged
@@ -460,6 +494,50 @@ Transform:
   - {fileID: 6712645174195330618}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6244027007960341172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7292110973787154795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e116bb0407692d48962d7c826fba42c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TL3Assembly::SniperLaserWall
+  laserOrigin: {fileID: 6219489502168904612}
+  laserSprite: {fileID: 7762840087353343029}
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  maxDistance: 20
+  reverseDirection: 0
+--- !u!114 &398294707592182002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7292110973787154795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4196ddf0c9db8574ba80636f3867b497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TL3Assembly::SniperAttack
+  gunRotation: {fileID: 4044507842439114415}
+  laserWall: {fileID: 6244027007960341172}
+  player: {fileID: 0}
+  attackDamage: 25
+  detectionRadius: 3
+  warningTime: 1.5
+  flashInterval: 0.15
+  cooldownTime: 5
+  onPlayerHit:
+    m_PersistentCalls:
+      m_Calls: []
+  state: 0
+  timer: 0
 --- !u!1 &8718838121803882080
 GameObject:
   m_ObjectHideFlags: 0
@@ -523,5 +601,6 @@ Transform:
   m_Children:
   - {fileID: 7604922592861074015}
   - {fileID: 1517356460311700423}
+  - {fileID: 6219489502168904612}
   m_Father: {fileID: 6712645174195330618}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

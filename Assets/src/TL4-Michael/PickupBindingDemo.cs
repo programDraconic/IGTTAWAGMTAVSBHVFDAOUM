@@ -72,14 +72,20 @@ private void Update()
         GUI.enabled = true;
         if (choices == null) return;
 
-        GUI.Box(new Rect(20, 205, 760, 255), selectingBanish
+        // Center the level-up panel on screen.
+        const float panelWidth = 760f;
+        const float panelHeight = 255f;
+        float left = (Screen.width - panelWidth) * 0.5f;
+        float top = (Screen.height - panelHeight) * 0.5f;
+
+        GUI.Box(new Rect(left, top, panelWidth, panelHeight), selectingBanish
             ? "BANISH: Click a card to remove it from future draws (no upgrade selected)"
             : "LEVEL UP! Game paused - choose an upgrade");
         for (int i = 0; i < choices.Length; i++)
         {
             int index = i;
             UpgradeCard card = choices[i];
-            if (GUI.Button(new Rect(35 + i * 245, 245, 225, 125), card.Title + "\n\n" + card.Description))
+            if (GUI.Button(new Rect(left + 15 + i * 245, top + 40, 225, 125), card.Title + "\n\n" + card.Description))
             {
                 if (selectingBanish) BanishCard(index);
                 else ChooseCard(index);
@@ -88,19 +94,18 @@ private void Update()
 
         GUI.enabled = !selectingBanish && player.RerollsRemaining > 0 &&
                       UpgradeDeck.AvailableCount(player.BanishedCards) > 1;
-        if (GUI.Button(new Rect(35, 390, 225, 45), "Reroll (" + player.RerollsRemaining + " left)"))
+        if (GUI.Button(new Rect(left + 15, top + 185, 225, 45), "Reroll (" + player.RerollsRemaining + " left)"))
             RerollCards();
         GUI.enabled = !selectingBanish && player.BanishesRemaining > 0 &&
                       UpgradeDeck.AvailableCount(player.BanishedCards) > 1;
-        if (GUI.Button(new Rect(280, 390, 225, 45), "Banish (" + player.BanishesRemaining + " left)"))
+        if (GUI.Button(new Rect(left + 260, top + 185, 225, 45), "Banish (" + player.BanishesRemaining + " left)"))
             selectingBanish = true;
         GUI.enabled = selectingBanish;
-        if (GUI.Button(new Rect(525, 390, 225, 45), "Cancel Banish"))
+        if (GUI.Button(new Rect(left + 505, top + 185, 225, 45), "Cancel Banish"))
             selectingBanish = false;
         GUI.enabled = true;
-    
-    
-    }
+
+}
 
     private void StartCardSelection()
     {

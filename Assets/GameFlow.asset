@@ -18,10 +18,10 @@ MonoBehaviour:
     type: 0
     onFailure: 1
     spawnPoolMultiplier: 1
-    usesCountdown: 1
+    usesCountdown: 0
   - sceneName: S2,S8-Chapel
     type: 1
-    onFailure: 2
+    onFailure: 0
     spawnPoolMultiplier: 1
     usesCountdown: 1
   - sceneName: S3-RunGun-Transition

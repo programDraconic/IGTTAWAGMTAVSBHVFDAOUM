@@ -46,6 +46,13 @@ public class PlayerStats : IRunData
     public float AttackSpeed = 1f;
     public int Armor = 0;
 
+    [NonSerialized] private float protectionRemaining;
+    [NonSerialized] private float protectionUntil;
+    [NonSerialized] private bool deathReported;
+    public bool IsDead => Health <= 0;
+    public bool IsInvulnerable => protectionRemaining > 0f && UnityEngine.Time.time < protectionUntil;
+    public event Action PlayerDied;
+
     // ---- Same read API as before ----
     public int Level => level;
     public int XP => xp;
@@ -103,6 +110,9 @@ public class PlayerStats : IRunData
         MoveSpeed = 5f;
         AttackSpeed = 1f;
         Armor = 0;
+        protectionRemaining = 0f;
+        protectionUntil = 0f;
+        deathReported = false;
 
         LevelChanged?.Invoke(level);
         XPChanged?.Invoke(xp, XPToNextLevel);
@@ -152,32 +162,66 @@ public class PlayerStats : IRunData
 
     public void Heal(int amount)
     {
-        if (amount > 0 && Health > 0)
-            Health = Math.Min(MaxHealth, Health + amount);
+        RestoreHealth(amount);
     }
 
-    // ---- Added: damage and death ----
+    public int RestoreHealth(int amount)
+    {
+        if (amount <= 0 || IsDead) return 0;
+        int current = Math.Max(0, Health);
+        int gained = Math.Min(amount, Math.Max(0, Math.Max(1, MaxHealth) - current));
+        Health = current + gained;
+        return gained;
+    }
 
-    // Flat armor reduction, minimum 1 damage (placeholder formula: change it here, once).
-    // At 0 health the run flow is told the stage failed.
+    public void InitialiseHealth()
+    {
+        MaxHealth = Math.Max(1, MaxHealth);
+        Health = MaxHealth;
+        protectionRemaining = 0f;
+        protectionUntil = 0f;
+        deathReported = false;
+    }
+
+    public void TickHealth(float deltaTime)
+    {
+        if (deltaTime <= 0f || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime)) return;
+        protectionRemaining = Math.Max(0f, protectionRemaining - deltaTime);
+    }
+
+    // Existing callers keep this API and use the same health rules as the TL6 controller.
     public void TakeDamage(int amount, bool ignoreArmor = false)
     {
-        if (amount <= 0) return;
-
-        if (Health <= 0)
-        {
-            ReportDeath();   // already dead: make sure the failure was reported
-            return;
-        }
-
-        int taken = ignoreArmor ? amount : Math.Max(1, amount - Armor);
-        Health = Math.Max(0, Health - taken);
-
-        if (Health == 0) ReportDeath();
+        ApplyHealthDamage(amount, 0.5f, ignoreArmor);
     }
 
-    private static void ReportDeath()
+    public int ApplyHealthDamage(int amount, float protectionSeconds, bool ignoreArmor = false)
     {
+        if (protectionSeconds < 0f || float.IsNaN(protectionSeconds) || float.IsInfinity(protectionSeconds))
+            throw new ArgumentOutOfRangeException(nameof(protectionSeconds));
+    
+        // A restored player (retry, Continue) has health again, so clear the old death flag.
+        if (Health > 0) deathReported = false;
+    
+        if (amount <= 0 || IsDead || IsInvulnerable) return 0;
+    
+        int damage = ignoreArmor ? amount : Math.Max(0, amount - Math.Max(0, Armor));
+        int lost = Math.Min(Math.Max(0, Health), damage);
+        if (lost == 0) return 0;
+    
+        Health -= lost;
+        protectionRemaining = protectionSeconds;
+        // The clock also expires protection when damage is called without a TL6 controller.
+        protectionUntil = UnityEngine.Time.time + protectionSeconds;
+        if (Health == 0) ReportDeath();
+        return lost;
+    }
+    
+    private void ReportDeath()
+    {
+        if (deathReported) return;
+        deathReported = true;
+        PlayerDied?.Invoke();
         SceneFlow flow = SceneFlow.Instance;
         if (flow != null) flow.CompleteStage(StageOutcome.Failure);
     }
