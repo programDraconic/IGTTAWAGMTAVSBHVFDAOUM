@@ -1,6 +1,6 @@
 # Nishant Patel AI interaction log
 
-Team 3 — Married to a Vampire Shrimp | TL6 | Updated November 28, 2026
+Team 3 — Married to a Vampire Shrimp | TL6 | Updated December 2, 2026
 
 I used Codex to help with implementation, testing, explanations and oral-exam preparation. This is a retrospective record of the exchanges I can currently identify. It is not a complete record of every AI interaction during the semester. The original conversations and Git history provide the supporting evidence.
 
@@ -74,3 +74,27 @@ The Champion document contains an unfinished AI-log summary with placeholder fie
 **Verification:** Codex ran Unity 6000.5.10f1 EditMode tests in an isolated project copy based on the latest team code. The first run had 116 passes and three failures. A health pickup reduced already-over-maximum HP; the remaining failures concerned runtime test setup and scaled-time waiting. After corrections, all 119 selected tests passed, with zero failures. This includes 41 personal TL6 tests: 31 health and 10 other tests. Results are in Test_Results_2026-12-01.xml. No GUI field or teammate XP/card logic was added by this change.
 
 **Remaining understanding and scope:** I still need to study and explain the updated health flow. Pair-programming participants have not been confirmed by this code change, and this work is not evidence that a paired session occurred. Enemy attack delivery and the rest of F7 remain separate. Earlier submitted diagrams describe the earlier implementation and need review against these updated classes.
+
+
+## Prefab README presentation update
+
+**Date:** December 2, 2026.
+
+**My request:** I asked Codex to use the course Audio Manager prefab README as a structural reference, explain my actual prefab's description, components, features, requirements and setup, and support a demo video.
+
+**Assistance used:** Codex inspected the saved prefab, its movement and stress-test scripts, the existing README and the linked course examples. It revised Prefab_Stress_Test.md, added a standalone Prefab_Stress_Test.html with the actual sprite and a local video selector, and linked them from the prefab folder README. No gameplay C# or scenes were changed for this documentation update.
+
+**Verification and limits:** The browser page was opened and its layout inspected. The component settings and default values were compared with the saved prefab and scripts. No real recording was found or included; choosing a video for local playback does not publish it. Previous test results remain dated December 1; no new Unity test run was claimed for these documentation edits.
+
+
+## Prefab demonstration recording
+
+**Date:** December 2, 2026.
+
+I supplied a real macOS recording of the Unity stress-test scene. Codex inspected sample frames, preserved the original MOV, made an approximately 18-second silent H.264 MP4 focused on the Game view, and added the clip and poster to the prefab README and browser documentation. The clip shows live spawning and FPS sampling; it ends before the measured stress test finishes. The documentation's October 26 label describes the first recorded prefab version, not the date of this new video.
+
+## Gantt effort estimate
+
+**Date:** December 2, 2026.
+
+I asked Codex to publish the pending updates and estimate the effort for the Gantt. Codex added a separate 10-hour estimate for shared health integration, regression tests and prefab documentation/video, roughly seven hours for integration and tests and three for documentation and video. This is an estimated effort, not a measured time log. The existing five hours for the original stress test and five hours for the health demo were preserved, and the new task's Spent hours field was left blank. The integration, tests and documentation are complete; this does not mark the whole F7 feature complete.
