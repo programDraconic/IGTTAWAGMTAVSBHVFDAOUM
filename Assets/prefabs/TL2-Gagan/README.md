@@ -113,8 +113,11 @@ talk to the player are not enemies.
 - Each successful shot counts as one hit. The enemy decides how many hits it takes to die.
 - Hunting moves at 4 Unity units per second toward its target.
 
-There is no visible bullet or attack animation yet. Look for **hit received** and
-**killed; despawning** in the Console, or watch the enemy disappear.
+Each successful shot now shows a bright yellow bolt moving from the summon to
+the enemy's position, followed by a short hit flash. The effect freezes when the
+game is paused and clears when the companion is removed. It shows the hit that
+the weapon already applied; it does not cause a second hit or collide with walls.
+You can also look for **hit received** and **killed; despawning** in the Console.
 
 Pausing stops movement and attacks. Ending the run or the player dying removes
 the companion. Unlocked companions stay saved for later runs.
@@ -130,7 +133,7 @@ the companion. Unlocked companions stay saved for later runs.
 ## Testing and common problems
 
 To run the tests, open **Window > General > Test Runner > EditMode > Gagan.Tests**.
-The latest local team EditMode run passed **129 tests**. These include Orbiting and
+The latest local team EditMode run passed **130 tests**. These include Orbiting and
 Hunting attacking a normal enemy, pausing, unlocking through dating, saving and
 switching companions.
 

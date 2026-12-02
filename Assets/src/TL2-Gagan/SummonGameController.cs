@@ -20,6 +20,7 @@ namespace Gagan.Summons
         private System.Collections.Generic.Dictionary<string, RelationshipSnapshot> lastDatingState;
         private bool datingSaveWarning;
         private GameObject visual;
+        private SummonAttackFeedback attackFeedback;
         private PlayerHealthController playerHealth;
         private int lastHealth;
         private float revengeSeconds;
@@ -39,6 +40,8 @@ namespace Gagan.Summons
 
         private void Awake()
         {
+            attackFeedback = GetComponent<SummonAttackFeedback>();
+            if (attackFeedback == null) attackFeedback = gameObject.AddComponent<SummonAttackFeedback>();
             string saveName = standaloneDemo ? "gagan-summons-demo-v1" : "gagan-summons-v1";
 #if UNITY_WEBGL && !UNITY_EDITOR
             ISummonSaveRepository repository = new PlayerPrefsSaveRepository(saveName);
@@ -134,6 +137,7 @@ namespace Gagan.Summons
                     (companionArt != null ? 0.85f / Mathf.Max(0.01f, artSize) : 0.4f);
             }
             if ((session != null && !session.CurrentState.RunsSimulation) || Time.deltaTime <= 0f) return;
+            attackFeedback.Tick(Time.deltaTime);
             if (Time.time >= searchAt)
             {
                 enemies = FindObjectsByType<EnemyHealth>();
@@ -147,14 +151,14 @@ namespace Gagan.Summons
                 float next = ((Vector2)enemy.transform.position - facade.ActiveSummon.Position).sqrMagnitude;
                 if (next < distance) { nearest = enemy; distance = next; }
             }
+            Vector3 hitPoint = nearest != null ? nearest.transform.position : Vector3.zero;
             bool hit = facade.UpdateSummons(player.position,
                 nearest != null ? new SummonEnemyTarget(nearest) : null,
                 revengeSeconds > 0f, Time.deltaTime);
             revengeSeconds = Mathf.Max(0f, revengeSeconds - Time.deltaTime);
             visual.transform.position = new Vector3(facade.ActiveSummon.Position.x,
                 facade.ActiveSummon.Position.y, player.position.z);
-            if (hit && nearest != null)
-                Debug.DrawLine(visual.transform.position, nearest.transform.position, Color.yellow, 0.15f);
+            if (hit) attackFeedback.ShowShot(visual.transform.position, hitPoint);
         }
         private void BindDating()
         {
@@ -216,6 +220,7 @@ namespace Gagan.Summons
         public void EndRun()
         {
             facade?.EndRun(); started = false;
+            if (attackFeedback != null) attackFeedback.Clear();
             if (visual != null) { visual.SetActive(false); Destroy(visual); visual = null; }
         }
         private void OnDisable() { SaveDating(); EndRun(); }

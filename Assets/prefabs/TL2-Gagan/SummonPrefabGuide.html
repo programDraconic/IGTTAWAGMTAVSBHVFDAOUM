@@ -134,8 +134,11 @@ talk to the player are not enemies.</p>
 <li>Each successful shot counts as one hit. The enemy decides how many hits it takes to die.</li>
 <li>Hunting moves at 4 Unity units per second toward its target.</li>
 </ul>
-<p>There is no visible bullet or attack animation yet. Look for <strong>hit received</strong> and
-<strong>killed; despawning</strong> in the Console, or watch the enemy disappear.</p>
+<p>Each successful shot now shows a bright yellow bolt moving from the summon to
+the enemy's position, followed by a short hit flash. The effect freezes when the
+game is paused and clears when the companion is removed. It shows the hit that
+the weapon already applied; it does not cause a second hit or collide with walls.
+You can also look for <strong>hit received</strong> and <strong>killed; despawning</strong> in the Console.</p>
 <p>Pausing stops movement and attacks. Ending the run or the player dying removes
 the companion. Unlocked companions stay saved for later runs.</p>
 <h2 id="requirements">Requirements</h2>
@@ -148,7 +151,7 @@ Copying just this prefab into a different project will not include the full syst
 </ul>
 <h2 id="testing-and-common-problems">Testing and common problems</h2>
 <p>To run the tests, open <strong>Window &gt; General &gt; Test Runner &gt; EditMode &gt; Gagan.Tests</strong>.
-The latest local team EditMode run passed <strong>129 tests</strong>. These include Orbiting and
+The latest local team EditMode run passed <strong>130 tests</strong>. These include Orbiting and
 Hunting attacking a normal enemy, pausing, unlocking through dating, saving and
 switching companions.</p>
 <table>
@@ -201,5 +204,4 @@ See <a href="SUMMON_ART.md">SUMMON_ART.md</a> for more details.</p>
 <li><a href="../../tst/TL2-Gagan/README.md">Test coverage</a></li>
 <li><a href="SummonPrefabGuide.html">Open this guide in a browser</a></li>
 </ul>
-
 </main></body></html>

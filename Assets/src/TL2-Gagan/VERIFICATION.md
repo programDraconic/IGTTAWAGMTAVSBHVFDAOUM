@@ -84,3 +84,21 @@ Remaining team integration gaps observed, not claimed fixed:
 - GitHub run 46958761937 passed its 127 EditMode tests, but failed the separate
   PlayMode EnemyMapLocationTests.TC16_NormalEnemiesInsideMap and
   TC18_NormalEnemiesNotInsideWalls: no enemies found in S1-Tutorial.
+
+## December 2: visible summon attacks
+
+Added SummonAttackFeedback. Each accepted weapon hit shows one yellow traveling
+bolt (0.22 seconds), followed by a fading hit ring (0.18 seconds). These are
+cosmetic effects: damage remains one immediate EnemyHealth.TakeHit per accepted
+shot; effects do not deal damage again, block on walls, or change ammo/cooldowns.
+The target point is captured before damage so lethal hits still show feedback.
+
+The controller advances effects only while the run simulates. EndRun, switching,
+death and scene cleanup remove active effects. A shared material is released
+when the feedback component is destroyed. No imported art or projectile prefab
+is required; runtime LineRenderers use the project's existing sprite shader.
+
+Full local EditMode suite: 130 passed, 0 failed. Real enemy tests for Orbiting
+and Hunting still prove exactly one lethal hit and now also check a visible
+bolt, pause freeze and immediate cleanup. A separate test checks travel, impact
+ring and expiry. AI assisted this code, tests and documentation.

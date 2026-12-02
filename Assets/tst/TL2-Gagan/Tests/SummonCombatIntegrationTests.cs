@@ -109,6 +109,22 @@ public class SummonCombatIntegrationTests
             while (enemy != null && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.AreEqual(1, hits, "The summon alone must deliver the prefab's lethal hit.");
             Assert.IsTrue(enemy == null, "The real enemy death/despawn path must run.");
+            var feedback = controller.GetComponent<SummonAttackFeedback>();
+            Assert.AreEqual(1, feedback.ActiveShotCount, "One accepted hit must create one visible bolt.");
+            var bolt = System.Array.Find(feedback.GetComponentsInChildren<LineRenderer>(), line => line.name == "Bolt");
+            Assert.IsNotNull(bolt);
+            Assert.IsTrue(bolt.enabled);
+            Assert.IsNotNull(bolt.sharedMaterial.shader);
+            Assert.IsTrue(runner.Session.RequestPause(PauseReason.Player));
+            Vector3 pausedBolt = bolt.GetPosition(1);
+            deadline = Time.realtimeSinceStartup + 0.2f;
+            while (Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.AreEqual(pausedBolt, bolt.GetPosition(1), "Bullet animation must freeze with the run.");
+            Assert.AreEqual(1, feedback.ActiveShotCount);
+            Assert.IsTrue(runner.Session.Resume());
+            controller.EndRun();
+            Assert.AreEqual(0, feedback.ActiveShotCount, "Stopping a run must clear in-flight feedback.");
+            Assert.AreEqual(0, feedback.GetComponentsInChildren<LineRenderer>().Length);
         }
         finally
         {

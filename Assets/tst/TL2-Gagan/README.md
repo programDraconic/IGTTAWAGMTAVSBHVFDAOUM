@@ -39,3 +39,6 @@ feature's VERIFICATION.md for observed results and remaining release checks.
 Follow-up combat coverage includes Hunting pursuit, both normal-enemy kills,
 real dating unlocks at Warm/Betrothed, snapshot reload, and companion switching.
 The fixture measures actual simulation frames and uses temporary profiles.
+
+Visible attacks: accepted shots create one traveling bolt and hit flash.
+Tests cover travel, flash, expiry, pause freeze, run cleanup and no duplicate hits.
