@@ -200,9 +200,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: TL3Assembly::EnemyController
   target: {fileID: 0}
   moveSpeed: 2
-  attackRange: 1
+  attackRange: 3
   attackCooldown: 1
   attackDamage: 5
+  currentStateName: 
+  distanceToPlayer: 0
+  playerInAttackRange: 0
 --- !u!114 &1128779797768176157
 MonoBehaviour:
   m_ObjectHideFlags: 0
