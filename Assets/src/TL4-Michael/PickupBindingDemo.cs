@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class PickupBindingDemo : MonoBehaviour
 {
     private Pickup current = new XPPickup();
-    private readonly PlayerStats player = PlayerStats.Shared;
+    private PlayerStats player => PlayerStats.Shared;
     private readonly System.Random random = new System.Random();
     private UpgradeCard[] choices;
     private int pickupIndex;
