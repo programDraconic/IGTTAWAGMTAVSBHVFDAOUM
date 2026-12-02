@@ -44,3 +44,20 @@ the summon layer does not itself apply HP or Might changes to teammate data.
 AI assistance produced substantial code, tests and documentation in this change.
 Keep this record with the actual conversation; the student must review and be
 able to explain the implementation rather than claim unaided authorship.
+
+## December 2, 2026: production Orbiting combat verification
+
+On team main e0e381c, the complete local EditMode suite passed: 127 passed,
+0 failed, 0 skipped (Unity 6000.5.10f1). This includes the new
+SummonCombatIntegrationTests.OrbitingHitsRealEnemyPrefabOnlyInRangeAndWhilePlaying.
+It starts RuntimeEnvironment and the production tutorial, uses TL3's actual
+Enemy.prefab, and disables player shooting to isolate the summon. Assertions
+prove zero hits outside range, zero hits while paused, and one lethal hit plus
+real enemy despawning after resuming in range. It uses an in-memory profile;
+no runtime attack-code change was required. AI assisted in writing this test.
+
+Manual checks also confirmed main menu to tutorial, dating's Warm-stage Orbiting
+unlock, persistence, and the companion appearing in the tutorial. Dating's
+Back to the fight still opens a blank S3-S7-GameplayLoop scene; the full team
+flow remains an integration limitation. This verification does not claim that
+the whole game is finished or that WebGL has been validated.
