@@ -1,4 +1,5 @@
 // Crystal/shard pickups also award experience through the shared leveling system.
+using UnityEngine;
 public class ShardPickup : Pickup
 {
     public const int ShardsPerPickup = 3;
@@ -12,4 +13,5 @@ public class ShardPickup : Pickup
         return "Collected crystal: +" + ShardsPerPickup +
                " shards, +" + XPPerPickup + " XP";
     }
+    public override Color GetColor() { return Color.magenta; }
 }

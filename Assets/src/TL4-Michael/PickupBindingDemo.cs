@@ -53,6 +53,10 @@ private void Update()
             lastResult = current.Collect(player);
             if (player.PendingLevelUps > 0) StartCardSelection();
         }
+        Color oldColor = GUI.color;
+        GUI.color = current.GetColor();
+        GUI.DrawTexture(new Rect(370, 140, 40, 40), Texture2D.whiteTexture);
+        GUI.color = oldColor;
         if (GUI.Button(new Rect(190, 140, 160, 40), "Swap Pickup"))
         {
             pickupIndex = (pickupIndex + 1) % 4;
@@ -94,6 +98,8 @@ private void Update()
         if (GUI.Button(new Rect(525, 390, 225, 45), "Cancel Banish"))
             selectingBanish = false;
         GUI.enabled = true;
+    
+    
     }
 
     private void StartCardSelection()
