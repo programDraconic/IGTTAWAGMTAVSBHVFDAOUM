@@ -49,7 +49,7 @@ public class PlayerStats : IRunData
     [NonSerialized] private float protectionRemaining;
     [NonSerialized] private float protectionUntil;
     [NonSerialized] private bool deathReported;
-    public bool IsDead => deathReported || Health <= 0;
+    public bool IsDead => Health <= 0;
     public bool IsInvulnerable => protectionRemaining > 0f && UnityEngine.Time.time < protectionUntil;
     public event Action PlayerDied;
 
@@ -199,12 +199,16 @@ public class PlayerStats : IRunData
     {
         if (protectionSeconds < 0f || float.IsNaN(protectionSeconds) || float.IsInfinity(protectionSeconds))
             throw new ArgumentOutOfRangeException(nameof(protectionSeconds));
+    
+        // A restored player (retry, Continue) has health again, so clear the old death flag.
+        if (Health > 0) deathReported = false;
+    
         if (amount <= 0 || IsDead || IsInvulnerable) return 0;
-
+    
         int damage = ignoreArmor ? amount : Math.Max(0, amount - Math.Max(0, Armor));
         int lost = Math.Min(Math.Max(0, Health), damage);
         if (lost == 0) return 0;
-
+    
         Health -= lost;
         protectionRemaining = protectionSeconds;
         // The clock also expires protection when damage is called without a TL6 controller.
@@ -212,7 +216,7 @@ public class PlayerStats : IRunData
         if (Health == 0) ReportDeath();
         return lost;
     }
-
+    
     private void ReportDeath()
     {
         if (deathReported) return;
