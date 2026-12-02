@@ -1,6 +1,6 @@
 
 // Created by ChatGPT for the Shrimp Game project.
-// Automated tests for enemy map positions and wall overlap.
+// Automated Play Mode tests for enemy map locations.
 
 using System.Collections;
 using System.Collections.Generic;
@@ -33,7 +33,7 @@ public class EnemyMapLocationTests
         Time.timeScale = originalTimeScale;
     }
 
-    // TC16: Normal enemies must be inside playable ground.
+    // TC16: Normal enemies must be on playable ground.
     [UnityTest]
     public IEnumerator TC16_NormalEnemiesInsideMap()
     {
@@ -45,7 +45,7 @@ public class EnemyMapLocationTests
         );
     }
 
-    // TC17: Sniper enemies must be inside playable ground.
+    // TC17: Sniper enemies must be on playable ground.
     [UnityTest]
     public IEnumerator TC17_SnipersInsideMap()
     {
@@ -81,13 +81,14 @@ public class EnemyMapLocationTests
         );
     }
 
+    // Main test function.
     private IEnumerator CheckEnemyLocations(
         string sceneName,
         bool sniper,
         bool checkGround,
         bool checkWalls)
     {
-        // Check whether the scene can be loaded.
+        // Verify that the scene can be loaded.
         Assert.IsTrue(
             Application.CanStreamedLevelBeLoaded(sceneName),
             "Scene is not available: " + sceneName
@@ -112,7 +113,7 @@ public class EnemyMapLocationTests
         SpriteRenderer[] groundAreas = null;
         List<Collider2D> walls = null;
 
-        // Find playable ground.
+        // Find playable ground sprites.
         if (checkGround)
         {
             groundAreas = FindGroundAreas(scene);
@@ -145,6 +146,8 @@ public class EnemyMapLocationTests
             "No enemies found in scene: " + sceneName
         );
 
+        // Store GameObject references instead of
+        // using the obsolete GetInstanceID().
         HashSet<GameObject> checkedEnemies =
             new HashSet<GameObject>();
 
@@ -218,12 +221,15 @@ public class EnemyMapLocationTests
                     " has no enabled body collider."
                 );
 
+                // Record each enemy only once.
                 checkedEnemies.Add(enemy);
             }
 
             yield return null;
 
-        } while (Time.realtimeSinceStartup < endTime);
+        } while (
+            Time.realtimeSinceStartup < endTime
+        );
 
         Assert.Greater(
             checkedEnemies.Count,
@@ -241,7 +247,7 @@ public class EnemyMapLocationTests
         );
     }
 
-    // Find active enemies in the current scene.
+    // Find active enemies in the selected scene.
     private List<GameObject> FindEnemies(
         Scene scene,
         bool sniper)
@@ -251,10 +257,9 @@ public class EnemyMapLocationTests
 
         if (sniper)
         {
+            // Updated API without FindObjectsSortMode.
             SniperAttack[] enemies =
-                Object.FindObjectsByType<SniperAttack>(
-                    FindObjectsSortMode.None
-                );
+                Object.FindObjectsByType<SniperAttack>();
 
             foreach (SniperAttack enemy in enemies)
             {
@@ -267,10 +272,9 @@ public class EnemyMapLocationTests
         }
         else
         {
+            // Updated API without FindObjectsSortMode.
             EnemyController[] enemies =
-                Object.FindObjectsByType<EnemyController>(
-                    FindObjectsSortMode.None
-                );
+                Object.FindObjectsByType<EnemyController>();
 
             foreach (EnemyController enemy in enemies)
             {
@@ -286,7 +290,7 @@ public class EnemyMapLocationTests
         return result;
     }
 
-    // Find all floor sprites using the Ground layer.
+    // Find all playable floor sprites.
     private SpriteRenderer[] FindGroundAreas(
         Scene scene)
     {
@@ -319,8 +323,11 @@ public class EnemyMapLocationTests
                 }
 
                 // Exclude the ocean background.
-                if (renderer.gameObject.name == "Stage-Background" ||
-                    renderer.sprite.name == "OceanFloor_0")
+                // It is not playable ground.
+                if (renderer.gameObject.name ==
+                        "Stage-Background" ||
+                    renderer.sprite.name ==
+                        "OceanFloor_0")
                 {
                     continue;
                 }
@@ -343,7 +350,7 @@ public class EnemyMapLocationTests
         return areas.ToArray();
     }
 
-    // Check whether a position is inside a floor sprite.
+    // Check whether the enemy position is on ground.
     private bool IsInsideGround(
         Vector2 position,
         SpriteRenderer[] areas)
@@ -372,7 +379,7 @@ public class EnemyMapLocationTests
         return false;
     }
 
-    // Find physical wall colliders.
+    // Find all physical wall colliders.
     private List<Collider2D> FindWallColliders(
         Scene scene)
     {
@@ -427,7 +434,7 @@ public class EnemyMapLocationTests
         return walls;
     }
 
-    // Support the existing wall hierarchy in both maps.
+    // Support wall hierarchy names in both maps.
     private bool IsUnderWallParent(
         Transform current)
     {
@@ -445,7 +452,7 @@ public class EnemyMapLocationTests
         return false;
     }
 
-    // Check whether an enemy overlaps a wall.
+    // Check whether an enemy physically overlaps a wall.
     private void CheckWallOverlap(
         GameObject enemy,
         Collider2D body,
@@ -469,6 +476,7 @@ public class EnemyMapLocationTests
             if (!distance.isValid)
                 continue;
 
+            // Allow small physics contact penetration.
             bool insideWall =
                 distance.isOverlapped &&
                 distance.distance < -WallTolerance;
