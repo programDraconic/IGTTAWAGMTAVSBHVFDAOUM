@@ -37,14 +37,9 @@ public class PlayerController : MonoBehaviour
         // Normalize vector so diagonal movement isn't faster
         movement = movement.normalized;
 
-        bool isMoving = movement.sqrMagnitude > 0.01f;
-
         // Send parameters to Animator
-
         animator.SetFloat("MoveX", movement.x, 0.1f, Time.deltaTime);
         animator.SetFloat("MoveY", movement.y, 0.1f, Time.deltaTime);
-        
-        // animator.SetBool("IsMoving", isMoving);
 
         movementInput = movement;
     }
@@ -52,6 +47,14 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         // Move the player using physics
-        rb.MovePosition(rb.position + movementInput * moveSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(rb.position + movementInput * CurrentSpeed() * Time.fixedDeltaTime);
+    }
+
+    // TL4's PlayerStats.MoveSpeed defaults to 5, which is this controller's moveSpeed,
+    // so a stat of 5 = normal speed, 6 = 20% faster, 2.5 = half speed.
+    // If the stat's default ever changes, change this 5f to match.
+    private float CurrentSpeed()
+    {
+        return moveSpeed * Mathf.Max(0f, PlayerStats.Shared.MoveSpeed) / 5f;
     }
 }
