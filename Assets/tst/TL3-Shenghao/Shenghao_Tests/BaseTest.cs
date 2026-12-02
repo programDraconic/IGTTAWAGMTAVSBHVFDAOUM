@@ -12,7 +12,9 @@ public class BaseTest
         // Use the Assert class to test conditions
         Enemy_State baseline=new Enemy_State();
         Enemy_State attack_test=new Attack_State();
+        //Debug.Log(attack_test.Tick()); // Calls Attack_State.Tick()
         Enemy_State chase_test=new Chase_State();
+        //Debug.Log(attack_test.Tick()); // Calls Chase_State.Tick()
 
         string a=baseline.Tick();
 
@@ -41,6 +43,16 @@ public class BaseTest
        Assert.AreEqual(a,b); // test with success
     }
 
+    /*[Test]
+        public void StaticBindingDemo()
+    {
+        Enemy_State state = new Attack_State();
+        Debug.Log(state.Tick());
+
+        state = new Chase_State();
+        Debug.Log(state.Tick());
+    }
+    */
 
 
     // A UnityTest behaves like a coroutine in Play Mode. In Edit Mode you can use
