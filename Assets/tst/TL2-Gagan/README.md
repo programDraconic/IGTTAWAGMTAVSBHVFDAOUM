@@ -42,3 +42,7 @@ The fixture measures actual simulation frames and uses temporary profiles.
 
 Visible attacks: accepted shots create one traveling bolt and hit flash.
 Tests cover travel, flash, expiry, pause freeze, run cleanup and no duplicate hits.
+
+Arena integration covers a complete combat-to-dating-to-combat round trip,
+shared run/health/unlocks, sniper damage/death, and blocked spawn selection.
+Full local suites: 133 EditMode tests and 28 PlayMode tests passed.

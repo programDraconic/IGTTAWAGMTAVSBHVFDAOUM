@@ -102,3 +102,36 @@ Full local EditMode suite: 130 passed, 0 failed. Real enemy tests for Orbiting
 and Hunting still prove exactly one lethal hit and now also check a visible
 bolt, pause freeze and immediate cleanup. A separate test checks travel, impact
 ring and expiry. AI assisted this code, tests and documentation.
+
+## December 2: playable combat and test repairs
+
+Complete local validation: 133 EditMode tests and 28 PlayMode tests passed.
+The previous TC16/TC18 failures came from waiting at the tutorial entrance while
+its authored enemy requires the player to enter the Y <= 20 encounter region.
+The tests now enter that region. This exposed a real spawn overlap: MonsterSpawner
+could choose a point inside a wall. EnemySpawnSafety now rejects wall-blocked
+positions using the actual enemy collider footprint; all four map tests pass.
+
+S3-S7-GameplayLoop now contains the existing tutorial player (movement, aim,
+weapons and artwork), three authored normal enemies, a sniper, a floor, boundary
+walls and camera. Clear the four enemies, then Continue to dating. Dating exits
+and existing scene-change triggers use SceneFlow when available, preserving the
+RuntimeEnvironment, run ID, health and progression. Direct combat scene play
+loads RuntimeEnvironment automatically. Gagan > Open Combat Arena opens the scene.
+Pickup debug controls are hidden in combat/dating while level-up cards remain.
+
+The sniper prefab now has EnemyHealth (three hits). Dead health targets reject
+further summon attacks, and a killed sniper cannot fire later that frame.
+Regression tests cover sniper hits, blocked spawn points and combat -> dating ->
+combat with the same run, health and companion unlocks. Test profiles are in memory.
+AI assisted these integration changes, scene setup, tests and documentation.
+
+The combat room is a basic playable encounter, not a claim of completed final
+balancing, all story/dialogue work, or deployed-browser save verification.
+
+The manual Game-window check also found clipped upgrade choices and a dating
+return button hidden behind the XP bar at narrow sizes. Upgrade cards now fit
+the available window, the selection handler returns immediately after replacing
+its choices array, and underlying summon controls hide during the upgrade pause.
+The dating return button is at the top left, away from the XP bar. Choosing a
+card and resuming combat was checked in the actual Game window.

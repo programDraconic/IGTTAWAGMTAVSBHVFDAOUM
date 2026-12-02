@@ -118,9 +118,19 @@ the dating scene. <strong>Warm</strong> unlocks Orbiting. <strong>Betrothed</str
 six Blood Vials give 30 points. Click Advance Relationship up to four times to
 reach Betrothed. The stages need 4, 10, 18 and 28 points. Gifts add points; the
 Advance button moves to the next stage.</p>
-<p><strong>Current issue:</strong> Back to the fight in the dating scene opens a blank scene.
-For now, stop Play mode after unlocking the summons. Open S0-MainMenu, press Play,
-then click Play Game. Your saved unlocks will be available in the tutorial.</p>
+<h2 id="play-the-combat-area">Play the combat area</h2>
+<p>For a quick fight, stop Play mode and choose <strong>Gagan &gt; Open Combat Arena</strong>.
+You can also open <strong>Assets &gt; scenes &gt; S3-S7-GameplayLoop</strong>.
+Press Play. The scene starts the shared run system automatically.</p>
+<ul>
+<li>Move with WASD or the arrow keys. Aim with the mouse and click to shoot.</li>
+<li>Fight three normal enemies and one sniper. Your selected summon attacks too.</li>
+<li>The number at the top shows how many enemies are left.</li>
+<li>After all four enemies die, click <strong>Continue to dating</strong>.</li>
+<li>Give gifts or talk, then click <strong>Back to the fight</strong> to enter the next round.</li>
+</ul>
+<p>The run, health and saved summon unlocks stay connected between these scenes.
+The tutorial still introduces enemies later: move downward to reach its encounter.</p>
 <p>The team still needs to choose how players earn Totem and Revenge in normal gameplay.</p>
 <h2 id="how-attacking-works">How attacking works</h2>
 <p>The summon looks for a nearby enemy with an <strong>EnemyHealth</strong> component. This is
@@ -151,9 +161,9 @@ Copying just this prefab into a different project will not include the full syst
 </ul>
 <h2 id="testing-and-common-problems">Testing and common problems</h2>
 <p>To run the tests, open <strong>Window &gt; General &gt; Test Runner &gt; EditMode &gt; Gagan.Tests</strong>.
-The latest local team EditMode run passed <strong>130 tests</strong>. These include Orbiting and
+The latest local team EditMode run passed <strong>133 tests</strong>. These include Orbiting and
 Hunting attacking a normal enemy, pausing, unlocking through dating, saving and
-switching companions.</p>
+switching companions. The full local PlayMode suite also passed <strong>28 tests</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -180,10 +190,10 @@ switching companions.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Work still needed:</strong> the sniper prefab needs the health component used by
-summons. The dating-to-combat return needs fixing. Two separate GitHub PlayMode
-map tests also reported no enemies in the tutorial. Passing the local tests does
-not mean the whole game is finished.</p>
+<p>The normal enemy and sniper now both use EnemyHealth. The combat room has enemies,
+and dating returns to the next fight. Local and GitHub test results are recorded
+in the verification file below. Browser-build saving and final game balance still
+need a separate release check.</p>
 <h2 id="how-the-level-can-teach-the-player">How the level can teach the player</h2>
 <p>First, give the player space to move with Orbiting and see it follow them.
 Then place one normal enemy nearby so the player can see what the companion does.

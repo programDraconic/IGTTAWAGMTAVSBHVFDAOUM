@@ -94,9 +94,20 @@ six Blood Vials give 30 points. Click Advance Relationship up to four times to
 reach Betrothed. The stages need 4, 10, 18 and 28 points. Gifts add points; the
 Advance button moves to the next stage.
 
-**Current issue:** Back to the fight in the dating scene opens a blank scene.
-For now, stop Play mode after unlocking the summons. Open S0-MainMenu, press Play,
-then click Play Game. Your saved unlocks will be available in the tutorial.
+## Play the combat area
+
+For a quick fight, stop Play mode and choose **Gagan > Open Combat Arena**.
+You can also open **Assets > scenes > S3-S7-GameplayLoop**.
+Press Play. The scene starts the shared run system automatically.
+
+- Move with WASD or the arrow keys. Aim with the mouse and click to shoot.
+- Fight three normal enemies and one sniper. Your selected summon attacks too.
+- The number at the top shows how many enemies are left.
+- After all four enemies die, click **Continue to dating**.
+- Give gifts or talk, then click **Back to the fight** to enter the next round.
+
+The run, health and saved summon unlocks stay connected between these scenes.
+The tutorial still introduces enemies later: move downward to reach its encounter.
 
 The team still needs to choose how players earn Totem and Revenge in normal gameplay.
 
@@ -133,9 +144,9 @@ the companion. Unlocked companions stay saved for later runs.
 ## Testing and common problems
 
 To run the tests, open **Window > General > Test Runner > EditMode > Gagan.Tests**.
-The latest local team EditMode run passed **130 tests**. These include Orbiting and
+The latest local team EditMode run passed **133 tests**. These include Orbiting and
 Hunting attacking a normal enemy, pausing, unlocking through dating, saving and
-switching companions.
+switching companions. The full local PlayMode suite also passed **28 tests**.
 
 | Problem | What to check |
 | --- | --- |
@@ -144,10 +155,10 @@ switching companions.
 | It does not attack | Is the target an active enemy with EnemyHealth? Is it close enough? Is the game paused? |
 | I cannot see the picture | Check the camera, Sprite Renderer, position and size. |
 
-**Work still needed:** the sniper prefab needs the health component used by
-summons. The dating-to-combat return needs fixing. Two separate GitHub PlayMode
-map tests also reported no enemies in the tutorial. Passing the local tests does
-not mean the whole game is finished.
+The normal enemy and sniper now both use EnemyHealth. The combat room has enemies,
+and dating returns to the next fight. Local and GitHub test results are recorded
+in the verification file below. Browser-build saving and final game balance still
+need a separate release check.
 
 ## How the level can teach the player
 
