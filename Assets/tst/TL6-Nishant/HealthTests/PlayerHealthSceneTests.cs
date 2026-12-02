@@ -23,6 +23,8 @@ public class PlayerHealthSceneTests
 
         var health = Object.FindAnyObjectByType<PlayerHealthController>();
         Assert.That(health, Is.Not.Null);
+        // Start a fresh demo run after the team runtime has supplied its shared stats.
+        health.Initialise();
         Assert.That(health.CurrentHP, Is.EqualTo(100));
         Assert.That(PlayerStats.Shared.Health, Is.EqualTo(100));
 
