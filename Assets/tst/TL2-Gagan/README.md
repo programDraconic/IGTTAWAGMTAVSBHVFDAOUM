@@ -26,7 +26,23 @@ Coverage:
 - Full relationship snapshot/reward persistence, version-one migration, deduplicated
   bonus records, profile reset, and failed dating-save rollback.
 
+- Production tutorial combat: Orbiting attacks the actual TL3 Enemy prefab through
+  the weapon adapter; out-of-range and paused targets remain unharmed; resuming
+  in range delivers the lethal hit and runs enemy despawning. Player firing is
+  disabled and the profile is in memory to isolate the summon and protect saves.
+
 Regressions caught while developing this feature: reused File.Replace backup
 paths could fail during repeated saves on Windows; the demo Stop button could
 accidentally reactivate the summon through production fallback logic. See the
 feature's VERIFICATION.md for observed results and remaining release checks.
+
+Follow-up combat coverage includes Hunting pursuit, both normal-enemy kills,
+real dating unlocks at Warm/Betrothed, snapshot reload, and companion switching.
+The fixture measures actual simulation frames and uses temporary profiles.
+
+Visible attacks: accepted shots create one traveling bolt and hit flash.
+Tests cover travel, flash, expiry, pause freeze, run cleanup and no duplicate hits.
+
+Arena integration covers a complete combat-to-dating-to-combat round trip,
+shared run/health/unlocks, sniper damage/death, and blocked spawn selection.
+Full local suites: 133 EditMode tests and 28 PlayMode tests passed.

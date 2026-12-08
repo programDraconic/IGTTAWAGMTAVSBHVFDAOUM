@@ -11,6 +11,6 @@ public class BindingDemo : MonoBehaviour
     {
         GUI.Label(new Rect(20,20,400,30), current.Tick(session, frame));
         if (GUI.Button(new Rect(20,60,160,30), "Swap"))
-            current = (current is PlayingState) ? new BaseOnlyState() : new PlayingState();
+            current = (current is PlayingState) ? new PausedState() : new PlayingState();
     }
 }

@@ -1,1 +1,1 @@
-{"name":"Gagan.Editor","references":["Gagan.Game","Michael.Game"],"includePlatforms":["Editor"]}
+{"name":"Gagan.Editor","references":["Gagan.Game","Michael.Game","TL3Assembly","TL6Assembly"],"includePlatforms":["Editor"]}

@@ -21,7 +21,7 @@ public class SniperLaserWall : MonoBehaviour
             return;
 
         Transform laser = laserSprite.transform;
-
+        // start point from laser
         Vector3 origin = laserOrigin.position;
 
         // Account for negative parent scale.
@@ -29,7 +29,7 @@ public class SniperLaserWall : MonoBehaviour
             ? laser.parent.TransformVector(
                 laser.localRotation * Vector3.right)
             : laser.localRotation * Vector3.right;
-
+        // Direction for laser
         Vector2 direction = ((Vector2)axis).normalized;
 
         if (reverseDirection)
@@ -42,7 +42,7 @@ public class SniperLaserWall : MonoBehaviour
             maxDistance,
             wallLayer
         );
-
+        // if hit the wall the laser length
         CurrentDistance = hit.collider != null
             ? hit.distance
             : maxDistance;

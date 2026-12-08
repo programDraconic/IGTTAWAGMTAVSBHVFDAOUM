@@ -7,7 +7,7 @@ namespace Gagan.Summons
         private readonly EnemyHealth health;
         public SummonEnemyTarget(EnemyHealth health) { this.health = health; }
         public string Id => health != null ? health.GetEntityId().ToString() : null;
-        public bool IsValid => health != null && health.isActiveAndEnabled;
+        public bool IsValid => health != null && health.isActiveAndEnabled && !health.IsDead;
         public Vector2 Position => health != null ? (Vector2)health.transform.position : Vector2.zero;
         public void ReceiveHit() { if (IsValid) health.TakeHit(); }
     }

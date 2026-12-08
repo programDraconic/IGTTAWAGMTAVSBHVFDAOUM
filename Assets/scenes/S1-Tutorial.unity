@@ -179,7 +179,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8039557}
   - component: {fileID: 8039556}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -614,7 +614,7 @@ GameObject:
   m_Component:
   - component: {fileID: 67633912}
   - component: {fileID: 67633911}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7926,7 +7926,7 @@ GameObject:
   m_Component:
   - component: {fileID: 405921198}
   - component: {fileID: 405921197}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Stage-Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8885,7 +8885,7 @@ GameObject:
   m_Component:
   - component: {fileID: 461996835}
   - component: {fileID: 461996834}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stairs-up-moss-chapel-bkg_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11166,7 +11166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 780532462}
   - component: {fileID: 780532461}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13398,7 +13398,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1037882716}
   - component: {fileID: 1037882715}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13490,7 +13490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1096642390}
   - component: {fileID: 1096642389}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15313,7 +15313,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1336005897}
   - component: {fileID: 1336005896}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16389,7 +16389,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1525092990}
   - component: {fileID: 1525092989}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16809,7 +16809,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1579696567}
   - component: {fileID: 1579696566}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20938,7 +20938,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2030532416}
   - component: {fileID: 2030532415}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Seamless pixel-art brick tileset with moss_0 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

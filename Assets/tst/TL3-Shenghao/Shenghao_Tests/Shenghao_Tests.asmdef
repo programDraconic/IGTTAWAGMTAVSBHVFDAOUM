@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "TL3Assembly",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Michael.Game"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

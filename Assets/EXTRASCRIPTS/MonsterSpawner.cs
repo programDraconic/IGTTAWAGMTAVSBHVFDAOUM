@@ -290,6 +290,7 @@ public class MonsterSpawner : MonoBehaviour
 
             Vector2 offset = (Vector2)point.position - playerPosition;
             if (offset.sqrMagnitude < minDistanceSquared) continue;
+            if (!EnemySpawnSafety.IsClear(settings.enemyPrefab, point)) continue;
 
             // Give every eligible point an equal chance of being selected.
             eligibleCount++;

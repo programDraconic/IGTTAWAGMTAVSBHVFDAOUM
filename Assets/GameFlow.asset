@@ -16,7 +16,7 @@ MonoBehaviour:
   steps:
   - sceneName: S1-Tutorial
     type: 0
-    onFailure: 1
+    onFailure: 0
     spawnPoolMultiplier: 1
     usesCountdown: 0
   - sceneName: S2,S8-Chapel

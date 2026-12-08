@@ -3,6 +3,7 @@
 
 using UnityEngine;
 
+[RequireComponent(typeof(EnemyHealth))]
 [DefaultExecutionOrder(1100)]
 public class SniperAttack : MonoBehaviour
 {
@@ -83,6 +84,13 @@ public class SniperAttack : MonoBehaviour
 
     private void LateUpdate()
     {
+        var health = GetComponent<EnemyHealth>();
+        if (health != null && health.IsDead)
+        {
+            if (gunRotation != null) gunRotation.PauseRotation();
+            SetLaserVisible(false);
+            return;
+        }
         FindPlayer();
 
         if (laserWall == null ||

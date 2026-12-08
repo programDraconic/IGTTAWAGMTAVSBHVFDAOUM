@@ -296,7 +296,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c68ce27e8a819a74ab3b06ec88e180ba, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: TL3Assembly::SniperGunRotation
   minAngle: -30
   maxAngle: 30
@@ -470,6 +470,7 @@ GameObject:
   - component: {fileID: 3428215170633475968}
   - component: {fileID: 6244027007960341172}
   - component: {fileID: 398294707592182002}
+  - component: {fileID: 8090354001038944443}
   m_Layer: 0
   m_Name: ShrimpSniper
   m_TagString: Untagged
@@ -504,7 +505,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e116bb0407692d48962d7c826fba42c, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: TL3Assembly::SniperLaserWall
   laserOrigin: {fileID: 6219489502168904612}
   laserSprite: {fileID: 7762840087353343029}
@@ -523,7 +524,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4196ddf0c9db8574ba80636f3867b497, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: TL3Assembly::SniperAttack
   gunRotation: {fileID: 4044507842439114415}
   laserWall: {fileID: 6244027007960341172}
@@ -533,11 +534,27 @@ MonoBehaviour:
   warningTime: 1.5
   flashInterval: 0.15
   cooldownTime: 5
-  onPlayerHit:
-    m_PersistentCalls:
-      m_Calls: []
   state: 0
   timer: 0
+--- !u!114 &8090354001038944443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7292110973787154795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d29cbd09de12ff448893291d2251661f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Michael.Game::EnemyHealth
+  hitsToKill: 3
+  crystalPrefab: {fileID: 0}
+  crystalDropTable: {fileID: 0}
+  dropScatterRadius: 0.55
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8718838121803882080
 GameObject:
   m_ObjectHideFlags: 0

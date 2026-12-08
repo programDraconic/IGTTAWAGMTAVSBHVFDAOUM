@@ -14,7 +14,10 @@ public class SceneChangeTrigger : MonoBehaviour
         if (other.CompareTag(playerTag) || other.transform.root.CompareTag(playerTag))
         {
             Debug.Log("Confirmed player - loading target scene.");
-            SceneManager.LoadScene(targetSceneName);
+            if (SceneFlow.Instance != null && SceneFlow.Instance.CurrentStep != null &&
+                SceneFlow.Instance.CurrentStep.sceneName == gameObject.scene.name)
+                SceneFlow.Instance.CompleteStage(StageOutcome.Success);
+            else SceneManager.LoadScene(targetSceneName);
         }
     }
 }

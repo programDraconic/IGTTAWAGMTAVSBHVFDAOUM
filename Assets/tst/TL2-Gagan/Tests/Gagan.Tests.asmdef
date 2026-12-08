@@ -9,7 +9,7 @@
         "Michael.Game",
         "Adam.Game",
         "Wyatt.Game",
-        "TL6Assembly"
+        "TL6Assembly", "TL3Assembly"
     ],
     "includePlatforms": [
         "Editor"

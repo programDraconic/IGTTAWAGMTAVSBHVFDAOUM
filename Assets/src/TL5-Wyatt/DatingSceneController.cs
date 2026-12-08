@@ -19,7 +19,7 @@ public class DatingSceneController : MonoBehaviour
         DatingUi.UserScale = uiScale;
 
         feature = GetComponent<DatingFeature>();
-        if (feature == null) feature = FindObjectOfType<DatingFeature>();
+        if (feature == null) feature = FindAnyObjectByType<DatingFeature>();
         if (feature == null)
         {
             Debug.LogError("DatingSceneController: no DatingFeature in the scene.");
@@ -54,9 +54,15 @@ public class DatingSceneController : MonoBehaviour
         view.Bind(suitors[current], current, controller);
     }
 
-    private void Leave()
+    public void Leave()
     {
         feature.Capture();
+        if (SceneFlow.Instance != null && SceneFlow.Instance.CurrentStep != null &&
+            SceneFlow.Instance.CurrentStep.type == StageType.Dating)
+        {
+            SceneFlow.Instance.CompleteStage(StageOutcome.Success);
+            return;
+        }
         if (Application.CanStreamedLevelBeLoaded(returnSceneName))
         {
             SceneManager.LoadScene(returnSceneName);
@@ -90,6 +96,6 @@ public class DatingSceneController : MonoBehaviour
                   "Unlocks earned this visit: " + feature.UnlocksThisVisit +
                   "    Time in the hub: " + feature.PhaseSeconds.ToString("F0") + "s", DatingUi.Body);
 
-        if (GUI.Button(new Rect(x, y + 34f * s, w, 34f * s), "Back to the fight", DatingUi.Button)) Leave();
+        if (GUI.Button(new Rect(m, 54f * s, 190f * s, 34f * s), "Back to the fight", DatingUi.Button)) Leave();
     }
 }
