@@ -25,6 +25,17 @@ public class EnemySpawnSafetyTests
         point.transform.position += Vector3.right * 4;
         Physics2D.SyncTransforms();
         Assert.IsTrue(EnemySpawnSafety.IsClear(enemy, point.transform));
+        var occupant = new GameObject("Existing enemy at spawn point");
+        occupant.transform.position = point.transform.position;
+        occupant.AddComponent<Rigidbody2D>().gravityScale = 0;
+        occupant.AddComponent<CircleCollider2D>().radius = 0.5f;
+        occupant.AddComponent<EnemyController>();
+        // Deliberately do not sync here: the production check must see a same-frame spawn.
+        Assert.IsFalse(EnemySpawnSafety.IsClear(enemy, point.transform),
+            "An initial group must not stack enemies at an occupied spawn point.");
+        point.transform.position += Vector3.right * 4;
+        Assert.IsTrue(EnemySpawnSafety.IsClear(enemy, point.transform));
+        Object.Destroy(occupant);
         Object.Destroy(candidate);
         Object.Destroy(point);
         Object.Destroy(wall);

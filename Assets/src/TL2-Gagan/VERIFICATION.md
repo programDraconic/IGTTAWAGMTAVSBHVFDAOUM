@@ -135,3 +135,26 @@ the available window, the selection handler returns immediately after replacing
 its choices array, and underlying summon controls hide during the upgrade pause.
 The dating return button is at the top left, away from the XP bar. Choosing a
 card and resuming combat was checked in the actual Game window.
+
+## December 7: pre-postmortem verification
+
+Fresh Windows Editor checks passed 133 EditMode tests and 28 PlayMode tests.
+This includes all 32 Gagan summon/integration tests. A manual production combat
+check cleared the authored enemies without player shooting, selected upgrades,
+switched companions, and returned through dating to another combat encounter.
+Unity was left outside Play Mode; no authored scene changes were saved.
+
+GitHub's previous setup failure was an unauthenticated game-ci latest-release
+lookup receiving HTTP 403. The workflow now pins CLI v0.1.77 and provides the
+standard GitHub token to the runner environment. The next Linux run passed all
+133 EditMode tests but exposed an intermittent PlayMode wall overlap in TC18.
+Spawn-point checks now reject an existing enemy footprint and synchronize newly
+spawned transforms, preventing initial groups from stacking at the same point.
+The regression also checks occupied and subsequently clear points without a
+caller-side physics sync. All 32 summon/integration tests passed again locally.
+The Linux workflow must still confirm this final wall-safety change.
+
+Scope: Orbiting and Hunting are the production dating rewards. Totem and Revenge
+remain available through the summon API/demo; their production reward design is
+not assigned here. This check is not deployed WebGL verification or approval of
+all teammates' content, balancing, or the complete menu-to-ending route.

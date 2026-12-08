@@ -15,9 +15,14 @@ public static class EnemySpawnSafety
         size = Vector2.Scale(size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y))) + Vector2.one * 0.1f;
         Vector3 offset = collider != null ? (Vector3)collider.offset : Vector3.zero;
         Vector2 center = point.position + point.rotation * Vector3.Scale(offset, scale);
+        // Initial groups spawn in one frame; include the bodies just instantiated.
+        Physics2D.SyncTransforms();
         foreach (var obstacle in Physics2D.OverlapBoxAll(center, size, point.eulerAngles.z))
         {
             if (obstacle == null || obstacle.isTrigger || !obstacle.enabled) continue;
+            // Stacked enemies can push each other into nearby walls on the next physics step.
+            var occupant = obstacle.GetComponentInParent<EnemyController>();
+            if (occupant != null && occupant != prefab) return false;
             if (obstacle.gameObject.layer == LayerMask.NameToLayer("Wall")) return false;
             for (var parent = obstacle.transform; parent != null; parent = parent.parent)
                 if (parent.name == "Map Walls" || parent.name.StartsWith("Left Walls on the map")) return false;
