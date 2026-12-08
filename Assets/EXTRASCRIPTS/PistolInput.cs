@@ -132,14 +132,9 @@ public class PistolInput : MonoBehaviour
         }
     }
 
+
     private void Awake()
     {
-        if (weaponSlots == null || weaponSlots.Count == 0)
-        {
-            Debug.LogError("Add at least one weapon slot in the Inspector.", this);
-            return;
-        }
-
         runtimeWeapons = new WeaponBase[weaponSlots.Count];
 
         for (int i = 0; i < weaponSlots.Count; i++)
@@ -193,6 +188,7 @@ public class PistolInput : MonoBehaviour
         EquipWeapon(0);
     }
 
+
     private void Update()
     {
         if (runtimeWeapons == null || runtimeWeapons.Length == 0)
@@ -233,8 +229,10 @@ public class PistolInput : MonoBehaviour
 
         WeaponSlot selectedSlot = weaponSlots[currentIndex];
 
-        // Hold the mouse button to fire the rifle.
-        // Other weapons fire once per click.
+
+        //-----------------------
+        //  Senses Mouse Press
+        //-----------------------
         bool shouldFire = selectedSlot.kind == WeaponKind.Rifle
             ? Mouse.current.leftButton.isPressed
             : Mouse.current.leftButton.wasPressedThisFrame;
@@ -279,57 +277,28 @@ public class PistolInput : MonoBehaviour
     private void FireCurrentWeapon()
     {
         WeaponSlot slot = weaponSlots[currentIndex];
-
-        if (muzzle == null)
-        {
-            Debug.LogError("Assign the shared muzzle in the Inspector.", this);
-            return;
-        }
-
-        if (slot.kind == WeaponKind.Launcher)
-        {
-            if (slot.launcherProjectilePrefab == null)
-            {
-                Debug.LogError(
-                    "Assign the launcher's projectile prefab in its weapon slot.",
-                    this
-                );
-                return;
-            }
-        }
-        else if (slot.projectilePrefab == null)
-        {
-            Debug.LogError(
-                $"Assign a projectile prefab for {slot.displayName}.",
-                this
-            );
-            return;
-        }
-
+        
         Camera aimCamera = Camera.main;
 
-        if (aimCamera == null)
-        {
-            Debug.LogError("Tag the gameplay camera as MainCamera.", this);
-            return;
-        }
 
         Vector2 mouseScreen = Mouse.current.position.ReadValue();
 
-        float distance = Mathf.Abs(
-            aimCamera.transform.position.z - muzzle.position.z
+        float distance = Mathf.Abs(aimCamera.transform.position.z - muzzle.position.z
         );
 
         Vector3 mouseWorld = aimCamera.ScreenToWorldPoint(
             new Vector3(mouseScreen.x, mouseScreen.y, distance)
         );
 
-        Vector2 direction =
-            (Vector2)mouseWorld - (Vector2)muzzle.position;
+        Vector2 direction = (Vector2)mouseWorld - (Vector2)muzzle.position;
 
         if (direction.sqrMagnitude < 0.0001f)
             return;
 
+
+        //-------------------
+        //  Peeps Cooldowns
+        //-------------------
         if (!CurrentWeapon.TryFire())
             return;
 

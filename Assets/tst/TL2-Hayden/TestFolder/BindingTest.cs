@@ -4,6 +4,7 @@ using UnityEngine.TestTools;
 
 public class BindingTests
 {
+    // reduce
     [Test]
     public void BaseReference_ToPistol_CallsPistolOverride()
     {
@@ -17,6 +18,7 @@ public class BindingTests
         weapon.Fire();
     }
 
+    // 
     [Test]
     public void BaseReference_ToPistol_CanCallInheritedReload()
     {
