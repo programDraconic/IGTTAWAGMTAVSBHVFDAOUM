@@ -5,7 +5,9 @@
         "Michael.Game",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Adam.Game"
+        "Adam.Game",
+        "Gagan.Game",
+        "Wyatt.Game"
     ],
     "includePlatforms": [
         "Editor"

@@ -98,3 +98,13 @@ I supplied a real macOS recording of the Unity stress-test scene. Codex inspecte
 **Date:** December 2, 2026.
 
 I asked Codex to publish the pending updates and estimate the effort for the Gantt. Codex added a separate 10-hour estimate for shared health integration, regression tests and prefab documentation/video, roughly seven hours for integration and tests and three for documentation and video. This is an estimated effort, not a measured time log. The existing five hours for the original stress test and five hours for the health demo were preserved, and the new task's Spent hours field was left blank. The integration, tests and documentation are complete; this does not mark the whole F7 feature complete.
+
+## Health and summon integration check
+
+**Date:** December 8, 2026.
+
+I asked Codex to prepare my part of the assigned integration work with Gagan using simple code. Codex reviewed Gagan's existing combat integration, drafted SummonHealthIntegrationTests.cs in my test folder, added the required test assembly references, and wrote Pair_Programming.md. The test checks that ordinary damage keeps the summon active and that player death clears it and reports death only once. No production gameplay code was changed.
+
+The first compile needed the summon profile's Wyatt.Game reference. After adding it, the new test passed. Codex then ran TL6.Health.Tests, TL6_Tests and Gagan.Tests together in an isolated Unity 6000.5.10f1 project with a separate save location: all 74 tests passed, including 42 personal TL6 tests. The results are in Pair_Integration_Test_Results_2026-12-08.xml.
+
+I confirmed that I have not yet had a live pairing session with Gagan. The notes leave that session pending and do not claim his existing implementation as my work. I still need to review and explain this test with him.
