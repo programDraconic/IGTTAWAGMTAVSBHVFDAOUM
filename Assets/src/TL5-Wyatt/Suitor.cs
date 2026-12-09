@@ -12,16 +12,25 @@ public abstract class Suitor
     }
 
     public RelationshipState State { get { return relationshipState; } }
+    public int LastDelta { get; private set; }
+
+    public void ResetRelationship()
+    {
+        relationshipState.Reset();
+        LastDelta = 0;
+    }
 
     public Reaction ReceiveGift(Gift gift)
     {
         int delta = EvaluateTaste(gift);
         relationshipState.Record(gift, delta);
+        LastDelta = delta;
         return SelectReaction();
     }
 
     public Reaction Converse()
     {
+        LastDelta = relationshipState.RecordConversation();
         return SelectReaction();
     }
 

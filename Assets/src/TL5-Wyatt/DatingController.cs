@@ -26,7 +26,14 @@ public class DatingController
             suitors.Add(new Potential());
             suitors.Add(new Friend());
         }
+        foreach (Suitor s in suitors) s.State.BeginVisit();
         current = 0;
+    }
+
+    public string RewardFor(RelationshipStage stage)
+    {
+        string r;
+        return StageRewards.TryGetValue(stage, out r) ? r : null;
     }
 
     public Suitor[] GetSuitors()
@@ -61,6 +68,14 @@ public class DatingController
     {
         Suitor suitor = CurrentSuitor;
         return suitor == null ? null : suitor.Converse();
+    }
+
+    public bool ResetCurrentAffection()
+    {
+        Suitor suitor = CurrentSuitor;
+        if (suitor == null) return false;
+        suitor.ResetRelationship();
+        return true;
     }
 
     public bool Advance()

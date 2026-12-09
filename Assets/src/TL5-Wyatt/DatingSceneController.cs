@@ -79,7 +79,7 @@ public class DatingSceneController : MonoBehaviour
         float s = DatingUi.Scale;
         float m = DatingUi.Margin;
         float w = DatingUi.CardWidth;
-        float x = (Screen.width - w) * 0.5f;
+        float x = DatingUi.CardX;
 
         GUI.Label(new Rect(m, 14f * s, Screen.width - m * 2f, 28f * s),
                   "Woo the shrimp. Between fights, what you give them is what you keep.",

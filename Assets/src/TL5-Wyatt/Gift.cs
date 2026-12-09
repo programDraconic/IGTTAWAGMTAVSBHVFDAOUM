@@ -22,10 +22,9 @@ public class Gift
     public static readonly Gift BloodVial     = new Gift("blood",   "Blood Vial",     GiftKind.Blood,    4);
     public static readonly Gift Heirloom      = new Gift("heirloom","Family Heirloom",GiftKind.Heirloom, 6);
 
-    public static IReadOnlyList<Gift> Catalogue
-    {
-        get { return new List<Gift> { ShrimpCracker, Pearl, BloodVial, Heirloom }; }
-    }
+    private static readonly Gift[] all = { ShrimpCracker, Pearl, BloodVial, Heirloom };
+
+    public static IReadOnlyList<Gift> Catalogue { get { return all; } }
 
     public override string ToString() { return DisplayName; }
 }

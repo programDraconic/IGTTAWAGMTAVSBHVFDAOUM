@@ -6,6 +6,7 @@ public class RelationshipState
     private RelationshipStage stage;
     private readonly List<Gift> giftHistory = new List<Gift>();
     private int restoredGifts;
+    private bool talkedThisVisit;
 
     private static readonly int[] Thresholds = { 0, 4, 10, 18, 28 };
 
@@ -17,6 +18,25 @@ public class RelationshipState
     public bool HasDated
     {
         get { return GiftsGiven > 0 || affection > 0 || stage != RelationshipStage.Hostile; }
+    }
+
+    public void BeginVisit() { talkedThisVisit = false; }
+
+    public void Reset()
+    {
+        affection = 0;
+        stage = RelationshipStage.Hostile;
+        giftHistory.Clear();
+        restoredGifts = 0;
+        talkedThisVisit = false;
+    }
+
+    public int RecordConversation()
+    {
+        if (talkedThisVisit) return 0;
+        talkedThisVisit = true;
+        affection += 1;
+        return 1;
     }
 
     public void Record(Gift gift, int delta)

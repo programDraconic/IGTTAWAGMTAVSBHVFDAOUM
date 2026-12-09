@@ -65,7 +65,7 @@ public class DatingMVP : MonoBehaviour
         float s = DatingUi.Scale;
         float m = DatingUi.Margin;
         float w = DatingUi.CardWidth;
-        float x = (Screen.width - w) * 0.5f;
+        float x = DatingUi.CardX;
 
         GUI.Label(new Rect(m, 14f * s, Screen.width - m * 2f, 28f * s),
                   "TL5 / F6 - Dating System MVP   |   one SuitorCard prefab instance, rebound per suitor",
