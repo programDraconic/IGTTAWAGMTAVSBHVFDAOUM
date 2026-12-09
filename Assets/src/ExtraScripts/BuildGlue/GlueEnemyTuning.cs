@@ -24,7 +24,7 @@ namespace BuildGlue
     {
         private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
-        public static void Apply(GameObject enemy, EnemyTuning tuning)
+        public static void Apply(GameObject enemy, EnemyTuning tuning, float hpScale = 1f, float speedScale = 1f)
         {
             if (enemy == null || tuning == null) return;
 
@@ -32,11 +32,11 @@ namespace BuildGlue
             float size = Mathf.Lerp(tuning.sizeRange.x, tuning.sizeRange.y, u);
             float healthMultiplier = Mathf.Lerp(1f - tuning.healthSwing, 1f + tuning.healthSwing, u);
             float speedT = tuning.speedFollowsSize ? 1f - u : Random.value;
-            float speedMultiplier = Mathf.Lerp(tuning.speedRange.x, tuning.speedRange.y, speedT);
+            float speedMultiplier = Mathf.Lerp(tuning.speedRange.x, tuning.speedRange.y, speedT) * speedScale;
 
             enemy.transform.localScale *= size;
 
-            int hits = Mathf.Max(1, Mathf.RoundToInt(tuning.baseHits * healthMultiplier));
+            int hits = Mathf.Max(1, Mathf.RoundToInt(tuning.baseHits * healthMultiplier * hpScale));
             EnemyHealth health = enemy.GetComponentInChildren<EnemyHealth>();
             if (health != null)
             {

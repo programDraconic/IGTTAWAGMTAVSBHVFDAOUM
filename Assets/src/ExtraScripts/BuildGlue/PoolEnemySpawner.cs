@@ -29,6 +29,9 @@ namespace BuildGlue
         [SerializeField] private EnemyEntry[] enemyTypes;
         [SerializeField] private EnemyTuning tuning = new EnemyTuning();
 
+        [Header("Gets harder every finished round")]
+        [SerializeField] private RoundScaling roundScaling = new RoundScaling();
+
         [Header("Pacing")]
         [SerializeField, Min(0.1f)] private float spawnInterval = 1.5f;
         [SerializeField, Min(1)] private int maxAlive = 12;
@@ -51,6 +54,7 @@ namespace BuildGlue
 
         private readonly List<EnemyController> alive = new List<EnemyController>();
         private int remainingPool;
+        private RoundScaling.Result growth = new RoundScaling.Result { speed = 1f, hp = 1f, pool = 1f };
         private int cheapestCost;
         private int spawnedTotal;
         private float timer;
@@ -97,9 +101,12 @@ namespace BuildGlue
 
             if (!poolRead)
             {
-                remainingPool = ReadPool();
+                growth = roundScaling != null ? roundScaling.Evaluate() : growth;
+                remainingPool = Mathf.RoundToInt(ReadPool() * growth.pool);
                 poolRead = true;
-                Debug.Log("PoolEnemySpawner: pool of " + remainingPool + " points for this stage.", this);
+                Debug.Log("PoolEnemySpawner: pool of " + remainingPool + " points for this stage (round " + growth.rounds +
+                          ": speed x" + growth.speed.ToString("0.00") + ", HP x" + growth.hp.ToString("0.00") +
+                          ", pool x" + growth.pool.ToString("0.00") + ").", this);
             }
 
             alive.RemoveAll(e => e == null || e.IsDead);
@@ -178,7 +185,7 @@ namespace BuildGlue
 
             EnemyController enemy = Instantiate(entry.prefab, point.position, point.rotation);
             enemy.SetTarget(player);
-            GlueEnemyTuning.Apply(enemy.gameObject, tuning);
+            GlueEnemyTuning.Apply(enemy.gameObject, tuning, growth.hp, growth.speed);
             if (scaleSpeedByCamera)
             {
                 GlueEnemySpeedScaler scaler = enemy.gameObject.AddComponent<GlueEnemySpeedScaler>();

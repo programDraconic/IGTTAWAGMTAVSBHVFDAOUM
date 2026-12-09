@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 // Attach to an active GameObject to test pickups and level-up choices.
 public class PickupBindingDemo : MonoBehaviour
 {
-    public bool ShowDebugControls { get; set; } = true;
+    // Off by default so the demo shows no debug panel (set true to bring it back for testing).
+    public bool ShowDebugControls { get; set; } = false;
     private Pickup current = new XPPickup();
     private PlayerStats player => PlayerStats.Shared;
     private readonly System.Random random = new System.Random();
@@ -13,17 +14,19 @@ public class PickupBindingDemo : MonoBehaviour
     private bool pausedForUpgrades;
     private bool selectingBanish;
     private float previousTimeScale = 1f;
-    private string lastResult = "Collect XP or press L to level up.";
+    private string lastResult = "Collect XP or press Shift+L to level up.";
 
 private void Update()
 {
     // Use the Input System package for keyboard input.
+    // Shift+L (not plain L, so players don't stumble on it).
     if (Keyboard.current != null &&
         Keyboard.current.lKey.wasPressedThisFrame &&
+        (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed) &&
         player.PendingLevelUps == 0)
     {
         player.SetLevel(player.Level + 1);
-        lastResult = "DEBUG: Level up (L).";
+        lastResult = "DEBUG: Level up (Shift+L).";
     }
 
     if (player.PendingLevelUps > 0 && choices == null)
@@ -41,7 +44,7 @@ private void Update()
         {
             GUI.Label(new Rect(20, 20, 950, 25),
                 "Level: " + player.Level + " | XP: " + player.XP + "/" + player.XPToNextLevel +
-                " | Pending: " + player.PendingLevelUps + " | L = test level up");
+                " | Pending: " + player.PendingLevelUps + " | Shift+L = test level up");
             GUI.Label(new Rect(20, 48, 950, 25),
                 "HP: " + player.Health + "/" + player.MaxHealth + " | Damage: " + player.Damage +
                 " | Armor: " + player.Armor + " | Move: " + player.MoveSpeed.ToString("F1") +

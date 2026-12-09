@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/scenes/S9-Loss.unity
     guid: f674eb3c6f0ba944d8c8a7ccf820f771
+  - enabled: 1
+    path: Assets/scenes/S10-Victory.unity
+    guid: c14fc93303fa7444ca2c7a7509ee0dfe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

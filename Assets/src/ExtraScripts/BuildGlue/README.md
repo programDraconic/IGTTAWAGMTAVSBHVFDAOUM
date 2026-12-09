@@ -15,6 +15,8 @@ without anyone's files being edited. Nothing here changes TL3's, TL4's or TL2's 
 | `SummonToggleHud` | HUD button (a copy of Pause Game's look) that flips Gagan's companion between Hunt and Orbit. Add it to `HudRoot`. Shows once a summon is unlocked. |
 | `GlueDatingController` + `DateScript` | Replaces Wyatt's gift screen on the dating scene with dialogue-tree dates. Creates itself when `S3-S7-Dating` loads (no wiring). Reports pass/fail to SceneFlow and unlocks the reward summon. Dates are text files in `Resources/DateScripts` (see `_README.txt` there). |
 | `GlueRunBridge` | Starting a New Game (not Continue) clears Gagan's summon save so allies are earned on dates. No wiring. |
+| `GlueRoundScaling` | Enemies get faster / tougher / more numerous after every finished round, per menu difficulty, with a soft limit. Lives on `PoolEnemySpawner` (Round Scaling section). |
+| `GlueVictoryScreen` | S10-Victory: Return to Main Menu + Quit buttons and a working pause (Esc or the Pause button). Creates itself, no wiring. |
 | `GlueUiClickGuard` | Stops a click on a UI button (weapon bar, pause button...) from also firing a bullet. Created automatically. |
 | `DifficultyPersistence` | Saves the menu difficulty in PlayerPrefs and re-applies it to `LaunchIntent` at startup. |
 | `DifficultyButton` | Put on the main menu's difficulty Button. Click cycles Easy / Medium / Hard and saves. No OnClick wiring needed. |
