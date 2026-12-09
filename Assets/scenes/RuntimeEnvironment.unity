@@ -419,6 +419,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 344938640}
+  - component: {fileID: 344938641}
+  - component: {fileID: 344938642}
   m_Layer: 5
   m_Name: HudRoot
   m_TagString: Untagged
@@ -439,6 +441,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1125610875}
+  - {fileID: 607581726}
   - {fileID: 1082009282}
   - {fileID: 310784175}
   - {fileID: 2043805555}
@@ -453,6 +456,56 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &344938641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344938639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26ab2272267236c4a9d3e8abca37fd4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildGlue.WeaponSelectorHud
+  hiddenStageTypes: 040000000500000006000000
+  hiddenScenes:
+  - S3-S7-Dating
+  - S9-Loss
+  reloadAllGuns: 1
+  showReloadButton: 1
+  outOfAmmoHint: Press R or select a new weapon to reload
+  outOfAmmoHintTouch: Tap Reload or select a new weapon to reload
+  hintFontSize: 20
+  hintTextColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  slotSize: {x: 80, y: 80}
+  spacing: 10
+  anchoredPosition: {x: 440, y: 30}
+  normalColor: {r: 0, g: 0, b: 0, a: 0.55}
+  selectedColor: {r: 1, g: 0.8, b: 0.25, a: 0.9}
+  hintColor: {r: 1, g: 1, b: 1, a: 1}
+  fallbackIcons: []
+--- !u!114 &344938642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344938639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb3f5d5065bbbe41829af5016a4590f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildGlue.SummonToggleHud
+  styleSource: {fileID: 0}
+  offsetFromStyleSource: {x: 0, y: 110}
+  huntId: hunting
+  orbitId: orbiting
+  prefix: 'Ally: '
+  hiddenStageTypes: 040000000500000006000000
+  hiddenScenes:
+  - S3-S7-Dating
+  - S9-Loss
 --- !u!1 &363181228
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,6 +642,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 363181228}
+  m_CullTransparentMesh: 1
+--- !u!1 &607581725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 607581726}
+  - component: {fileID: 607581728}
+  - component: {fileID: 607581727}
+  m_Layer: 2
+  m_Name: Background (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &607581726
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607581725}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.5, y: 0.78, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 344938640}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 441.3, y: -466.8}
+  m_SizeDelta: {x: 315.7427, y: 129.7073}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &607581727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607581725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 194111998196524380, guid: 829b00e3db5ae064daa8f9692bb599b5, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &607581728
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607581725}
   m_CullTransparentMesh: 1
 --- !u!1 &734880202
 GameObject:
@@ -1974,7 +2102,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1443759373}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc172b978db481e4782f627a5f2b4c8c, type: 3}
   m_Name: 
@@ -2561,7 +2689,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -11.150299, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

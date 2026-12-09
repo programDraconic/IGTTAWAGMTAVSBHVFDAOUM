@@ -1,0 +1,22 @@
+# DATE 1 - the easy one. Edit freely. Format notes are in _README.txt in this folder.
+name: Sympathetic Shrimp
+portrait: friend
+hint: Soft-hearted and sad about the war. Loves being listened to. Hates being pitied.
+reward: orbiting
+start: 7
+max: 10
+pass: 7
+ok: 1
+good: 3
+bad: 2
+intro: A small, damp shrimp is wringing its antennae. "Oh... you're the human the Queen married off. I'm so sorry. Do you... want to sit?"
+passtext: The shrimp dabs its eyes. "You're the first person who asked me anything. Take this familiar - it will follow you around. It's very clingy. Like me."
+failtext: "I think I need to lie down in some silt." The shrimp scuttles away, trailing a small cloud of sadness.
+
+- Ask how they're holding up. => "Nobody asks that. Most people ask where the buffet is." | ok
+  - Offer to hold their antennae. => "That's the nicest thing a stranger has offered. It's also weird. But mostly nice." | good
+  - Say it can't be worse than your commute. => "My commute is a kelp forest of lawsuits." | ok
+- Say the vibes here are NOT it. => "This is a funeral for my cousin." | bad
+- Compliment their shell. => "It's... just a shell." They blush anyway. | ok
+  - Ask where they got it. => "I made it. By growing. Over several years." | ok
+  - Say it matches their eyes. => "I have eleven eyes. Which one?" | bad

@@ -35,6 +35,13 @@ namespace BuildGlue
         [SerializeField, Min(0)] private int initialSpawnCount = 3;
         [SerializeField, Min(0f)] private float minDistanceFromPlayer = 4f;
 
+        [Header("Enemy behaviour")]
+        [SerializeField] private bool wallSliding = true;       // GlueEnemySteering on each spawned enemy
+        [SerializeField] private bool scaleSpeedByCamera = true;
+        [SerializeField, Min(0.1f)] private float offscreenSpeedMultiplier = 3f;    // x enemy speed while off camera
+        [SerializeField, Min(0.1f)] private float onscreenSpeedMultiplier = 1.5f;   // x enemy speed while on camera
+        [SerializeField] private bool showIndicators = true;    // edge arrows + enemies-left counter
+
         [Header("When the area is cleared")]
         [SerializeField] private GameObject exitObject;       // leave inactive in the scene
         [SerializeField] private UnityEvent onCleared = new UnityEvent();
@@ -53,6 +60,8 @@ namespace BuildGlue
         private bool warned;
 
         public bool Cleared { get; private set; }
+        public IReadOnlyList<EnemyController> Alive { get { return alive; } }
+        public GameObject ExitObject { get { return exitObject; } }
         public int PoolRemaining { get { return remainingPool; } }
         public int SpawnedTotal { get { return spawnedTotal; } }
 
@@ -70,6 +79,8 @@ namespace BuildGlue
         {
             if (exitObject != null) exitObject.SetActive(false);
             cheapestCost = CheapestCost();
+            if (showIndicators && GetComponent<EnemyDirectionArrows>() == null)
+                gameObject.AddComponent<EnemyDirectionArrows>();
         }
 
         private void Update()
@@ -129,7 +140,7 @@ namespace BuildGlue
             Debug.Log("PoolEnemySpawner: area cleared.", this);
         }
 
-        private static bool SimulationRunning()
+        public static bool SimulationRunning()
         {
             RunSessionRunner runner = RunSessionRunner.Instance;
             if (runner == null || runner.Session == null) return true;   // scene run on its own
@@ -168,6 +179,13 @@ namespace BuildGlue
             EnemyController enemy = Instantiate(entry.prefab, point.position, point.rotation);
             enemy.SetTarget(player);
             GlueEnemyTuning.Apply(enemy.gameObject, tuning);
+            if (scaleSpeedByCamera)
+            {
+                GlueEnemySpeedScaler scaler = enemy.gameObject.AddComponent<GlueEnemySpeedScaler>();
+                scaler.Configure(offscreenSpeedMultiplier, onscreenSpeedMultiplier);
+            }
+            if (wallSliding && enemy.GetComponent<GlueEnemySteering>() == null)
+                enemy.gameObject.AddComponent<GlueEnemySteering>();
 
             alive.Add(enemy);
             remainingPool -= entry.cost;

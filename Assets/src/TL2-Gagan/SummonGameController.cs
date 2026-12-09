@@ -242,10 +242,14 @@ namespace Gagan.Summons
             generatedSprite = Sprite.Create(generatedTexture, new Rect(0, 0, 16, 16), Vector2.one * 0.5f, 16);
             return generatedSprite;
         }
+        // Set by the HUD (BuildGlue.SummonToggleHud) to replace the IMGUI companion buttons.
+        public static bool HideSelectorPanel;
+
         private void OnGUI()
         {
             if (!showDemoControls)
             {
+                if (HideSelectorPanel) return;
                 if (player == null || facade == null || dead || Time.timeScale <= 0f) return;
                 string[] unlocked = facade.CaptureProfile().UnlockedIds;
                 if (unlocked.Length == 0) return;

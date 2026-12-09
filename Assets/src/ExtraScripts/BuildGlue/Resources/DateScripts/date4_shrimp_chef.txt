@@ -1,0 +1,21 @@
+name: Chef Prawnell
+portrait: chef
+hint: A proud, grumpy chef. Respects honest opinions and hard work. Hates being rushed and hates "fine".
+reward: revenge
+start: 5
+max: 10
+pass: 8
+ok: 1
+good: 3
+bad: 4
+intro: A shrimp in a toque slams a tiny plate down. "Taste it. Do not lie. I can smell lying. It smells like undercooked algae."
+passtext: The chef stares for a long time, then nods once. "Fine. You are the only one who finishes my food. Take this. It is... vengeful. Like my soup."
+failtext: The chef takes the plate back. "Get out of my kitchen. You are not a man. You are a... dining critic." (It is the worst insult available.)
+
+- Praise the dish. => "Say it with your mouth, not your eyebrows." | ok
+  - Say it needs salt. => "Salt?! In the ocean?!" | bad
+  - Say it's the best thing you've ever tasted. => "...I accept this. Barely." | good
+- Say it's fine. => "FINE?!" | bad
+- Ask for the recipe. => "A secret. But I like secrets." | ok
+  - Promise to keep it safe. => "Then I'll tell you. The secret is love. And butter." | good
+  - Offer to sell it. => "OUT." | bad

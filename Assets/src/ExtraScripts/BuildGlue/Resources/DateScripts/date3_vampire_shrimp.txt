@@ -1,0 +1,21 @@
+name: The Vampire Shrimp
+portrait: vampireshrimp
+hint: Dramatic, vain, secretly lonely. Adores flattery about their past. Hates punctuality and hunger jokes.
+reward: totem
+start: 5
+max: 10
+pass: 7
+ok: 1
+good: 3
+bad: 3
+intro: The Vampire Shrimp lounges across a velvet coral. "Ah. My husband. You are late. I have been tragic for three whole minutes."
+passtext: "You may stay. Take this totem. It glows when I am being romantic, which is rarely and without warning."
+failtext: "I am going to be wounded in the other room." The Vampire Shrimp swoops away in a cape made of his own shell.
+
+- Say they look ageless. => "I am four hundred and twelve." | ok
+  - Ask for skincare tips. => "Never, ever see daylight. Or me when I'm cranky." | good
+  - Ask if that's old for a shrimp. => "It is old for anyone. How dare." | bad
+- Tell them you were stuck in traffic. => "I live for the dramatic entrance. You live for traffic. We are different." | bad
+- Ask about their favorite poem. => "Oh? Oh! Do you want it recited? All of it?" | ok
+  - Say yes, enthusiastically. => "Stanza one: Why am I so sad but so pretty..." | good
+  - Say you only have two minutes. => "Two minutes! I need twenty to find the right mood." | bad

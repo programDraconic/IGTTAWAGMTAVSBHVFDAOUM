@@ -1,0 +1,21 @@
+name: Potential Recruit
+portrait: potential
+hint: Wants a cause, not a boyfriend. Likes big speeches and snacks. Hates being called "cute".
+reward: hunting
+start: 6
+max: 10
+pass: 7
+ok: 1
+good: 3
+bad: 3
+intro: A shrimp in a very new helmet salutes you with the wrong claw. "Ma'am! I mean sir! I mean... are you here to recruit me or date me? The pamphlet was unclear."
+passtext: "Permission to follow you into battle, forever." The recruit hands you a tiny leash. It is attached to a very eager hunting familiar.
+failtext: "I think this is a conflict of interest." The recruit salutes, wrong claw again, and marches off into a wall.
+
+- Give an inspiring speech about the sea. => "...Go on." | ok
+  - Add that the tide is on their side. => "I felt that in my gills!" | good
+  - Add that the sea is mostly salt. => "That's... that's just true. Not inspiring." | bad
+- Call them cute. => "I am a WARRIOR." | bad
+- Offer a snack. => "Is it a kelp bar? It's a kelp bar!" | ok
+  - Admit you ate half already. => "Respect. Resourceful." | good
+  - Say it is a gift from the Queen. => "Ugh, politics. Next." | bad

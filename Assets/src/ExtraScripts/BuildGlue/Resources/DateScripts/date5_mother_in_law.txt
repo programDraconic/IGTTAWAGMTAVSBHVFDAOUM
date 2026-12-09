@@ -1,0 +1,22 @@
+name: The Racist Shrimp Mom
+portrait: matriarch
+hint: Traditional, suspicious of non-shrimp. Loves pearls and being called "Your Grace". Hates your shoes, interruptions and anyone who is not a shrimp.
+reward:
+final: true
+start: 4
+max: 10
+pass: 7
+ok: 1
+good: 3
+bad: 4
+intro: A towering shrimp in a shell crusted with pearls looks you over slowly. "So. The land-walker. My son's... decision. Sit. Do not touch the pearls."
+passtext: "You are... tolerable. Do not let it go to your head. You will attend the family dinner. You will bring a gift. It will be wrong."
+failtext: "I know a very large crab who owes me a favour." The Queen's mother claps. The floor opens. Things go dark and wet.
+
+- Address her as "Your Grace". => "Hm. You were told." | ok
+  - Bow, but not too low. => "You were coached. I respect the effort." | good
+  - Offer to kiss her claw. => "Do NOT touch the claw." | bad
+- Compliment the pearls. => "They are heirlooms." | ok
+  - Ask whose they were. => "My grandmother's. Don't ask what she did for them." | good
+  - Ask if they're real. => "Are YOU real?" | bad
+- Say you love shrimp culture. => "Do you? Name three of our customs." | bad

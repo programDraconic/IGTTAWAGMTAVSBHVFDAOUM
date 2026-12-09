@@ -79,7 +79,7 @@ MonoBehaviour:
     onFailure: 0
     spawnPoolMultiplier: 1
     usesCountdown: 1
-  - sceneName: S2,S8-Chapel
+  - sceneName: S10-Victory
     type: 5
     onFailure: 2
     spawnPoolMultiplier: 1
