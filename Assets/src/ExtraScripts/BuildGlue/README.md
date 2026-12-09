@@ -17,6 +17,7 @@ without anyone's files being edited. Nothing here changes TL3's, TL4's or TL2's 
 | `GlueRunBridge` | Starting a New Game (not Continue) clears Gagan's summon save so allies are earned on dates. No wiring. |
 | `GlueRoundScaling` | Enemies get faster / tougher / more numerous after every finished round, per menu difficulty, with a soft limit. Lives on `PoolEnemySpawner` (Round Scaling section). |
 | `GlueVictoryScreen` | S10-Victory: Return to Main Menu + Quit buttons and a working pause (Esc or the Pause button). Creates itself, no wiring. |
+| `GlueAspectLock` | Standalone builds only: keeps the window / fullscreen mode at 16:9 (ultrawide gets side bars from the display). No wiring. |
 | `GlueUiClickGuard` | Stops a click on a UI button (weapon bar, pause button...) from also firing a bullet. Created automatically. |
 | `DifficultyPersistence` | Saves the menu difficulty in PlayerPrefs and re-applies it to `LaunchIntent` at startup. |
 | `DifficultyButton` | Put on the main menu's difficulty Button. Click cycles Easy / Medium / Hard and saves. No OnClick wiring needed. |
