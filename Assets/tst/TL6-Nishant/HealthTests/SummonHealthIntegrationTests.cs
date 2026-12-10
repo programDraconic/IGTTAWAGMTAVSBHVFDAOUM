@@ -39,6 +39,11 @@ public class SummonHealthIntegrationTests
         {
             EditorSceneManager.LoadSceneInPlayMode("Assets/scenes/S3-S7-GameplayLoop.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
+            // Loading a stage during a test needs the same runtime as pressing Play in the editor.
+            LaunchIntent.Begin(LaunchMode.NewGame);
+            LaunchIntent.DevScene = "S3-S7-GameplayLoop";
+            EditorSceneManager.LoadSceneInPlayMode("Assets/scenes/RuntimeEnvironment.unity",
+                new LoadSceneParameters(LoadSceneMode.Additive));
             float deadline = Time.realtimeSinceStartup + 15f;
             while (Time.realtimeSinceStartup < deadline)
             {
