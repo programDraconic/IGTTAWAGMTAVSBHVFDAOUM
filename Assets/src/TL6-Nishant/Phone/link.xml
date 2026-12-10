@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="TL6.PhoneControls">
+    <type fullname="TL6.PlayerCore.PhoneInput" preserve="all" />
+  </assembly>
+</linker>

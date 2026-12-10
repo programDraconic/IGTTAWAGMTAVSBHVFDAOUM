@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TL6.PlayerCore;
 
 public class PlayerAim : MonoBehaviour
 {
@@ -7,6 +8,12 @@ public class PlayerAim : MonoBehaviour
 
     private void Update()
     {
+        if (PhoneInput.Firing)
+        {
+            float phoneAngle = Mathf.Atan2(PhoneInput.Aim.y, PhoneInput.Aim.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, phoneAngle + aimOffsetDegrees);
+            return;
+        }
         if (Mouse.current == null || Camera.main == null)
             return;
 

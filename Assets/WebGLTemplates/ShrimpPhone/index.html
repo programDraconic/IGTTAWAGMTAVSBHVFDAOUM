@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#231f20">
+  <meta name="description" content="Play Married to a Vampire Shrimp in your browser. Touch controls included.">
+  <title>Married to a Vampire Shrimp — Play</title>
+  <link rel="stylesheet" href="phone.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Married to a Vampire Shrimp game"></canvas>
+    <section id="loading" role="status" aria-label="Loading Unity game"><div id="unity-loading-bar"><div id="unity-logo"></div><div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div></div></section>
+    <div id="load-error" role="alert" hidden></div>
+    <div id="phone-controls" hidden>
+      <div class="pad" id="move-pad" role="group" aria-label="Move joystick"><span class="knob"></span><span class="pad-label">MOVE</span></div>
+      <button id="jump" aria-label="Jump">JUMP</button>
+      <div class="pad aim-pad" id="aim-pad" role="group" aria-label="Aim and shoot joystick"><span class="knob"></span><span class="pad-label">AIM + FIRE</span></div>
+    </div>
+  </main>
+  <script src="phone.js"></script>
+  <script>
+    var config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      autoSyncPersistentDataPath: true,
+      showBanner: function (message, type) {
+        if (type === "error") showLoadError(message);
+      }
+    };
+    var loader = document.createElement("script");
+    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    function showLoadError(message) { var error = document.getElementById("load-error"); error.textContent = message; error.hidden = false; }
+    loader.onerror = function () { showLoadError("The game could not download. Check your connection and refresh."); };
+    loader.onload = function () {
+      createUnityInstance(document.getElementById("unity-canvas"), config, function (value) {
+        document.getElementById("unity-progress-bar-full").style.width = Math.round(value * 100) + "%";
+      }).then(function (instance) {
+        window.shrimpGame = instance;
+        document.getElementById("loading").hidden = true;
+        document.getElementById("unity-canvas").focus();
+      }).catch(function (error) {
+        showLoadError("Unable to start: " + error);
+      });
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

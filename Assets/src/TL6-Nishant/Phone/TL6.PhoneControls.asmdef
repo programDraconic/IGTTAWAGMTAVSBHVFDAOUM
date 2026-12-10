@@ -1,0 +1,5 @@
+{
+    "name": "TL6.PhoneControls",
+    "references": ["Adam.Game"],
+    "autoReferenced": true
+}

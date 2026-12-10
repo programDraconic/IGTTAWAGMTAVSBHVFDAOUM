@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TL6.PlayerCore;
 
 public class PistolInput : MonoBehaviour
 {
@@ -197,9 +198,9 @@ public class PistolInput : MonoBehaviour
         // Wait for the mouse button to be released before accepting input.
         if (!fireInputReady)
         {
-            if (Mouse.current != null &&
+            if (PhoneInput.Firing || Mouse.current == null || (
                 !Mouse.current.leftButton.isPressed &&
-                !Mouse.current.leftButton.wasPressedThisFrame)
+                !Mouse.current.leftButton.wasPressedThisFrame))
             {
                 fireInputReady = true;
             }
@@ -224,6 +225,11 @@ public class PistolInput : MonoBehaviour
             }
         }
 
+        if (PhoneInput.Firing)
+        {
+            FireCurrentWeapon();
+            return;
+        }
         if (Mouse.current == null)
             return;
 
@@ -281,7 +287,8 @@ public class PistolInput : MonoBehaviour
         Camera aimCamera = Camera.main;
 
 
-        Vector2 mouseScreen = Mouse.current.position.ReadValue();
+        if (aimCamera == null || muzzle == null) return;
+        Vector2 mouseScreen = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
 
         float distance = Mathf.Abs(aimCamera.transform.position.z - muzzle.position.z
         );
@@ -290,7 +297,7 @@ public class PistolInput : MonoBehaviour
             new Vector3(mouseScreen.x, mouseScreen.y, distance)
         );
 
-        Vector2 direction = (Vector2)mouseWorld - (Vector2)muzzle.position;
+        Vector2 direction = PhoneInput.Firing ? PhoneInput.Aim : (Vector2)mouseWorld - (Vector2)muzzle.position;
 
         if (direction.sqrMagnitude < 0.0001f)
             return;

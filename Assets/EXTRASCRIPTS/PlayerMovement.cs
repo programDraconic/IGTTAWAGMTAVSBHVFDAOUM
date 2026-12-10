@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem; // Required for the new Input System
+using TL6.PlayerCore;
 
 public class PlayerController : MonoBehaviour
 {
@@ -17,25 +18,24 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        // Check if a keyboard is available
-        if (Keyboard.current == null) return;
+        Vector2 movement = PhoneInput.Move;
+        if (Keyboard.current != null)
+        {
+            // Check Horizontal Input (A/D or Left/Right Arrows)
+            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+                movement.x += 1f;
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+                movement.x -= 1f;
 
-        Vector2 movement = Vector2.zero;
-
-        // Check Horizontal Input (A/D or Left/Right Arrows)
-        if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-            movement.x += 1f;
-        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-            movement.x -= 1f;
-
-        // Check Vertical Input (W/S or Up/Down Arrows)
-        if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
-            movement.y += 1f;
-        if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
-            movement.y -= 1f;
+            // Check Vertical Input (W/S or Up/Down Arrows)
+            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
+                movement.y += 1f;
+            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
+                movement.y -= 1f;
+        }
 
         // Normalize vector so diagonal movement isn't faster
-        movement = movement.normalized;
+        movement = Vector2.ClampMagnitude(movement, 1f);
 
         // Send parameters to Animator
         animator.SetFloat("MoveX", movement.x, 0.1f, Time.deltaTime);

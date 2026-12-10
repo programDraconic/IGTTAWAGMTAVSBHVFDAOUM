@@ -1,0 +1,19 @@
+:root { color-scheme: dark; font-family: Arial, sans-serif; background: #231f20; color: white; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; place-items: center; overflow: hidden; }
+#game { position: relative; width: min(100vw, calc(100dvh * 16 / 9)); aspect-ratio: 16 / 9; background: #231f20; }
+#unity-canvas { width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#loading { position: absolute; inset: 0; background: #231f20; }
+[hidden] { display: none !important; }
+#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#unity-logo { width: 154px; height: 130px; background: url('TemplateData/unity-logo-{{{ SPLASH_SCREEN_STYLE.toLowerCase() }}}.png') no-repeat center; }
+#unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; margin-left: 6.5px; background: url('TemplateData/progress-bar-empty-{{{ SPLASH_SCREEN_STYLE.toLowerCase() }}}.png') no-repeat center; }
+#unity-progress-bar-full { width: 0%; height: 18px; background: url('TemplateData/progress-bar-full-{{{ SPLASH_SCREEN_STYLE.toLowerCase() }}}.png') no-repeat left center; }
+#load-error { position: absolute; inset: 15% 10% auto; padding: 15px; background: #591e24; overflow-wrap: anywhere; }
+#phone-controls { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.pad { position: absolute; bottom: clamp(72px, 14vh, 112px); left: max(18px, env(safe-area-inset-left)); width: clamp(80px, 17vh, 140px); aspect-ratio: 1; border: 2px solid #c6dae77a; border-radius: 50%; background: #142c456b; pointer-events: auto; touch-action: none; }
+.aim-pad { left: auto; right: max(18px, env(safe-area-inset-right)); border-color: #ffc9c87a; background: #5e29326b; }
+.knob { position: absolute; width: 36%; height: 36%; left: 32%; top: 32%; border-radius: 50%; background: #c6dae7a0; pointer-events: none; }
+.aim-pad .knob { background: #ffc9c8a0; }
+.pad-label { position: absolute; left: 0; right: 0; top: 105%; text-align: center; font-size: 10px; letter-spacing: 1px; text-shadow: 0 1px 3px black; }
+#jump { position: absolute; bottom: clamp(80px, 16vh, 130px); right: calc(clamp(80px, 17vh, 140px) + 38px); border: 1px solid #8ba5ba; color: white; border-radius: 50%; width: 58px; height: 58px; font-size: 11px; background: #263e55b0; pointer-events: auto; touch-action: none; }

@@ -108,3 +108,11 @@ I asked Codex to prepare my part of the assigned integration work with Gagan usi
 The first compile needed the summon profile's Wyatt.Game reference. After adding it, the new test passed. Codex then ran TL6.Health.Tests, TL6_Tests and Gagan.Tests together in an isolated Unity 6000.5.10f1 project with a separate save location: all 74 tests passed, including 42 personal TL6 tests. The results are in Pair_Integration_Test_Results_2026-12-08.xml.
 
 I confirmed that I have not yet had a live pairing session with Gagan. The notes leave that session pending and do not claim his existing implementation as my work. I still need to review and explain this test with him.
+
+## Phone browser deployment
+
+**Date:** December 9, 2026.
+
+I asked Codex to build and deploy the Unity game for phones and generate a scan-to-play QR code. Codex drafted PhoneInput.cs, the browser touch controls, the WebGL build helper, and the small input changes in the existing movement, aim and pistol scripts. After I requested the original Unity appearance, Codex removed the extra web heading, toolbar and instructions and used Unity's standard loading logo and progress bar.
+
+Unity 6000.5.10f1 completed the WebGL build. Codex checked the built game in Brave, including moving and shooting through the on-screen sticks and opening Pause at an 844 by 390 browser size. The QR was decoded with the Mac's barcode reader to verify its address. Physical phone testing has not yet been confirmed. The editable source stays in the team repository; the playable build is hosted from my vampire-shrimp-play repository because I do not have administrator permission to enable Pages on the team repository.

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TL6.PlayerCore;
 
 // Side-scrolling (run-and-gun) movement for S3-RunGun. NOT for the top-down
 // stages: use your existing PlayerController there, and never put both on the
@@ -169,9 +170,9 @@ public class PlayerMovement2D : MonoBehaviour
 
     private void ReadInput(out float horizontal, out bool jumpPressed, out bool jumpReleased)
     {
-        horizontal = 0f;
-        jumpPressed = false;
-        jumpReleased = false;
+        horizontal = PhoneInput.Move.x;
+        jumpPressed = PhoneInput.TakeJumpPress();
+        jumpReleased = PhoneInput.TakeJumpRelease();
 
         Keyboard kb = Keyboard.current;
         if (kb != null)
