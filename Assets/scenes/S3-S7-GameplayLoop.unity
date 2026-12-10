@@ -46963,6 +46963,9 @@ MonoBehaviour:
     sizeRange: {x: 0.75, y: 1.5}
     speedRange: {x: 0.5, y: 2}
     speedFollowsSize: 1
+  useFixedEnemyCount: 1
+  mediumEnemyCount: 20
+  hardEnemyCount: 50
   roundScaling:
     enabled: 1
     speedPerRound: {x: 0.1, y: 0.2, z: 0.3}
@@ -46971,7 +46974,7 @@ MonoBehaviour:
     maxSpeedBonus: 0.5
     maxHpBonus: 1.5
     maxPoolBonus: 0.8
-  spawnInterval: 1
+  spawnInterval: 1.2
   maxAlive: 20
   initialSpawnCount: 3
   minDistanceFromPlayer: 4
@@ -46984,7 +46987,7 @@ MonoBehaviour:
   onCleared:
     m_PersistentCalls:
       m_Calls: []
-  fallbackPool: 1260
+  fallbackPool: 630
 --- !u!4 &1752327205
 Transform:
   m_ObjectHideFlags: 0

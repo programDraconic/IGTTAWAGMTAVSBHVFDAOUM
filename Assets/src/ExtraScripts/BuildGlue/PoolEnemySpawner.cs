@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 namespace BuildGlue
 {
-    // Spawns enemies at authored spawn points, "buying" them from the stage's enemy pool
+    // Spawns enemies at authored spawn points, using a fixed count or buying them from the stage's enemy pool
     // (RunProgressData.enemySpawnPool, set by the flow from the menu difficulty and the step multiplier).
     // When the pool is spent and every spawned enemy is dead, the area is cleared: the exit object is
     // switched on (put a StageExitTrigger on it) and onCleared fires.
@@ -28,6 +28,11 @@ namespace BuildGlue
         [Header("Enemies bought from the pool")]
         [SerializeField] private EnemyEntry[] enemyTypes;
         [SerializeField] private EnemyTuning tuning = new EnemyTuning();
+
+        [Header("Fixed enemy count (per room)")]
+        [SerializeField] private bool useFixedEnemyCount = true;
+        [SerializeField, Min(1)] private int mediumEnemyCount = 30;
+        [SerializeField, Min(1)] private int hardEnemyCount = 100;
 
         [Header("Gets harder every finished round")]
         [SerializeField] private RoundScaling roundScaling = new RoundScaling();
@@ -54,6 +59,8 @@ namespace BuildGlue
 
         private readonly List<EnemyHealth> alive = new List<EnemyHealth>();
         private int remainingPool;
+        private int targetEnemyCount;
+        private bool fixedCountActive;
         private RoundScaling.Result growth = new RoundScaling.Result { speed = 1f, hp = 1f, pool = 1f };
         private int cheapestCost;
         private int spawnedTotal;
@@ -70,13 +77,24 @@ namespace BuildGlue
         public int PoolRemaining { get { return remainingPool; } }
         public int SpawnedTotal { get { return spawnedTotal; } }
 
-        // Alive enemies plus the ones the pool can still buy (an estimate when costs differ).
+        // Fixed mode counts actual living enemies plus the exact unspawned quota.
+        // Legacy point mode retains the original estimate.
         public int RemainingEnemies
         {
             get
             {
+                int living = 0;
+                foreach (EnemyHealth enemy in alive)
+                    if (enemy != null && !enemy.IsDead) living++;
+
+                if (poolRead ? fixedCountActive : useFixedEnemyCount)
+                {
+                    int target = poolRead ? targetEnemyCount : ReadFixedEnemyCount();
+                    return living + Mathf.Max(0, target - spawnedTotal);
+                }
+
                 int unspawned = cheapestCost > 0 && cheapestCost != int.MaxValue ? remainingPool / cheapestCost : 0;
-                return alive.Count + unspawned;
+                return living + unspawned;
             }
         }
 
@@ -109,11 +127,20 @@ namespace BuildGlue
             if (!poolRead)
             {
                 growth = roundScaling != null ? roundScaling.Evaluate() : growth;
-                remainingPool = Mathf.RoundToInt(ReadPool() * growth.pool);
+                fixedCountActive = useFixedEnemyCount;
+                if (fixedCountActive)
+                {
+                    targetEnemyCount = ReadFixedEnemyCount();
+                    remainingPool = 0; // points are not consumed in fixed-count mode
+                    Debug.Log("PoolEnemySpawner: fixed count of " + targetEnemyCount +
+                              " enemies for this room; max alive " + maxAlive + ".", this);
+                }
+                else
+                {
+                    remainingPool = Mathf.RoundToInt(ReadPool() * growth.pool);
+                    Debug.Log("PoolEnemySpawner: pool of " + remainingPool + " points for this stage.", this);
+                }
                 poolRead = true;
-                Debug.Log("PoolEnemySpawner: pool of " + remainingPool + " points for this stage (round " + growth.rounds +
-                          ": speed x" + growth.speed.ToString("0.00") + ", fixed prefab HP" +
-                          ", pool x" + growth.pool.ToString("0.00") + ").", this);
             }
 
             alive.RemoveAll(e => e == null || e.IsDead);
@@ -132,7 +159,7 @@ namespace BuildGlue
                 TrySpawn();
             }
 
-            if (spawnedTotal == 0 && remainingPool >= cheapestCost)
+            if (spawnedTotal == 0 && HasUnspawnedEnemies())
             {
                 waitedForSpawn += Time.deltaTime;
                 if (!warned && waitedForSpawn > 5f)
@@ -143,7 +170,7 @@ namespace BuildGlue
                 }
             }
 
-            if (remainingPool < cheapestCost && alive.Count == 0) Clear();
+            if (!HasUnspawnedEnemies() && alive.Count == 0) Clear();
         }
 
         private void Clear()
@@ -161,6 +188,23 @@ namespace BuildGlue
             return runner.Session.IsRunActive &&
                    runner.Session.CurrentState != null &&
                    runner.Session.CurrentState.RunsSimulation;
+        }
+
+        private int ReadFixedEnemyCount()
+        {
+            RunSessionRunner runner = RunSessionRunner.Instance;
+            if (runner != null && runner.Session != null && runner.Session.IsRunActive)
+            {
+                Difficulty difficulty = runner.Session.Data.Get<RunProgressData>().difficulty;
+                if (difficulty == Difficulty.Hard) return Mathf.Max(1, hardEnemyCount);
+            }
+            // Medium, legacy Easy, and direct scene testing use Medium.
+            return Mathf.Max(1, mediumEnemyCount);
+        }
+
+        private bool HasUnspawnedEnemies()
+        {
+            return fixedCountActive ? spawnedTotal < targetEnemyCount : remainingPool >= cheapestCost;
         }
 
         private int ReadPool()
@@ -182,7 +226,7 @@ namespace BuildGlue
 
         private bool TrySpawn()
         {
-            if (alive.Count >= maxAlive) return false;
+            if (alive.Count >= maxAlive || !HasUnspawnedEnemies()) return false;
 
             EnemyEntry entry = PickAffordable();
             if (entry == null) return false;
@@ -211,7 +255,7 @@ namespace BuildGlue
             }
 
             alive.Add(enemy);
-            remainingPool -= entry.cost;
+            if (!fixedCountActive) remainingPool -= entry.cost;
             spawnedTotal++;
             spawnedByType.TryGetValue(entry, out int count);
             spawnedByType[entry] = count + 1;
@@ -249,7 +293,7 @@ namespace BuildGlue
 
         private bool Affordable(EnemyEntry entry)
         {
-            return entry != null && entry.prefab != null && entry.weight > 0f && entry.cost > 0 && entry.cost <= remainingPool;
+            return entry != null && entry.prefab != null && entry.weight > 0f && entry.cost > 0 && (fixedCountActive || entry.cost <= remainingPool);
         }
 
         private Transform ChoosePoint(EnemyHealth prefab)

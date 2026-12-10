@@ -38,7 +38,7 @@ public class RunProgressData : IRunData
         switch (difficulty)
         {
             case Difficulty.Easy: return 630;
-            case Difficulty.Hard: return 2520;
+            case Difficulty.Hard: return 1050;
             default: return 1260;
         }
     }
