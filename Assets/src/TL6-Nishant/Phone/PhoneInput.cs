@@ -40,7 +40,7 @@ namespace TL6.PlayerCore
                 step != null && step.type != StageType.Dating && step.type != StageType.Win && step.type != StageType.Loss;
             if (!playing) ResetInput();
 #if UNITY_WEBGL && !UNITY_EDITOR
-            int visible = playing ? 1 : 0;
+            int visible = !playing ? 0 : (step.type == StageType.RunGun ? 2 : 1);
             if (visible != lastVisible) { lastVisible = visible; ShowPhoneControls(visible); }
 #endif
         }

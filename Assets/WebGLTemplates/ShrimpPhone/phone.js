@@ -1,16 +1,30 @@
 (function () {
-  var touchMode = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0 || new URLSearchParams(location.search).get("touch") === "1";
+  var phoneDevice = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+  var touchMode = phoneDevice || new URLSearchParams(location.search).get("touch") === "1";
   var playing = false;
+  var canJump = false;
   var resetPads = [];
   var controls = document.getElementById("phone-controls");
+  var enteringFullscreen = false;
+  // Android needs a tap before a page can enter fullscreen and lock landscape.
+  document.addEventListener("pointerdown", function () {
+    if (!phoneDevice || !window.shrimpGame || enteringFullscreen) return;
+    if (!screen.orientation || !screen.orientation.lock || !document.documentElement.requestFullscreen) return;
+    if (document.fullscreenElement && screen.orientation.type.indexOf("landscape") === 0) return;
+    enteringFullscreen = true;
+    var fullscreen = document.fullscreenElement ? Promise.resolve() : document.documentElement.requestFullscreen({ navigationUI: "hide" });
+    fullscreen.then(function () { return screen.orientation.lock("landscape"); })
+      .catch(function () { /* Browsers without orientation locking still allow manual rotation. */ })
+      .finally(function () { enteringFullscreen = false; });
+  }, true);
   function send(method, value) {
     if (!window.shrimpGame) return;
     if (value === undefined) window.shrimpGame.SendMessage("Phone Input", method);
     else window.shrimpGame.SendMessage("Phone Input", method, value);
   }
   function reset() { resetPads.forEach(function (fn) { fn(); }); send("SetMove", "0,0"); send("SetAim", "0,0"); send("JumpUp"); }
-  function refresh() { controls.hidden = !touchMode || !playing; }
-  window.setPhoneControlsVisible = function (value) { playing = value; if (!value) reset(); refresh(); };
+  function refresh() { controls.hidden = !touchMode || !playing; document.getElementById("jump").hidden = !canJump; }
+  window.setPhoneControlsVisible = function (value, jumping) { playing = value; canJump = !!jumping; if (!value) reset(); refresh(); };
   function joystick(id, method) {
     var pad = document.getElementById(id), knob = pad.querySelector(".knob"), pointer = null;
     function update(event) {

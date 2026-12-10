@@ -1,6 +1,8 @@
 # Phone browser deployment
 
-Game address: https://devnishantpatel.github.io/vampire-shrimp-play/
+Game address: https://married-to-a-vampire-shrimp.toughlatch2.chatgpt.site/
+
+Backup address: https://devnishantpatel.github.io/vampire-shrimp-play/
 
 The QR code opens the browser build of the team's Unity game. It does not require an app installation. Use a current Safari or Chrome browser and turn the phone sideways.
 
@@ -8,9 +10,11 @@ The QR code opens the browser build of the team's Unity game. It does not requir
 
 - Left stick: move.
 - Right stick: drag to aim and keep shooting in that direction.
-- Jump: use in the side-scrolling section.
+- Jump: appears only in the side-scrolling section.
 - Weapon bar: tap a weapon to select it, or tap Reload.
 - Menus, dialogue choices and Pause: tap the game's existing buttons.
+
+On Android Chrome, the first tap after loading requests fullscreen and landscape orientation. Browsers that do not support orientation locking still need manual rotation.
 
 Keyboard and mouse controls also work. For a desktop check of the phone controls, add `?touch=1` to the game address. The page uses Unity's standard loading logo and progress bar, then shows the game without an extra title, toolbar or instruction panel.
 
@@ -20,7 +24,7 @@ Keyboard and mouse controls also work. For a desktop check of the phone controls
 
 `Assets/WebGLTemplates/ShrimpPhone` contains the loading page and touch controls. The build limits display resolution to reduce the amount a phone has to draw. Gzip with decompression fallback lets the files load from GitHub Pages without custom server compression headers.
 
-The hosted repository contains the playable build. The team repository contains the editable Unity source.
+The hosted repository contains the playable build and supplies its large Unity assets to the public game-name page. The team repository contains the editable Unity source. The new QR opens the game-name page; the original GitHub QR remains a working backup.
 
 ## Make another build
 
@@ -40,3 +44,5 @@ Unity references: [Web browser compatibility](https://docs.unity3d.com/6000.0/Do
 December 9, 2026: Unity 6000.5.10f1 completed the WebGL build. In Brave, the built game showed Unity's standard loading screen and the team's original main menu. The on-screen sticks moved the player and fired the pistol. At an 844 by 390 browser size, the controls cleared the weapon bar and Pause button; pausing hid the phone controls. The QR image decoded to the game address above.
 
 This is a browser check, not a physical Android or iPhone test. A physical Android Chrome check is the next step. The game logged an unsupported optional FSR post-processing shader warning; the menu and tutorial still rendered.
+
+After the control update, the public game-name page loaded the original menu and tutorial with no browser errors. Both sticks appeared in the tutorial and the Jump button was hidden. Android fullscreen and rotation still need a physical-device check.
