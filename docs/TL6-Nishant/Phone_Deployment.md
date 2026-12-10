@@ -1,8 +1,8 @@
 # Phone browser deployment
 
-Game address: https://married-to-a-vampire-shrimp.toughlatch2.chatgpt.site/
+Game address: https://devnishantpatel.github.io/vampire-shrimp-play/
 
-Backup address: https://devnishantpatel.github.io/vampire-shrimp-play/
+Previous QR address (kept online for existing printed codes): https://married-to-a-vampire-shrimp.toughlatch2.chatgpt.site/
 
 The QR code opens the browser build of the team's Unity game. It does not require an app installation. Use a current Safari or Chrome browser and turn the phone sideways.
 
@@ -24,7 +24,7 @@ Keyboard and mouse controls also work. For a desktop check of the phone controls
 
 `Assets/WebGLTemplates/ShrimpPhone` contains the loading page and touch controls. The build limits display resolution to reduce the amount a phone has to draw. Gzip with decompression fallback lets the files load from GitHub Pages without custom server compression headers.
 
-The hosted repository contains the playable build and supplies its large Unity assets to the public game-name page. The team repository contains the editable Unity source. The new QR opens the game-name page; the original GitHub QR remains a working backup.
+The hosted repository contains the playable build and supplies its large Unity assets to the public game-name page. The team repository contains the editable Unity source. The current QR opens GitHub directly. Older printed QR codes still open the previous game-name page while it remains online.
 
 ## Make another build
 
@@ -46,3 +46,5 @@ December 9, 2026: Unity 6000.5.10f1 completed the WebGL build. In Brave, the bui
 This is a browser check, not a physical Android or iPhone test. A physical Android Chrome check is the next step. The game logged an unsupported optional FSR post-processing shader warning; the menu and tutorial still rendered.
 
 After the control update, the public game-name page loaded the original menu and tutorial with no browser errors. Both sticks appeared in the tutorial and the Jump button was hidden. Android fullscreen and rotation still need a physical-device check.
+
+December 10, 2026: Replaced the poster and presentation QR with the direct GitHub address. Both updated images decoded to that address. The previous site remains available for existing printed QR codes; gameplay and the poster design were unchanged.
