@@ -17,6 +17,7 @@ namespace BuildGlue
         private Texture2D arrow;
         private GUIStyle counterStyle;
 
+
         private void Awake()
         {
             spawner = GetComponent<PoolEnemySpawner>();
@@ -45,7 +46,7 @@ namespace BuildGlue
                 return;
             }
 
-            foreach (EnemyController enemy in spawner.Alive)
+            foreach (EnemyHealth enemy in spawner.Alive)
             {
                 if (enemy == null || enemy.IsDead) continue;
                 DrawIfOffscreen(cam, enemy.transform.position, enemyColor);

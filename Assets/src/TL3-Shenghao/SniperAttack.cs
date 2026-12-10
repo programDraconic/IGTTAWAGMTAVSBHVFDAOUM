@@ -70,8 +70,13 @@ public class SniperAttack : MonoBehaviour
     private void FindPlayer()
     {
         if (player != null &&
-            player.gameObject.activeInHierarchy)
+            player.gameObject.activeInHierarchy &&
+            player.CompareTag("Player"))
+        {
             return;
+        }
+
+        player = null;
 
         GameObject foundPlayer =
             GameObject.FindGameObjectWithTag("Player");

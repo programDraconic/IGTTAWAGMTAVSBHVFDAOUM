@@ -33,6 +33,10 @@ public class EnemyController : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer enemySprite;
     private EnemyState currentState;
+    private BoomEnemy boomEnemy;
+
+    public bool IsBoomEnemy => boomEnemy != null && boomEnemy.isActiveAndEnabled;
+    public bool IsMovementLocked => IsBoomEnemy && boomEnemy.IsArmed;
 
     private float nextAttackTime =
         float.NegativeInfinity;
@@ -53,6 +57,7 @@ public class EnemyController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         enemySprite = GetComponent<SpriteRenderer>();
+        boomEnemy = GetComponent<BoomEnemy>();
 
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
@@ -105,7 +110,7 @@ public class EnemyController : MonoBehaviour
 
     private void UpdateFacing()
     {
-        if (IsDead || !HasTarget || enemySprite == null)
+        if (IsDead || IsMovementLocked || !HasTarget || enemySprite == null)
             return;
 
         float differenceX =
@@ -141,7 +146,8 @@ public class EnemyController : MonoBehaviour
 
     public bool IsTargetInAttackRange()
     {
-        if (IsDead || !HasTarget)
+        // Boom enemies chase until actual collider contact, not melee range.
+        if (IsBoomEnemy || IsDead || !HasTarget)
             return false;
 
         Vector2 offset =
@@ -153,7 +159,7 @@ public class EnemyController : MonoBehaviour
 
     public void MoveTowardsTarget()
     {
-        if (IsDead || !HasTarget)
+        if (IsDead || IsMovementLocked || !HasTarget)
         {
             StopMoving();
             return;
@@ -177,7 +183,7 @@ public class EnemyController : MonoBehaviour
     public bool TryAttackTarget()
     {
         // Check whether the enemy can attack.
-        if (IsDead ||
+        if (IsBoomEnemy || IsDead ||
             !isActiveAndEnabled ||
             !HasTarget ||
             !IsTargetInAttackRange())

@@ -296,10 +296,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c68ce27e8a819a74ab3b06ec88e180ba, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TL3Assembly::SniperGunRotation
-  minAngle: -30
-  maxAngle: 30
+  minAngle: -180
+  maxAngle: 180
   rotationSpeed: 30
   startMovingUp: 1
   canRotate: 1
@@ -488,7 +488,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 14.6, y: -15.3, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7370332399692160938}
@@ -505,14 +505,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e116bb0407692d48962d7c826fba42c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TL3Assembly::SniperLaserWall
   laserOrigin: {fileID: 6219489502168904612}
   laserSprite: {fileID: 7762840087353343029}
   wallLayer:
     serializedVersion: 2
     m_Bits: 64
-  maxDistance: 20
+  maxDistance: 100
   reverseDirection: 0
 --- !u!114 &398294707592182002
 MonoBehaviour:
@@ -524,13 +524,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4196ddf0c9db8574ba80636f3867b497, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TL3Assembly::SniperAttack
   gunRotation: {fileID: 4044507842439114415}
   laserWall: {fileID: 6244027007960341172}
   player: {fileID: 0}
   attackDamage: 25
-  detectionRadius: 3
+  detectionRadius: 1
   warningTime: 1.5
   flashInterval: 0.15
   cooldownTime: 5
@@ -546,11 +546,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d29cbd09de12ff448893291d2251661f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Michael.Game::EnemyHealth
   hitsToKill: 3
-  crystalPrefab: {fileID: 0}
-  crystalDropTable: {fileID: 0}
+  crystalPrefab: {fileID: 3790844724482328560, guid: f6da8248f7c262d4a91ec11cc9e9c010, type: 3}
+  crystalDropTable: {fileID: 11400000, guid: f11f73bbee00001448f8a17b55bf9735, type: 2}
   dropScatterRadius: 0.55
   onDeath:
     m_PersistentCalls:

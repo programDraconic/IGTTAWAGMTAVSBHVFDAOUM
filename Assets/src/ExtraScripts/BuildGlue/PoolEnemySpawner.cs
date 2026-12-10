@@ -16,7 +16,7 @@ namespace BuildGlue
         [System.Serializable]
         public class EnemyEntry
         {
-            public EnemyController prefab;
+            public EnemyHealth prefab;
             [Min(1)] public int cost = 10;
             [Min(0f)] public float weight = 1f;
         }
@@ -36,7 +36,7 @@ namespace BuildGlue
         [SerializeField, Min(0.1f)] private float spawnInterval = 1.5f;
         [SerializeField, Min(1)] private int maxAlive = 12;
         [SerializeField, Min(0)] private int initialSpawnCount = 3;
-        [SerializeField, Min(0f)] private float minDistanceFromPlayer = 4f;
+        [SerializeField, Min(0f)] private float minDistanceFromPlayer = 5f;
 
         [Header("Enemy behaviour")]
         [SerializeField] private bool wallSliding = true;       // GlueEnemySteering on each spawned enemy
@@ -50,13 +50,14 @@ namespace BuildGlue
         [SerializeField] private UnityEvent onCleared = new UnityEvent();
 
         [Header("Fallback when the scene runs without RuntimeEnvironment")]
-        [SerializeField, Min(0)] private int fallbackPool = 200;
+        [SerializeField, Min(0)] private int fallbackPool = 1260;
 
-        private readonly List<EnemyController> alive = new List<EnemyController>();
+        private readonly List<EnemyHealth> alive = new List<EnemyHealth>();
         private int remainingPool;
         private RoundScaling.Result growth = new RoundScaling.Result { speed = 1f, hp = 1f, pool = 1f };
         private int cheapestCost;
         private int spawnedTotal;
+        private readonly Dictionary<EnemyEntry, int> spawnedByType = new Dictionary<EnemyEntry, int>();
         private float timer;
         private float waitedForSpawn;
         private bool initialDone;
@@ -64,7 +65,7 @@ namespace BuildGlue
         private bool warned;
 
         public bool Cleared { get; private set; }
-        public IReadOnlyList<EnemyController> Alive { get { return alive; } }
+        public IReadOnlyList<EnemyHealth> Alive { get { return alive; } }
         public GameObject ExitObject { get { return exitObject; } }
         public int PoolRemaining { get { return remainingPool; } }
         public int SpawnedTotal { get { return spawnedTotal; } }
@@ -74,7 +75,7 @@ namespace BuildGlue
         {
             get
             {
-                int unspawned = cheapestCost > 0 ? remainingPool / cheapestCost : 0;
+                int unspawned = cheapestCost > 0 && cheapestCost != int.MaxValue ? remainingPool / cheapestCost : 0;
                 return alive.Count + unspawned;
             }
         }
@@ -83,6 +84,12 @@ namespace BuildGlue
         {
             if (exitObject != null) exitObject.SetActive(false);
             cheapestCost = CheapestCost();
+            if (cheapestCost == int.MaxValue)
+            {
+                Debug.LogError("PoolEnemySpawner: configure at least one valid enemy type.", this);
+                enabled = false;
+                return;
+            }
             if (showIndicators && GetComponent<EnemyDirectionArrows>() == null)
                 gameObject.AddComponent<EnemyDirectionArrows>();
         }
@@ -105,7 +112,7 @@ namespace BuildGlue
                 remainingPool = Mathf.RoundToInt(ReadPool() * growth.pool);
                 poolRead = true;
                 Debug.Log("PoolEnemySpawner: pool of " + remainingPool + " points for this stage (round " + growth.rounds +
-                          ": speed x" + growth.speed.ToString("0.00") + ", HP x" + growth.hp.ToString("0.00") +
+                          ": speed x" + growth.speed.ToString("0.00") + ", fixed prefab HP" +
                           ", pool x" + growth.pool.ToString("0.00") + ").", this);
             }
 
@@ -159,7 +166,7 @@ namespace BuildGlue
         private int ReadPool()
         {
             RunSessionRunner runner = RunSessionRunner.Instance;
-            if (runner != null && runner.Session != null)
+            if (runner != null && runner.Session != null && runner.Session.IsRunActive)
                 return runner.Session.Data.Get<RunProgressData>().enemySpawnPool;
             return fallbackPool;
         }
@@ -169,8 +176,8 @@ namespace BuildGlue
             int cheapest = int.MaxValue;
             if (enemyTypes != null)
                 foreach (EnemyEntry entry in enemyTypes)
-                    if (entry != null && entry.prefab != null) cheapest = Mathf.Min(cheapest, entry.cost);
-            return cheapest == int.MaxValue ? 0 : cheapest;
+                    if (entry != null && entry.prefab != null && entry.weight > 0f && entry.cost > 0) cheapest = Mathf.Min(cheapest, entry.cost);
+            return cheapest;
         }
 
         private bool TrySpawn()
@@ -183,20 +190,31 @@ namespace BuildGlue
             Transform point = ChoosePoint(entry.prefab);
             if (point == null) return false;
 
-            EnemyController enemy = Instantiate(entry.prefab, point.position, point.rotation);
-            enemy.SetTarget(player);
-            GlueEnemyTuning.Apply(enemy.gameObject, tuning, growth.hp, growth.speed);
-            if (scaleSpeedByCamera)
+            EnemyHealth enemy = Instantiate(entry.prefab, point.position, point.rotation);
+            // Only moving enemies need the chase controller and movement helpers.
+            EnemyController controller = enemy.GetComponent<EnemyController>();
+            SniperAttack sniper = enemy.GetComponent<SniperAttack>();
+            if (sniper != null)
+                sniper.player = player;
+            else if (controller != null)
             {
-                GlueEnemySpeedScaler scaler = enemy.gameObject.AddComponent<GlueEnemySpeedScaler>();
-                scaler.Configure(offscreenSpeedMultiplier, onscreenSpeedMultiplier);
+                controller.SetTarget(player);
+                GlueEnemyTuning.Apply(enemy.gameObject, tuning, 1f, growth.speed);
+                if (scaleSpeedByCamera)
+                {
+                    GlueEnemySpeedScaler scaler = enemy.GetComponent<GlueEnemySpeedScaler>();
+                    if (scaler == null) scaler = enemy.gameObject.AddComponent<GlueEnemySpeedScaler>();
+                    scaler.Configure(offscreenSpeedMultiplier, onscreenSpeedMultiplier);
+                }
+                if (wallSliding && enemy.GetComponent<GlueEnemySteering>() == null)
+                    enemy.gameObject.AddComponent<GlueEnemySteering>();
             }
-            if (wallSliding && enemy.GetComponent<GlueEnemySteering>() == null)
-                enemy.gameObject.AddComponent<GlueEnemySteering>();
 
             alive.Add(enemy);
             remainingPool -= entry.cost;
             spawnedTotal++;
+            spawnedByType.TryGetValue(entry, out int count);
+            spawnedByType[entry] = count + 1;
             return true;
         }
 
@@ -204,34 +222,45 @@ namespace BuildGlue
         {
             if (enemyTypes == null) return null;
 
-            float total = 0f;
-            foreach (EnemyEntry entry in enemyTypes)
-                if (Affordable(entry)) total += entry.weight;
-            if (total <= 0f) return null;
-
-            float roll = Random.value * total;
+            // Weighted fair scheduling: choose the type with the lowest
+            // normalized spawn count. Randomness only breaks ties.
+            EnemyEntry chosen = null;
+            float best = float.PositiveInfinity;
+            int ties = 0;
             foreach (EnemyEntry entry in enemyTypes)
             {
                 if (!Affordable(entry)) continue;
-                roll -= entry.weight;
-                if (roll <= 0f) return entry;
+                spawnedByType.TryGetValue(entry, out int count);
+                float score = (count + 1f) / entry.weight;
+                if (score < best - 0.00001f)
+                {
+                    chosen = entry;
+                    best = score;
+                    ties = 1;
+                }
+                else if (Mathf.Abs(score - best) <= 0.00001f)
+                {
+                    ties++;
+                    if (Random.Range(0, ties) == 0) chosen = entry;
+                }
             }
-            return null;
+            return chosen;
         }
 
         private bool Affordable(EnemyEntry entry)
         {
-            return entry != null && entry.prefab != null && entry.weight > 0f && entry.cost <= remainingPool;
+            return entry != null && entry.prefab != null && entry.weight > 0f && entry.cost > 0 && entry.cost <= remainingPool;
         }
 
-        private Transform ChoosePoint(EnemyController prefab)
+        private Transform ChoosePoint(EnemyHealth prefab)
         {
             if (spawnPoints == null) return null;
 
             Transform chosen = null;
             int eligible = 0;
             float minSqr = minDistanceFromPlayer * minDistanceFromPlayer;
-            float worstCaseSize = tuning != null ? Mathf.Max(tuning.sizeRange.x, tuning.sizeRange.y) : 1f;
+            bool moving = prefab.GetComponent<EnemyController>() != null && prefab.GetComponent<SniperAttack>() == null;
+            float worstCaseSize = moving && tuning != null ? Mathf.Max(tuning.sizeRange.x, tuning.sizeRange.y) : 1f;
 
             foreach (Transform point in spawnPoints)
             {

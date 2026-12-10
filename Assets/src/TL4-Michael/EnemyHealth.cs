@@ -15,6 +15,9 @@ public class EnemyHealth : MonoBehaviour
     private int hitsRemaining;
     private bool isDead;
     public bool IsDead => isDead;
+    public int MaxHits => Mathf.Max(1, hitsToKill);
+    public int HitsRemaining => hitsRemaining;
+    public event Action Died;
 
     private void Awake()
     {
@@ -23,13 +26,15 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeHit()
     {
-        if (isDead) return;
+        TakeDamage(1);
+    }
 
-        hitsRemaining--;
-        Debug.Log($"{name}: hit received; {hitsRemaining} hits remaining", this);
-
-        if (hitsRemaining <= 0)
-            Die();
+    public void TakeDamage(int hits)
+    {
+        if (isDead || hits <= 0) return;
+        hitsRemaining = Mathf.Max(0, hitsRemaining - hits);
+        Debug.Log($"{name}: received {hits} damage; {hitsRemaining} hits remaining", this);
+        if (hitsRemaining <= 0) Die();
     }
 
     private void Die()
@@ -44,6 +49,15 @@ public class EnemyHealth : MonoBehaviour
         catch (System.Exception exception)
         {
         Debug.LogException(exception, this);
+        }
+        // Separate notification for special enemy behavior; preserve existing UnityEvents.
+        try
+        {
+            Died?.Invoke();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
         }
         Debug.Log($"{name}: killed; despawning", this);
 

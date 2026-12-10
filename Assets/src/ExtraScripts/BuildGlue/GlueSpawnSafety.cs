@@ -7,7 +7,7 @@ namespace BuildGlue
     // sizeMultiplier lets the caller test with the largest size an enemy can be randomised to.
     public static class GlueSpawnSafety
     {
-        public static bool IsClear(EnemyController prefab, Transform point, float sizeMultiplier = 1f)
+        public static bool IsClear(EnemyHealth prefab, Transform point, float sizeMultiplier = 1f)
         {
             if (prefab == null || point == null) return false;
             var collider = prefab.GetComponent<Collider2D>();
@@ -23,7 +23,7 @@ namespace BuildGlue
             foreach (var obstacle in Physics2D.OverlapBoxAll(center, size, point.eulerAngles.z))
             {
                 if (obstacle == null || obstacle.isTrigger || !obstacle.enabled) continue;
-                var occupant = obstacle.GetComponentInParent<EnemyController>();
+                var occupant = obstacle.GetComponentInParent<EnemyHealth>();
                 if (occupant != null && occupant != prefab) return false;
                 if (obstacle.gameObject.layer == LayerMask.NameToLayer("Wall")) return false;
                 for (var parent = obstacle.transform; parent != null; parent = parent.parent)

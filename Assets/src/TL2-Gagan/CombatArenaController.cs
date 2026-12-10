@@ -34,7 +34,7 @@ namespace Gagan.Summons
             }
             foreach (var demo in FindObjectsByType<PickupBindingDemo>()) demo.ShowDebugControls = false;
             Ready = player != null && enemies != null && enemies.Length > 0;
-            if (!Ready) Debug.LogError("Combat arena needs its player and authored enemies.", this);
+                if (!Ready) Debug.LogError("Combat arena needs its player and authored enemies.", this);
         }
         public bool CompleteRound()
         {
