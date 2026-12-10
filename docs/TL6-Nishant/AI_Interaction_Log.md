@@ -118,3 +118,19 @@ I asked Codex to build and deploy the Unity game for phones and generate a scan-
 Unity 6000.5.10f1 completed the WebGL build. Codex checked the built game in Brave, including moving and shooting through the on-screen sticks and opening Pause at an 844 by 390 browser size. The QR was decoded with the Mac's barcode reader to verify its address. Physical phone testing has not yet been confirmed. The editable source stays in the team repository; the playable build is hosted from my vampire-shrimp-play repository because I do not have administrator permission to enable Pages on the team repository.
 
 I then requested a game-name address and asked about the Jump button and phone rotation. Codex made Jump appear only during the side-scrolling RunGun stage, added a first-tap fullscreen and landscape request for supported Android browsers, and published a public game-name page using the same Unity assets. The original GitHub page remains a backup. The renamed page's menu and tutorial were checked in Brave; automatic rotation has not yet been confirmed on a physical device.
+
+## Demo poster and speaking materials
+
+**Dates:** December 9-10, 2026.
+
+I asked Codex to make a game poster, revise it using examples, include our player and enemies, add real gameplay screenshots and the playable QR, and prepare a short presentation with a practice script. Codex used the built-in image generation tool for promotional artwork based on our game assets. The actual tutorial screenshots, QR and typeset details were placed separately. The final poster is an illustration with real gameplay insets, not a claim that the illustrated scene is a gameplay screenshot.
+
+Codex drafted six slides, native presenter notes, an offline slide PDF and a side-by-side speech practice PDF. The online slide editor failed, so the deliverable is a local editable PowerPoint. The saved slides, notes and practice pages were inspected, and the final poster and slide QR codes decoded to the game address. These materials support the demo and do not establish a course requirement to give a formal presentation.
+
+## Summon-health test repair
+
+**Date:** December 10, 2026.
+
+I asked Codex to investigate the failing summon-health integration test and publish the finished work. Codex reproduced the failure in an isolated Unity project. The combat scene had an unused Combat encounter object with no player or authored enemies, left over from the older fixed-enemy arena. The current scene uses PoolEnemySpawner. Codex removed the unused object and changed the test to load RuntimeEnvironment explicitly, rather than relying on the old arena's startup code. The damage, summon lifetime and single death-event assertions were kept. The selected test passed after these changes; the XML is saved as Summon_Health_Test_Results_2026-12-10.xml. Broader regression results are recorded separately.
+
+I requested 9 hours for deployment and related demo preparation in my existing Gantt task, rather than a new section. This is the effort figure I supplied. The shared link was found in docs/TL4-Michael/GANTT, but Microsoft requires my student-account sign-in before the live sheet can be edited. No chart change has been claimed yet.

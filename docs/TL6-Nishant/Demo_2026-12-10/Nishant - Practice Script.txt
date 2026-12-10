@@ -1,0 +1,60 @@
+SLIDE 1: Married to a Vampire Shrimp
+Hi, I'm Nishant. Our game is Married to a Vampire Shrimp. It combines fighting enemies with dialogue dates in an underwater world. I'll give a quick introduction, explain my part, and then show the game running.
+
+ON SCREEN: Start with the presentation. Keep the browser game loaded in another tab before you begin.
+
+TIME: 25 seconds
+
+
+SLIDE 2: What you do in the game
+The game has combat sections where you move around, aim, and switch weapons to fight enemies. Between fights, there are dialogue dates. Your choices in a successful date can unlock a companion. That mix of combat and the strange shrimp story is the main idea of our game.
+
+ON SCREEN: Point to the game screenshot and explain the combat and dialogue parts. These images show the tutorial, not a completed combat run.
+
+TIME: 35 seconds
+
+
+SLIDE 3: My contribution: player health
+My main feature work is player health. Armour reduces damage, and temporary protection blocks rapid hits after taking damage. Healing stops at maximum health. When health reaches zero, the system announces death once for that run. The shared PlayerStats now owns these rules, and my PlayerHealth class uses it. I also worked on tests for the health rules and death reset behaviour.
+
+ON SCREEN: If asked for code, open Assets/src/TL6-Nishant/PlayerHealth.cs and the shared Assets/src/TL4-Michael/PlayerStats.cs. Describe this as your contribution to a shared team system. Do not claim you wrote the whole game or all of PlayerStats.
+
+TIME: 45 seconds
+
+
+SLIDE 4: My contribution: phone and browser play
+I also worked on getting the Unity game running in a browser with phone controls. The left stick moves the player. The right stick aims and keeps shooting. Players can tap the existing weapon and menu buttons. Jump only appears in the side-scrolling section. The QR opens the browser version, so people can try it without installing an app. On a phone, turn the screen sideways.
+
+ON SCREEN: Point to the touch controls in the screenshot. If rotation does not happen automatically, rotate manually. Android fullscreen and automatic rotation still need a physical-device check, so do not promise that every browser does it automatically.
+
+TIME: 40 seconds
+
+
+SLIDE 5: Live game walkthrough
+I'll switch to the game now. First I'll show movement and shooting, then change a weapon. The health display shows the player's current health. If we reach an enemy hit, you can see the health change. After that I'll show the phone controls and how to open the game from the QR.
+
+ON SCREEN: Switch to the loaded game. Demonstrate movement, aim and fire, then select another weapon. Point to the HP display. Only demonstrate damage when an active enemy is available. Do not wait in the tutorial trying to lose health. If needed, use the separate Player Health Demo for a damage/heal/reset explanation. Return to the final QR slide. If the live demo stalls, use the screenshots and explain what they show.
+
+TIME: 60-90 seconds for the demo
+
+
+SLIDE 6: Try the game
+You can scan this QR to try the game yourself. It works in a browser, with keyboard and mouse on a computer or touch controls on a phone. Turn your phone sideways and allow some time for the first load. Thanks for trying our game. I'd like to hear how the controls feel and what you think of the combat and dialogue.
+
+ON SCREEN: Leave the QR slide on screen. Help visitors load the game. Keep the poster nearby. Answer questions about your own work and credit teammates for their features.
+
+TIME: 20 seconds
+
+
+BEFORE YOU START
+Load the browser game and keep it paused or at the menu.
+Test the QR from the printed poster.
+Keep the Unity Player Health Demo available if you want a separate damage/heal/reset example.
+The tutorial screenshots are a fallback if combat takes too long to reach.
+Credit your teammates and explain which work is yours.
+
+SHORT ANSWERS IF ASKED
+What did you contribute? Player health and its tests, plus phone browser controls and deployment.
+Why Observer? Health announces death, while listeners decide how to react.
+What could the death test catch? Repeated death notifications or a reset that fails to allow a later death.
+Where did AI help? Codex helped draft and debug portions of the code, explain them, and prepare documents. Explain the parts you reviewed and tested honestly.
