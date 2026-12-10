@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="28" result="Passed" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:45Z" duration="27.7539786">
+  <test-suite type="TestSuite" id="1040" name="IGTTAWAGMTAVSBHVFDAOUM" fullname="IGTTAWAGMTAVSBHVFDAOUM" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:45Z" duration="27.753979" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1036" name="Shenghao_Tests.dll" fullname="/Users/smash/Documents/ChatGPT/team git/tmp/oral-test-validation/UnityProject/Library/ScriptAssemblies/Shenghao_Tests.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:45Z" duration="27.742818" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39177" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="BanddingTests" fullname="BanddingTests" classname="BanddingTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.028658" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="BanddingTestsSimplePasses" fullname="BanddingTests.BanddingTestsSimplePasses" methodname="BanddingTestsSimplePasses" classname="BanddingTests" runstate="Runnable" seed="979284224" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.008713" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="BaseTest" fullname="BaseTest" classname="BaseTest" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.013549" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="BaseTestMember" fullname="BaseTest.BaseTestMember" methodname="BaseTestMember" classname="BaseTest" runstate="Runnable" seed="534501823" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.008836" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="Fail_Test" fullname="BaseTest.Fail_Test" methodname="Fail_Test" classname="BaseTest" runstate="Runnable" seed="693799755" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.000950" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1006" name="EnemyBehaviorBasicTests" fullname="EnemyBehaviorBasicTests" classname="EnemyBehaviorBasicTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.028225" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1008" name="PlayerInsideRange_EnemyChasesAtDefaultSpeed" fullname="EnemyBehaviorBasicTests.PlayerInsideRange_EnemyChasesAtDefaultSpeed" methodname="PlayerInsideRange_EnemyChasesAtDefaultSpeed" classname="EnemyBehaviorBasicTests" runstate="Runnable" seed="912844197" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.007258" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="PlayerOutsideRange_EnemyDoesNotChase" fullname="EnemyBehaviorBasicTests.PlayerOutsideRange_EnemyDoesNotChase" methodname="PlayerOutsideRange_EnemyDoesNotChase" classname="EnemyBehaviorBasicTests" runstate="Runnable" seed="1527455069" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.004038" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1007" name="UnknownWeapon_DealsBaseDamage" fullname="EnemyBehaviorBasicTests.UnknownWeapon_DealsBaseDamage" methodname="UnknownWeapon_DealsBaseDamage" classname="EnemyBehaviorBasicTests" runstate="Runnable" seed="1812508039" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.002137" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1010" name="EnemyFatalDamageTests" fullname="EnemyFatalDamageTests" classname="EnemyFatalDamageTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.006779" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1011" name="TC20_NormalEnemyFatalDamage" fullname="EnemyFatalDamageTests.TC20_NormalEnemyFatalDamage" methodname="TC20_NormalEnemyFatalDamage" classname="EnemyFatalDamageTests" runstate="Runnable" seed="1974035702" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.001724" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="TC21_SniperFatalDamage" fullname="EnemyFatalDamageTests.TC21_SniperFatalDamage" methodname="TC21_SniperFatalDamage" classname="EnemyFatalDamageTests" runstate="Runnable" seed="1151216674" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.000325" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="TC22_DeadPlayerCannotTakeDamage" fullname="EnemyFatalDamageTests.TC22_DeadPlayerCannotTakeDamage" methodname="TC22_DeadPlayerCannotTakeDamage" classname="EnemyFatalDamageTests" runstate="Runnable" seed="879657187" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:17Z" duration="0.000426" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1014" name="EnemyMapLocationTests" fullname="EnemyMapLocationTests" classname="EnemyMapLocationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:39Z" duration="21.823450" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1015" name="TC16_NormalEnemiesInsideMap" fullname="EnemyMapLocationTests.TC16_NormalEnemiesInsideMap" methodname="TC16_NormalEnemiesInsideMap" classname="EnemyMapLocationTests" runstate="Runnable" seed="438747917" result="Passed" start-time="2026-12-10 09:23:17Z" end-time="2026-12-10 09:23:23Z" duration="5.483877" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Equipped Pistol
+[Enemy Map Test] Ground areas found: 10
+[Normal Enemy] Entered attack state.
+[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 45/100
+[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 40/100
+[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 35/100
+[Enemy Map Test] PASS | Scene: S1-Tutorial | Enemy Type: Normal | Enemies Checked: 7
+]]></output>
+        </test-case>
+        <test-case id="1016" name="TC17_SnipersInsideMap" fullname="EnemyMapLocationTests.TC17_SnipersInsideMap" methodname="TC17_SnipersInsideMap" classname="EnemyMapLocationTests" runstate="Runnable" seed="22820708" result="Passed" start-time="2026-12-10 09:23:23Z" end-time="2026-12-10 09:23:28Z" duration="5.394863" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation resumed.
+Sniper: Gun rotation resumed.
+Sniper: Gun rotation resumed.
+[Enemy Map Test] Ground areas found: 7
+[Enemy Map Test] PASS | Scene: S2,S8-Chapel | Enemy Type: Sniper | Enemies Checked: 3
+]]></output>
+        </test-case>
+        <test-case id="1017" name="TC18_NormalEnemiesNotInsideWalls" fullname="EnemyMapLocationTests.TC18_NormalEnemiesNotInsideWalls" methodname="TC18_NormalEnemiesNotInsideWalls" classname="EnemyMapLocationTests" runstate="Runnable" seed="203076533" result="Passed" start-time="2026-12-10 09:23:28Z" end-time="2026-12-10 09:23:33Z" duration="5.414468" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Equipped Pistol
+[Enemy Map Test] Wall colliders found: 43
+[Normal Enemy] Entered attack state.
+[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 30/100
+[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 25/100
+[Enemy Map Test] PASS | Scene: S1-Tutorial | Enemy Type: Normal | Enemies Checked: 7
+]]></output>
+        </test-case>
+        <test-case id="1018" name="TC19_SnipersNotInsideWalls" fullname="EnemyMapLocationTests.TC19_SnipersNotInsideWalls" methodname="TC19_SnipersNotInsideWalls" classname="EnemyMapLocationTests" runstate="Runnable" seed="1131642329" result="Passed" start-time="2026-12-10 09:23:33Z" end-time="2026-12-10 09:23:39Z" duration="5.526699" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation resumed.
+Sniper: Gun rotation resumed.
+Sniper: Gun rotation resumed.
+[Enemy Map Test] Wall colliders found: 36
+[Enemy Map Test] PASS | Scene: S2,S8-Chapel | Enemy Type: Sniper | Enemies Checked: 3
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1019" name="NormalEnemyTests" fullname="NormalEnemyTests" classname="NormalEnemyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-10 09:23:39Z" end-time="2026-12-10 09:23:40Z" duration="1.512148" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1020" name="TC01_EnemyChasesPlayer" fullname="NormalEnemyTests.TC01_EnemyChasesPlayer" methodname="TC01_EnemyChasesPlayer" classname="NormalEnemyTests" runstate="Runnable" seed="1396104207" result="Passed" start-time="2026-12-10 09:23:39Z" end-time="2026-12-10 09:23:39Z" duration="0.503219" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1021" name="TC02_PlayerInsideAttackRange" fullname="NormalEnemyTests.TC02_PlayerInsideAttackRange" methodname="TC02_PlayerInsideAttackRange" classname="NormalEnemyTests" runstate="Runnable" seed="493678945" result="Passed" start-time="2026-12-10 09:23:39Z" end-time="2026-12-10 09:23:39Z" duration="0.001355" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Normal Enemy] Entered attack state.
+]]></output>
+        </test-case>
+        <test-case id="1022" name="TC03_NormalEnemyDealsDamage" fullname="NormalEnemyTests.TC03_NormalEnemyDealsDamage" methodname="TC03_NormalEnemyDealsDamage" classname="NormalEnemyTests" runstate="Runnable" seed="1133006836" result="Passed" start-time="2026-12-10 09:23:39Z" end-time="2026-12-10 09:23:39Z" duration="0.001556" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 95/100
+[Normal Enemy] Entered attack state.
+]]></output>
+        </test-case>
+        <test-case id="1023" name="TC04_AttackCooldownWorks" fullname="NormalEnemyTests.TC04_AttackCooldownWorks" methodname="TC04_AttackCooldownWorks" classname="NormalEnemyTests" runstate="Runnable" seed="1584846065" result="Passed" start-time="2026-12-10 09:23:39Z" end-time="2026-12-10 09:23:40Z" duration="1.001272" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 95/100
+[Normal Enemy] Entered attack state.
+[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 90/100
+]]></output>
+        </test-case>
+        <test-case id="1024" name="TC05_NoDamageOutsideAttackRange" fullname="NormalEnemyTests.TC05_NoDamageOutsideAttackRange" methodname="TC05_NoDamageOutsideAttackRange" classname="NormalEnemyTests" runstate="Runnable" seed="1262604273" result="Passed" start-time="2026-12-10 09:23:40Z" end-time="2026-12-10 09:23:40Z" duration="0.001309" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1025" name="TC06_DeadEnemyCannotAttack" fullname="NormalEnemyTests.TC06_DeadEnemyCannotAttack" methodname="TC06_DeadEnemyCannotAttack" classname="NormalEnemyTests" runstate="Runnable" seed="1584814361" result="Passed" start-time="2026-12-10 09:23:40Z" end-time="2026-12-10 09:23:40Z" duration="0.001595" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[TestNormalEnemy: entered dead state.
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1026" name="SniperEnemyTests" fullname="SniperEnemyTests" classname="SniperEnemyTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-10 09:23:40Z" end-time="2026-12-10 09:23:45Z" duration="4.323222" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1027" name="TC07_GunRotationWithinLimits" fullname="SniperEnemyTests.TC07_GunRotationWithinLimits" methodname="TC07_GunRotationWithinLimits" classname="SniperEnemyTests" runstate="Runnable" seed="778171137" result="Passed" start-time="2026-12-10 09:23:40Z" end-time="2026-12-10 09:23:41Z" duration="0.805516" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1028" name="TC08_GunStopsRotating" fullname="SniperEnemyTests.TC08_GunStopsRotating" methodname="TC08_GunStopsRotating" classname="SniperEnemyTests" runstate="Runnable" seed="1613726337" result="Passed" start-time="2026-12-10 09:23:41Z" end-time="2026-12-10 09:23:42Z" duration="0.302054" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation paused.
+]]></output>
+        </test-case>
+        <test-case id="1029" name="TC09_GunResumesRotation" fullname="SniperEnemyTests.TC09_GunResumesRotation" methodname="TC09_GunResumesRotation" classname="SniperEnemyTests" runstate="Runnable" seed="2065286179" result="Passed" start-time="2026-12-10 09:23:42Z" end-time="2026-12-10 09:23:42Z" duration="0.202176" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation paused.
+Sniper: Gun rotation resumed.
+]]></output>
+        </test-case>
+        <test-case id="1030" name="TC10_PlayerDetectionAndWarning" fullname="SniperEnemyTests.TC10_PlayerDetectionAndWarning" methodname="TC10_PlayerDetectionAndWarning" classname="SniperEnemyTests" runstate="Runnable" seed="1455630305" result="Passed" start-time="2026-12-10 09:23:42Z" end-time="2026-12-10 09:23:42Z" duration="0.202888" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation resumed.
+Sniper: Gun rotation paused.
+[Sniper] Player detected!
+[Sniper] Warning started!
+]]></output>
+        </test-case>
+        <test-case id="1031" name="TC11_SniperDealsDamage" fullname="SniperEnemyTests.TC11_SniperDealsDamage" methodname="TC11_SniperDealsDamage" classname="SniperEnemyTests" runstate="Runnable" seed="904233680" result="Passed" start-time="2026-12-10 09:23:42Z" end-time="2026-12-10 09:23:42Z" duration="0.401910" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation resumed.
+Sniper: Gun rotation paused.
+[Sniper] Player detected!
+[Sniper] Warning started!
+[Sniper] Attack Damage: 25 | Actual HP Lost: 25 | Player HP After Hit: 75/100
+]]></output>
+        </test-case>
+        <test-case id="1032" name="TC12_PlayerDodgesLaser" fullname="SniperEnemyTests.TC12_PlayerDodgesLaser" methodname="TC12_PlayerDodgesLaser" classname="SniperEnemyTests" runstate="Runnable" seed="1775490837" result="Passed" start-time="2026-12-10 09:23:42Z" end-time="2026-12-10 09:23:43Z" duration="0.401302" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation resumed.
+Sniper: Gun rotation paused.
+[Sniper] Player detected!
+[Sniper] Warning started!
+[Sniper] Attack missed!
+]]></output>
+        </test-case>
+        <test-case id="1033" name="TC13_LaserStopsAtWall" fullname="SniperEnemyTests.TC13_LaserStopsAtWall" methodname="TC13_LaserStopsAtWall" classname="SniperEnemyTests" runstate="Runnable" seed="1966063272" result="Passed" start-time="2026-12-10 09:23:43Z" end-time="2026-12-10 09:23:43Z" duration="0.002465" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1034" name="TC14_WallProtectsPlayer" fullname="SniperEnemyTests.TC14_WallProtectsPlayer" methodname="TC14_WallProtectsPlayer" classname="SniperEnemyTests" runstate="Runnable" seed="1552336139" result="Passed" start-time="2026-12-10 09:23:43Z" end-time="2026-12-10 09:23:44Z" duration="1.001116" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Sniper: Gun rotation resumed.
+]]></output>
+        </test-case>
+        <test-case id="1035" name="TC15_SharedPlayerHealth" fullname="SniperEnemyTests.TC15_SharedPlayerHealth" methodname="TC15_SharedPlayerHealth" classname="SniperEnemyTests" runstate="Runnable" seed="1918834136" result="Passed" start-time="2026-12-10 09:23:44Z" end-time="2026-12-10 09:23:45Z" duration="1.001708" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[Normal Enemy] Attack Damage: 5 | Actual HP Lost: 5 | Player HP After Hit: 95/100
+Sniper: Gun rotation resumed.
+Sniper: Gun rotation paused.
+[Sniper] Player detected!
+[Sniper] Warning started!
+[Sniper] Attack Damage: 25 | Actual HP Lost: 25 | Player HP After Hit: 70/100
+Saving results to: /Users/smash/Library/Application Support/DefaultCompany/IGTTAWAGMTAVSBHVFDAOUM/TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
